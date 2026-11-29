@@ -134,6 +134,7 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--mut);font-weight:600}
     <button class="nav" data-go="home"><span>🏠</span>Tổng quan</button>
     <button class="nav" data-go="moments"><span>🖼️</span>Moments</button>
     <button class="nav" data-go="friends"><span>👥</span>Bạn bè</button>
+    <button class="nav" data-go="groups"><span>🧑‍🤝‍🧑</span>Nhóm</button>
     <button class="nav" data-go="profile"><span>🙂</span>Hồ sơ</button>
     <button class="nav" data-go="data"><span>🧩</span>Dữ liệu API</button>
     <div class="sp"></div>
@@ -156,11 +157,11 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--mut);font-weight:600}
 
 <script>
 const WORKER_URL='https://tuquangnam-test.tuquangnamht2007.workers.dev';
-const S={id:null,ref:null,me:null,uid:null,moments:[],rawFeed:null,rawFriends:null,rawMe:null,friends:[],users:new Map(),page:'home',q:'',filter:null,dev:false,tab:'me',loading:true,err:{},devOut:''};
+const S={id:null,ref:null,me:null,uid:null,moments:[],rawFeed:null,rawFriends:null,rawMe:null,friends:[],groups:[],users:new Map(),page:'home',q:'',filter:null,gfilter:null,dev:false,tab:'me',loading:true,err:{},devOut:''};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=u=>(typeof u==='string'&&/^https:\/\//.test(u))?esc(u):'';
-const TITLES={home:'Tổng quan',moments:'Moments',friends:'Bạn bè',profile:'Hồ sơ',data:'Dữ liệu API'};
+const TITLES={home:'Tổng quan',moments:'Moments',friends:'Bạn bè',groups:'Nhóm',profile:'Hồ sơ',data:'Dữ liệu API'};
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
 
 /* ---------- API ---------- */
@@ -200,13 +201,35 @@ const nameOf=u=>[u?.first_name,u?.last_name].filter(Boolean).join(' ')||u?.usern
 const userFor=id=>S.users.get(id)||{};
 const av=(u,c)=>{const s=safe(u?.profile_picture_url);return `<div class="av ${c}">${s?`<img src="${s}" alt="" loading="lazy">`:esc(nameOf(u).charAt(0).toUpperCase())}</div>`};
 function jwt(){try{return JSON.parse(atob(S.id.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))}catch{return{}}}
+const UID_KEYS=['friends','members','friend_uids','user_ids','uids','member_uids','participant_uids','participants'];
+function uidOf(x){if(typeof x==='string')return x;if(x&&typeof x==='object')return pick(x,['uid','user_uid','id'])||null;return null}
 function collectUids(o,out=new Set(),d=0){
-  if(!o||d>6)return out;const K=['friends','members','friend_uids','user_ids','uids','member_uids'];
+  if(!o||d>6)return out;
   if(Array.isArray(o)){o.forEach(x=>collectUids(x,out,d+1));return out}
   if(typeof o==='object')for(const[k,v]of Object.entries(o)){
-    if(K.includes(k)&&Array.isArray(v))v.forEach(x=>{if(typeof x==='string')out.add(x);else if(x&&typeof x==='object'){const i=pick(x,['uid','user_uid']);if(i)out.add(i)}});
+    if(UID_KEYS.includes(k)&&Array.isArray(v))v.forEach(x=>{const u=uidOf(x);if(u)out.add(u)});
     else collectUids(v,out,d+1)}
   return out;
+}
+// Chuẩn hoá danh sách nhóm từ getGroupsState: mỗi nhóm giữ id, tên (nếu có) và danh sách uid thành viên.
+function normGroups(raw){
+  const list=Array.isArray(raw)?raw:(raw?.groups||raw?.data?.groups||[]);
+  if(!Array.isArray(list))return [];
+  return list.map((g,i)=>{
+    const uids=new Set();
+    for(const k of UID_KEYS){const v=g?.[k];if(Array.isArray(v))v.forEach(x=>{const u=uidOf(x);if(u)uids.add(u)})}
+    if(!uids.size)collectUids(g,uids); // phòng khi cấu trúc lồng sâu hơn
+    return{i,id:pick(g,['group_id','id','uid'])||('g'+i),name:pick(g,['name','group_name','title'])||null,count:pick(g,['member_count','members_count']),uids:[...uids],raw:g};
+  });
+}
+function computeFriends(){
+  S.groups=normGroups(S.rawFriends);
+  const ids=new Set();
+  S.groups.forEach(g=>g.uids.forEach(u=>ids.add(u)));
+  collectUids(S.rawFriends,ids); // dự phòng cho các field không nằm gọn trong 1 nhóm
+  S.moments.forEach(m=>m.uid&&ids.add(m.uid));
+  ids.delete(S.uid);
+  S.friends=[...ids];
 }
 function normMoment(m,i){const u=m.user;return{i,id:pick(m,['canonical_uid','moment_uid','id','uid']),
   uid:typeof u==='string'?u:(pick(u||{},['uid','user_uid'])||pick(m,['user_uid','owner_uid'])),user:u&&typeof u==='object'?u:null,
@@ -217,9 +240,7 @@ async function fetchUsers(ids){
   const run=async()=>{while(k<q.length){const u=q[k++];try{S.users.set(u,await api('/api/profile?uid='+encodeURIComponent(u)))}catch{S.users.set(u,{})}}};
   await Promise.all([run(),run(),run(),run()]);
 }
-function computeFriends(){
-  const ids=new Set(collectUids(S.rawFriends));S.moments.forEach(m=>m.uid&&ids.add(m.uid));ids.delete(S.uid);S.friends=[...ids];
-}
+
 
 /* ---------- Tải dữ liệu ---------- */
 async function loadAll(){
@@ -248,7 +269,7 @@ function pHome(){
   return `${errBox(S.err.me||S.err.feed)}<div class="stats">
    <div class="card stat"><b>${S.moments.length}</b><span>Moments trong feed</span></div>
    <div class="card stat"><b>${S.friends.length}</b><span>Người xuất hiện (bạn bè)</span></div>
-   <div class="card stat"><b>${(S.rawFriends?.groups||[]).length}</b><span>Nhóm</span></div>
+   <div class="card stat"><b>${S.groups.length}</b><span>Nhóm</span></div>
    <div class="card stat"><b>${esc(tokenLeft())}</b><span>Phiên hiện tại (tự gia hạn)</span></div></div>
   <div class="cols"><div class="card"><div class="head"><h3>Moments gần đây</h3><button class="btn" data-go="moments">Xem tất cả</button></div>
    ${recent.length?`<div class="grid">${recent.map(card).join('')}</div>`:'<div class="empty">Chưa có moment nào trong feed.</div>'}</div>
@@ -261,8 +282,20 @@ function pMoments(){
 function pFriends(){
   const q=S.q.trim().toLowerCase();
   const rows=S.friends.map(id=>({id,u:userFor(id)})).filter(({u})=>!q||(nameOf(u)+' '+(u.username||'')).toLowerCase().includes(q)).sort((a,b)=>nameOf(a.u).localeCompare(nameOf(b.u),'vi'));
-  return `${errBox(S.err.friends)}<div class="note">Danh sách này gồm những người xuất hiện trong feed hoặc nhóm của bạn. Endpoint "tất cả bạn bè" của Locket chưa được kết nối nên có thể chưa đầy đủ. Xem tab <b>Dữ liệu API</b> để thử endpoint khác.</div>
-  <div class="card">${rows.length?`<div class="list">${rows.map(({id,u})=>`<button class="row" data-f="${esc(id)}">${av(u,'a40')}<div class="i"><div class="n">${esc(nameOf(u))}</div><div class="s">${u.username?'@'+esc(u.username)+' · ':''}${esc(id)}</div></div><span class="s">Xem moments</span></button>`).join('')}</div>`:'<div class="empty">Chưa tìm thấy ai.</div>'}</div>`}
+  return `${errBox(S.err.friends)}<div class="note">Danh sách này gộp từ thành viên các nhóm (xem tab <b>Nhóm</b>) và những người xuất hiện trong feed của bạn. Locket không có một endpoint "toàn bộ bạn bè" riêng biệt nên đây là danh sách suy ra tốt nhất từ dữ liệu sẵn có.</div>
+  <div class="card"><div class="head"><h3>${rows.length} người</h3></div>${rows.length?`<div class="list">${rows.map(({id,u})=>`<button class="row" data-f="${esc(id)}">${av(u,'a40')}<div class="i"><div class="n">${esc(nameOf(u))}</div><div class="s">${u.username?'@'+esc(u.username)+' · ':''}${esc(id)}</div></div><span class="s">Xem moments</span></button>`).join('')}</div>`:'<div class="empty">Chưa tìm thấy ai.</div>'}</div>`}
+function pGroups(){
+  if(S.gfilter!=null){
+    const g=S.groups.find(x=>x.i===S.gfilter);if(!g)S.gfilter=null;
+    else{
+      const members=g.uids.map(id=>({id,u:userFor(id)}));
+      return `<button class="btn" style="margin-bottom:14px" data-act="ungroup">← Tất cả nhóm</button>
+      <div class="card"><div class="ph"><div><h1>${esc(g.name||'Nhóm #'+(g.i+1))}</h1><p>${members.length} thành viên${g.count!=null?' · báo cáo: '+esc(g.count):''}</p></div></div>
+      ${members.length?`<div class="list">${members.map(({id,u})=>`<button class="row" data-f="${esc(id)}">${av(u,'a40')}<div class="i"><div class="n">${esc(nameOf(u))}</div><div class="s">${u.username?'@'+esc(u.username)+' · ':''}${esc(id)}</div></div><span class="s">Xem moments</span></button>`).join('')}</div>`:'<div class="empty">Không có thành viên nào.</div>'}</div>
+      <div class="card" style="margin-top:18px"><h3>Dữ liệu gốc của nhóm</h3>${kvHtml(g.raw)}</div>`;
+    }
+  }
+  return `${errBox(S.err.friends)}${S.groups.length?`<div class="grid">${S.groups.map(g=>`<button class="mc" style="padding:16px" data-g="${g.i}"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="font-size:22px">🧑‍🤝‍🧑</span><div class="n" style="font-weight:700">${esc(g.name||'Nhóm #'+(g.i+1))}</div></div><div class="s" style="color:var(--mut)">${g.uids.length} thành viên</div></button>`).join('')}</div>`:'<div class="card empty">Không có nhóm nào, hoặc Locket chưa trả về dữ liệu nhóm cho tài khoản này.</div>'}`}
 function pProfile(){
   const m=S.me||{};
   return `${errBox(S.err.me)}<div class="card"><div class="ph">${av(m,'a96')}<div><h1>${esc(nameOf(m))}</h1><p>@${esc(m.username||'?')}</p><p style="font-size:12px;word-break:break-all">UID: ${esc(S.uid||'')} <button class="btn" style="padding:3px 9px;margin-left:6px" data-act="copy">Sao chép</button></p></div></div></div>
@@ -280,10 +313,10 @@ function render(){
   document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===S.page));
   $('title').textContent=TITLES[S.page];$('q').classList.toggle('hidden',!['moments','friends'].includes(S.page));
   if(S.loading&&!S.moments.length&&S.page!=='data'){$('view').innerHTML=spin;return}
-  $('view').innerHTML={home:pHome,moments:pMoments,friends:pFriends,profile:pProfile,data:pData}[S.page]();
+  $('view').innerHTML={home:pHome,moments:pMoments,friends:pFriends,groups:pGroups,profile:pProfile,data:pData}[S.page]();
   document.querySelectorAll('#view .mc img').forEach(i=>i.addEventListener('error',()=>{i.outerHTML='<div class="none">Không tải được ảnh</div>'}));
 }
-function go(p){S.page=p;S.q='';$('q').value='';render();window.scrollTo(0,0)}
+function go(p){S.page=p;S.q='';$('q').value='';if(p!=='groups')S.gfilter=null;render();window.scrollTo(0,0)}
 
 function openMoment(i){
   const m=S.moments[i];if(!m)return;const u=m.user||userFor(m.uid);
@@ -321,13 +354,15 @@ $('q').addEventListener('input',e=>{S.q=e.target.value;render()});
 $('scrim').addEventListener('click',closeD);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD()});
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-go],[data-act],[data-m],[data-f],[data-tab]');if(!t)return;
+  const t=e.target.closest('[data-go],[data-act],[data-m],[data-f],[data-g],[data-tab]');if(!t)return;
   if(t.dataset.go){go(t.dataset.go);return}
   if(t.dataset.m!==undefined){openMoment(+t.dataset.m);return}
   if(t.dataset.f){S.filter=t.dataset.f;go('moments');return}
+  if(t.dataset.g!==undefined){S.gfilter=+t.dataset.g;render();return}
   if(t.dataset.tab){S.tab=t.dataset.tab;render();return}
   const a=t.dataset.act;
   if(a==='logout')logout();else if(a==='close')closeD();else if(a==='unfilter'){S.filter=null;render()}
+  else if(a==='ungroup'){S.gfilter=null;render()}
   else if(a==='copy')navigator.clipboard?.writeText(S.uid||'').then(()=>toast('Đã sao chép UID'));else if(a==='run')runDev();
 });
 (async()=>{

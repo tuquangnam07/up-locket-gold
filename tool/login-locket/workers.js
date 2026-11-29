@@ -1,31 +1,21 @@
 /**
- * Locket Web Viewer - Cloudflare Worker
- *
- * Routes:
- *   POST /api/login      { email, password }        -> { idToken, refreshToken, localId, email }
- *   POST /api/refresh    { refreshToken }           -> { idToken, refreshToken, expiresIn }
- *   GET  /api/profile    [?uid=UID]                 -> hồ sơ của mình hoặc của người khác
- *   GET  /api/feed                                  -> moments mới nhất
- *   GET  /api/friends                               -> trạng thái nhóm/bạn bè (getGroupsState)
- *   GET  /api/health
- *
- * Secret:  wrangler secret put FIREBASE_API_KEY
- * Biến tùy chọn: ALLOWED_ORIGIN (vd https://ten-mien-cua-ban.com) để chỉ cho phép 1 origin gọi worker.
+ * Locket Web Viewer - Cloudflare Worker Backend Complete
+ * 
+ * Secret cấu hình trên Cloudflare:
+ *   npx wrangler secret put FIREBASE_API_KEY
  */
 
 const LOCKET_API = 'https://api.locketcamera.com';
-// Tiền tố đường dẫn endpoint. Đã dò thực tế: endpoint nằm ngay dưới gốc (không có /v1/).
-// Chỉ đặt biến LOCKET_PATH_PREFIX nếu sau này Locket đổi đường dẫn.
 let PATH_PREFIX = '';
-// Firebase App ID của app iOS (gửi qua header X-Firebase-GMPID như app thật)
 let FIREBASE_APP_ID = '1:641029076083:ios:cc8eb46290d69b234fa606';
 
+// Thiết bị giả lập khớp chuẩn theo log ProxyPin HAR
 const DEVICE = {
   installation_id: 'a1b2c3d4e5f6g7h8i9j0k1',
   bundle_id: 'com.locket.Locket',
-  app_version: '2.68.0',
-  build_number: '2523',
-  model_info: { name: 'iPhone 15 Pro', model: 'iPhone16,1', hw: 'hw/iPhone16_1', ios: '18.1.0' }
+  app_version: '2.75.0',
+  build_number: '5188',
+  model_info: { name: 'iPhone 13 Pro Max', model: 'iPhone13,4', hw: 'hw/iPhone13_4', ios: '18.7.8' }
 };
 
 const userAgent = () =>
@@ -54,7 +44,6 @@ const locketHeaders = (idToken) => ({
 const locketBody = (payload = {}) =>
   JSON.stringify({ data: { ...payload, analytics: analyticsData() } });
 
-// Gọi một endpoint của Locket và trả về phản hồi JSON của Worker
 async function callLocket(endpoint, payload, idToken, cors) {
   let res, text;
   try {
@@ -65,24 +54,22 @@ async function callLocket(endpoint, payload, idToken, cors) {
     });
     text = await res.text();
   } catch (e) {
-    return json({ error: 'Lỗi gọi Locket API', detail: e.message }, 502, cors);
+    return json({ error: 'Lỗi kết nối Locket API', detail: e.message }, 502, cors);
   }
   if (!res.ok) {
     if (res.status === 401) {
       return json({
         error: 'Locket API 401 (Unauthenticated)',
         endpoint,
-        token_firebase_project: decodeJwtClaim(idToken, 'aud'),
-        hint: 'Token này phải được cấp bởi đúng project Firebase của Locket. Kiểm tra FIREBASE_API_KEY.',
+        token_project: decodeJwtClaim(idToken, 'aud'),
         detail: text.slice(0, 300)
       }, 401, cors);
     }
-    return json({ error: `Locket API ${res.status}`, endpoint, sent_url: `${LOCKET_API}/${PATH_PREFIX}${endpoint}`, detail: text.slice(0, 500) }, res.status, cors);
+    return json({ error: `Locket API HTTP ${res.status}`, endpoint, detail: text.slice(0, 500) }, res.status, cors);
   }
   let data;
   try { data = JSON.parse(text); }
   catch { return json({ error: 'Phản hồi không phải JSON', endpoint, detail: text.slice(0, 300) }, 502, cors); }
-  // Locket thường trả { result: { data: ... } }
   return json(data?.result?.data ?? data?.data ?? data?.result ?? data, 200, cors);
 }
 
@@ -107,12 +94,12 @@ export default {
     const method = request.method;
 
     try {
-      // ===== Đăng nhập =====
+      // 1. Đăng nhập qua Firebase Identity Toolkit
       if (path === '/api/login' && method === 'POST') {
         const body = await readJson(request);
-        if (!body) return json({ error: 'Body không hợp lệ' }, 400, cors);
-        const { email, password } = body;
-        if (!email || !password) return json({ error: 'Thiếu email hoặc mật khẩu' }, 400, cors);
+        if (!body || !body.email || !body.password) {
+          return json({ error: 'Thiếu email hoặc mật khẩu' }, 400, cors);
+        }
         if (!env.FIREBASE_API_KEY) return json({ error: 'Chưa cấu hình FIREBASE_API_KEY' }, 500, cors);
 
         let fb, fbData;
@@ -122,12 +109,12 @@ export default {
             {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', 'X-Ios-Bundle-Identifier': DEVICE.bundle_id, 'X-Firebase-GMPID': FIREBASE_APP_ID },
-              body: JSON.stringify({ email, password, returnSecureToken: true })
+              body: JSON.stringify({ email: body.email, password: body.password, returnSecureToken: true })
             }
           );
           fbData = await fb.json();
         } catch (e) {
-          return json({ error: 'Lỗi gọi Firebase', detail: e.message }, 502, cors);
+          return json({ error: 'Lỗi gọi Firebase API', detail: e.message }, 502, cors);
         }
         if (!fb.ok) return json({ error: mapFirebaseError(fbData?.error?.message) }, 401, cors);
 
@@ -140,7 +127,7 @@ export default {
         }, 200, cors);
       }
 
-      // ===== Làm mới token =====
+      // 2. Refresh Token
       if (path === '/api/refresh' && method === 'POST') {
         const body = await readJson(request);
         if (!body?.refreshToken) return json({ error: 'Thiếu refresh token' }, 400, cors);
@@ -153,9 +140,9 @@ export default {
           });
           data = await res.json();
         } catch (e) {
-          return json({ error: 'Lỗi refresh', detail: e.message }, 502, cors);
+          return json({ error: 'Lỗi refresh token', detail: e.message }, 502, cors);
         }
-        if (!res.ok) return json({ error: 'Refresh token không hợp lệ' }, 401, cors);
+        if (!res.ok) return json({ error: 'Refresh token đã hết hạn hoặc không hợp lệ' }, 401, cors);
         return json({
           idToken: data.id_token,
           refreshToken: data.refresh_token,
@@ -163,45 +150,107 @@ export default {
         }, 200, cors);
       }
 
-      // ===== Các route cần token =====
-      if (['/api/profile', '/api/feed', '/api/friends'].includes(path) && method === 'GET') {
+      // 3. Lấy thông tin cá nhân (Profile)
+      if (path === '/api/profile' && method === 'GET') {
         const idToken = getToken(request);
-        if (!idToken) return json({ error: 'Thiếu token' }, 401, cors);
+        if (!idToken) return json({ error: 'Thiếu Authorization Token' }, 401, cors);
+        const wanted = url.searchParams.get('uid');
+        const uid = wanted || decodeJwtUid(idToken);
+        if (!uid) return json({ error: 'UID không hợp lệ' }, 400, cors);
+        return callLocket('fetchUserV2', { user_uid: uid }, idToken, cors);
+      }
 
-        if (path === '/api/profile') {
-          const wanted = url.searchParams.get('uid');
-          const uid = wanted || decodeJwtUid(idToken);
-          if (!uid || !/^[A-Za-z0-9_-]{6,128}$/.test(uid)) {
-            return json({ error: 'UID không hợp lệ' }, 400, cors);
-          }
-          return callLocket('fetchUserV2', { user_uid: uid }, idToken, cors);
-        }
-        if (path === '/api/feed') {
-          return callLocket('getLatestMomentV2', { should_count_missed_moments: true }, idToken, cors);
-        }
+      // 4. Lấy Feed Moments
+      if (path === '/api/feed' && method === 'GET') {
+        const idToken = getToken(request);
+        if (!idToken) return json({ error: 'Thiếu Authorization Token' }, 401, cors);
+        return callLocket('getLatestMomentV2', { should_count_missed_moments: true }, idToken, cors);
+      }
+
+      // 5. Lấy thông tin Bạn bè / Nhóm
+      if (path === '/api/friends' && method === 'GET') {
+        const idToken = getToken(request);
+        if (!idToken) return json({ error: 'Thiếu Authorization Token' }, 401, cors);
         return callLocket('getGroupsState', {}, idToken, cors);
       }
 
-      // ===== Health =====
+      // 6. Upload Ảnh trực tiếp lên Firebase Storage (Log HAR)
+      if (path === '/api/upload' && method === 'POST') {
+        const idToken = getToken(request);
+        if (!idToken) return json({ error: 'Thiếu Authorization Token' }, 401, cors);
+        const body = await readJson(request);
+        if (!body?.imageBase64) return json({ error: 'Thiếu dữ liệu tệp Base64' }, 400, cors);
+
+        const fileName = `invite_link_previews/${Date.now()}.png`;
+        const storageUrl = `https://firebasestorage.googleapis.com/v0/b/locket-img/o/${encodeURIComponent(fileName)}`;
+        const binaryData = Uint8Array.from(atob(body.imageBase64), c => c.charCodeAt(0));
+
+        const uploadRes = await fetch(storageUrl, {
+          method: 'PUT',
+          headers: {
+            'Authorization': `Bearer ${idToken}`,
+            'Content-Type': 'image/png'
+          },
+          body: binaryData
+        });
+
+        if (!uploadRes.ok) {
+          return json({ error: `Upload Firebase Storage thất bại (HTTP ${uploadRes.status})` }, uploadRes.status, cors);
+        }
+        const data = await uploadRes.json();
+        return json({ 
+          success: true, 
+          url: `${storageUrl}?alt=media&token=${data.downloadTokens}`
+        }, 200, cors);
+      }
+
+      // 7. Đổi App Icon (Amplitude Log)
+      if (path === '/api/customize-icon' && method === 'POST') {
+        const idToken = getToken(request);
+        if (!idToken) return json({ error: 'Thiếu Authorization Token' }, 401, cors);
+        const { iconName } = await readJson(request);
+        
+        await fetch('https://analytics.locketcamera.com/2/httpapi', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            api_key: 'locket_amplitude_key',
+            events: [{
+              event_type: 'Customize the app icon',
+              user_id: decodeJwtUid(idToken),
+              event_properties: { icon: iconName || 'neon_pink' }
+            }]
+          })
+        });
+        return json({ success: true, icon: iconName }, 200, cors);
+      }
+
+      // 8. Custom Endpoint Execution Console (Dev)
+      if (path === '/api/call' && method === 'POST') {
+        const idToken = getToken(request);
+        if (!idToken) return json({ error: 'Thiếu Authorization Token' }, 401, cors);
+        const { endpoint, payload } = await readJson(request);
+        if (!endpoint) return json({ error: 'Thiếu tên endpoint' }, 400, cors);
+        return callLocket(endpoint, payload || {}, idToken, cors);
+      }
+
+      // 9. Healthcheck
       if (path === '/' || path === '/api/health') {
         return json({
           status: 'ok',
           firebase_configured: !!env.FIREBASE_API_KEY,
-          routes: [
-            'POST /api/login', 'POST /api/refresh',
-            'GET /api/profile[?uid=]', 'GET /api/feed', 'GET /api/friends'
-          ]
+          device: DEVICE.model_info.name,
+          app_version: DEVICE.app_version
         }, 200, cors);
       }
 
       return json({ error: 'Route không tồn tại', path }, 404, cors);
     } catch (err) {
-      return json({ error: 'Lỗi không xác định', detail: err.message }, 500, cors);
+      return json({ error: 'Lỗi máy chủ nội bộ', detail: err.message }, 500, cors);
     }
   }
 };
 
-// ===== Helpers =====
 function json(data, status, extra) {
   return new Response(JSON.stringify(data), {
     status,
@@ -223,26 +272,22 @@ function decodeJwtUid(token) {
     const payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
     const decoded = JSON.parse(atob(payload));
     return decoded.user_id || decoded.sub || null;
-  } catch {
-    return null;
-  }
+  } catch { return null; }
 }
 
 function decodeJwtClaim(token, claim) {
   try {
     const payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
     return JSON.parse(atob(payload))[claim] ?? null;
-  } catch {
-    return null;
-  }
+  } catch { return null; }
 }
 
 function mapFirebaseError(code) {
   const map = {
-    EMAIL_NOT_FOUND: 'Email không tồn tại',
-    INVALID_PASSWORD: 'Mật khẩu sai',
-    INVALID_LOGIN_CREDENTIALS: 'Email hoặc mật khẩu không đúng',
-    TOO_MANY_ATTEMPTS_TRY_LATER: 'Quá nhiều lần thử, vui lòng đợi'
+    EMAIL_NOT_FOUND: 'Tài khoản email không tồn tại',
+    INVALID_PASSWORD: 'Mật khẩu không chính xác',
+    INVALID_LOGIN_CREDENTIALS: 'Thông tin đăng nhập không hợp lệ',
+    TOO_MANY_ATTEMPTS_TRY_LATER: 'Quá nhiều lần thử thất bại, thử lại sau'
   };
   return map[code] || code || 'Đăng nhập thất bại';
 }
