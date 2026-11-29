@@ -1,0 +1,158 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ============================================================
+    // HÀM TIỆN ÍCH
+    // ============================================================
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userPath(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+
+    // Hồ sơ users của người đang đăng nhập
+    function myUserDoc() {
+      return get(userPath(request.auth.uid)).data;
+    }
+
+    function isActive() {
+      return isSignedIn() && myUserDoc().status == 'active';
+    }
+
+    function isAdmin() {
+      return isActive() && myUserDoc().role == 'admin';
+    }
+
+    function isAgency() {
+      return isActive() && myUserDoc().role == 'agency';
+    }
+
+    // usedQuota của một user: trước và sau khi request này được ghi
+    function usedBefore(uid) {
+      return get(userPath(uid)).data.get('usedQuota', 0);
+    }
+    function usedAfter(uid) {
+      return getAfter(userPath(uid)).data.get('usedQuota', 0);
+    }
+
+    // ============================================================
+    // USERS
+    // ============================================================
+    match /users/{uid} {
+
+      // Đọc 1 hồ sơ: chính mình (kể cả khi bị khóa, để trang đăng nhập
+      // biết trạng thái) hoặc admin.
+      allow get: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+
+      // Liệt kê / đếm users: chỉ admin (trang admin dùng orderBy, where, count)
+      allow list: if isAdmin();
+
+      // Tạo user: chỉ admin, role và status phải hợp lệ
+      allow create: if isAdmin()
+        && request.resource.data.role in ['admin', 'agency']
+        && request.resource.data.status in ['active', 'locked'];
+
+      // Sửa user:
+      // 1) Admin: toàn quyền (khóa, sửa hạn mức, ...)
+      // 2) Agency: chỉ được tự tăng usedQuota của chính mình đúng +1,
+      //    và không vượt quá maxQuota. Không đụng được field nào khác.
+      allow update: if isAdmin()
+        || (isAgency()
+            && request.auth.uid == uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usedQuota'])
+            && request.resource.data.usedQuota == resource.data.get('usedQuota', 0) + 1
+            && request.resource.data.usedQuota <= resource.data.get('maxQuota', 0));
+
+      // Xóa user: chỉ admin
+      allow delete: if isAdmin();
+    }
+
+    // ============================================================
+    // CODES
+    // ============================================================
+    match /codes/{code} {
+
+      // Trang kích hoạt (ẩn danh) đọc 1 mã theo ID: cho phép.
+      // Nhưng KHÔNG cho liệt kê: khách không thể lấy danh sách mã chưa dùng.
+      allow get: if true;
+
+      // Liệt kê / đếm:
+      // - Admin: tất cả
+      // - Agency: chỉ truy vấn có where('createdByUid', '==', uid của mình)
+      allow list: if isAdmin()
+        || (isAgency() && resource.data.createdByUid == request.auth.uid);
+
+      // Tạo mã:
+      // - Admin: không giới hạn
+      // - Agency: ID đúng định dạng PREFIX-XXXX-XXXX, đúng field, đúng người tạo,
+      //   và BẮT BUỘC cùng lúc tăng usedQuota của mình lên +1
+      //   (getAfter đọc trạng thái sau transaction) -> không thể tạo mã "lậu"
+      //   mà không tốn hạn mức.
+      allow create: if isAdmin()
+        || (isAgency()
+            && code.matches('^[A-Z0-9]{1,6}-[A-Z0-9]{4}-[A-Z0-9]{4}$')
+            && request.resource.data.keys().hasOnly([
+                 'code', 'createdBy', 'createdByUid', 'createdByRole', 'createdAt',
+                 'status', 'usedByUsername', 'usedAt', 'downloadedFilename', 'userAgent'])
+            && request.resource.data.code == code
+            && request.resource.data.createdByUid == request.auth.uid
+            && request.resource.data.createdBy == myUserDoc().username
+            && request.resource.data.createdByRole == 'agency'
+            && request.resource.data.status == 'unused'
+            && request.resource.data.usedByUsername == null
+            && request.resource.data.usedAt == null
+            && usedAfter(request.auth.uid) == usedBefore(request.auth.uid) + 1);
+
+      // Xóa mã:
+      // - Admin: mọi mã
+      // - Agency: chỉ mã của mình và còn chưa dùng
+      allow delete: if isAdmin()
+        || (isAgency()
+            && resource.data.createdByUid == request.auth.uid
+            && resource.data.status == 'unused');
+
+      // Sửa mã:
+      // 1) Admin: toàn quyền (reset, ...)
+      // 2) Ẩn danh (trang kích hoạt): chỉ được chuyển 'unused' -> 'used',
+      //    chỉ đụng đúng 5 field, và phải có người dùng + thời điểm dùng.
+      // Agency KHÔNG được reset mã đã dùng (tránh dùng lại mã vô hạn để lách
+      // hạn mức). Cần thì thêm nhánh riêng sau.
+      allow update: if isAdmin()
+        || (resource.data.status == 'unused'
+            && request.resource.data.status == 'used'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+                 ['status', 'usedByUsername', 'usedAt', 'downloadedFilename', 'userAgent'])
+            && request.resource.data.usedByUsername is string
+            && request.resource.data.usedAt is timestamp);
+    }
+
+    // ============================================================
+    // LOGS (nhật ký hoạt động của trang admin: chỉ ghi thêm)
+    // ============================================================
+    match /logs/{logId} {
+
+      // Chỉ admin xem nhật ký
+      allow read: if isAdmin();
+
+      // Admin ghi thêm; người ghi và giờ ghi phải là thật
+      // (byUid / by khớp tài khoản đang đăng nhập, createdAt = giờ server)
+      allow create: if isAdmin()
+        && request.resource.data.byUid == request.auth.uid
+        && request.resource.data.by == myUserDoc().username
+        && request.resource.data.createdAt == request.time;
+
+      // Nhật ký không được sửa hoặc xóa
+      allow update, delete: if false;
+    }
+
+    // ============================================================
+    // MẶC ĐỊNH: CHẶN MỌI COLLECTION KHÁC
+    // ============================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadType</key>
+  <string>Configuration</string>
+  <key>PayloadVersion</key>
+  <integer>1</integer>
+  <key>PayloadIdentifier</key>
+  <string>com.selfhosted.doh.6964AFCE-8B0A-4AAD-B3D0-E55FE924CD7C</string>
+  <key>PayloadUUID</key>
+  <string>12609E1E-4E24-49EC-8F17-5C24989AC814</string>
+  <key>PayloadDisplayName</key>
+  <string>Locket Gold</string>
+  <key>PayloadDescription</key>
+  <string>Người dùng: tuquangnam07
+Hạn sử dụng: 29/11/2027 (10:14)
+Hồ sơ DNS cấu hình kích hoạt bản quyền Locket Gold.</string>
+  <key>PayloadOrganization</key>
+  <string>Locket Gold • HSD: 29/11/2027</string>
+  <key>PayloadRemovalDisallowed</key>
+  <false/>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>PayloadType</key>
+      <string>com.apple.security.root</string>
+      <key>PayloadVersion</key>
+      <integer>1</integer>
+      <key>PayloadIdentifier</key>
+      <string>com.apple.security.root.632EF227-A36B-4290-BC98-714EC5D89B9F</string>
+      <key>PayloadUUID</key>
+      <string>0E1406CB-D65E-4665-A609-1384636E986C</string>
+      <key>PayloadDisplayName</key>
+      <string>DoVanHauMedia</string>
+      <key>PayloadDescription</key>
+      <string>Root certificate for tongkhoapp.com</string>
+      <key>PayloadCertificateFileName</key>
+      <string>Locket Gold 💛.cer</string>
+      <key>PayloadContent</key>
+      <data>MIIDbDCCAlSgAwIBAgIQAemEb2q3ETSWb6Q99uf87zANBgkqhkiG9w0BAQsFADBQMRcwFQYDVQQDEw5Ub25nS2hvQXBwIFZJUDETMBEGA1UEChMKVG9uZ0tob0FwcDETMBEGA1UECxMKTG9jYWwgUm9vdDELMAkGA1UEBhMCVk4wHhcNMjYxMTI3MDQyNjI5WhcNMzYxMTI1MDQyNjI5WjBQMRcwFQYDVQQDEw5Ub25nS2hvQXBwIFZJUDETMBEGA1UEChMKVG9uZ0tob0FwcDETMBEGA1UECxMKTG9jYWwgUm9vdDELMAkGA1UEBhMCVk4wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCWWwYXOfSbSQQzuIwDD+F9hhd29zpSWqLuN062wOqBBazIMRex/Vemh3FSliWTzwRcF/w2X8DqLaUt7Hiix/vrgJ7rvcpV2qjcC9CqFOSIlQJcGqXQKzDQ690gtkayjzwHtwrheWNSlde+nl9DwyvQl574XhWoIZPJKxesksw679SdpyazFAB69P9/rUhLD01F88reX5dRgTW71/FtkKLufXuOg6xb1OkFJQPeJ+3tzR+ktvYLrNGrUF9snX5+GV6i6LEwS5PWjn+7dFH/ApSfuOY2pWpCq6lQmMZaO30/DX1fNMpHExf4MBWpCqbntyHe6uXSKdZhhEqtb67Ywnk/AgMBAAGjQjBAMA8GA1UdEwEB/wQFMAMBAf8wDgYDVR0PAQH/BAQDAgGGMB0GA1UdDgQWBBQUo7ulqUEy6mv42IoujllybTiu+DANBgkqhkiG9w0BAQsFAAOCAQEAjYpK73CZDgC5o5oGe/mBtxvZ4zite85EWCOURqsTBNmvamTymL3+2S45idaoaj76QaM520RF7hg3L9IOG/mEqVQxNUUk89/pULuLpBzEuzyc6IRmORiWhN+dP2jsRWXKpg9fklrUvplkUOR1fANSDWFfldQ3LcoVpnZgh1+lwoT/1DixN5asVQzahLfhvvEO0u6B6Rq+PuQatPGxyBEpQ113JOW+scHH4PMEXQkNh8EFj4WY0bVDHz62JbbdNuL8EfQkKeH66ssBFR/+DtYeQp5A22RR9fekD7gdCrPWhcSNweDKze06DOt8jwPtdkEd7lGdfihtB9pvskmYeueeuA==</data>
+    </dict>
+    <dict>
+      <key>PayloadType</key>
+      <string>com.apple.dnsSettings.managed</string>
+      <key>PayloadVersion</key>
+      <integer>1</integer>
+      <key>PayloadIdentifier</key>
+      <string>com.apple.dnsSettings.managed.850CA059-733E-4B34-9E96-62B026EAB376</string>
+      <key>PayloadUUID</key>
+      <string>F5A6BA1C-D0BF-4DDE-8FD8-ED06728027C0</string>
+      <key>PayloadDisplayName</key>
+      <string>Locket Gold DNS</string>
+      <key>PayloadDescription</key>
+      <string>Người dùng: tuquangnam07
+Hạn sử dụng: 29/11/2027 (10:14)
+Hồ sơ DNS cấu hình kích hoạt bản quyền Locket Gold.</string>
+      <key>DNSSettings</key>
+      <dict>
+        <key>DNSProtocol</key>
+        <string>HTTPS</string>
+        <key>ServerURL</key>
+        <string>https://tongkhoapp.com/dns-query?token=u_ed1ed6d4893692db</string>
+        <key>SupplementalMatchDomains</key>
+        <array>
+          <string>api.locketcamera.com</string>
+          <string>api.revenuecat.com</string>
+          <string>api.rc-backup.com</string>
+          <string>firebaseremoteconfig.googleapis.com</string>
+          <string>us-central1-locket-4252a.cloudfunctions.net</string>
+          <string>duolingo.com</string>
+          <string>duolingo.cn</string>
+          <string>*.duolingo.com</string>
+          <string>*.duolingo.cn</string>
+          <string>ios-api-*.duolingo.com</string>
+          <string>ios-api-*.duolingo.cn</string>
+          <string>api*.duolingo.com</string>
+          <string>api*.duolingo.cn</string>
+        </array>
+      </dict>
+    </dict>
+  </array>
+</dict>
+</plist>
