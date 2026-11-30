@@ -315,3 +315,35 @@ LocketAPIError(message, status_code, response_data)	moments.post khi response c�
 StorageUploadError	Upload ảnh/video thất bại, video ≥6MB khi auto_compress=False, nén lỗi
 Exception trần	send_request_by_username, upload_avatar
 ValueError	send_reaction, delete_message
+
+
+
+
+
+Lệnh 1 — Chỉ kiểm tra HTTP Status (không in body)
+TOKEN="eyJraWQiOiJBNzFLSHciLCJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxOjY0MTAyOTA3NjA4Mzppb3M6Y2M4ZWI0NjI5MGQ2OWIyMzRmYTYwNiIsImF1ZCI6WyJwcm9qZWN0cy82NDEwMjkwNzYwODMiLCJwcm9qZWN0cy9sb2NrZXQtNDI1MmEiXSwicHJvdmlkZXIiOiJkZXZpY2VfY2hlY2tfZGV2aWNlX2lkZW50aWZpY2F0aW9uIiwiaXNzIjoiaHR0cHM6Ly9maXJlYmFzZWFwcGNoZWNrLmdvb2dsZWFwaXMuY29tLzY0MTAyOTA3NjA4MyIsImV4cCI6MTc5NTk4NTgzOCwiaWF0IjoxNzk1OTgyMjM4LCJqdGkiOiJBMHFCQ0k1MUdBVE1SOWNMVDlfUkxETVZha3FDbmxOUWk0QnRjdkRQY09zIn0.P1vPCBLF5H2h4smpgr_7unxTMIdWPTQ0RuAUieI7MAZHEV3X3K8DSck-GNChjCTKVp4yduH1R4CbinUrIEkylQLAN2oRXocpVas2cj02_RfbpA8XweSTu8cGNBdSAbH5JaYbXxb-6aKB7XduADApZas_kd1WMJ8AA3bZW_FWehJEV_zPk4ZduvqiW0JIBpGhqMcI1tR7umiAjK11C6GMZG4kPe5dvy24LYIQFVV_UU4IG0coTt-FiNiKjT76duAwiZ6q-2-zl5S7NYbeeSzDLSndRoGkhg_m9IkkCM2_pLfp4u3waty3WnaRm3B0mpz5lVk9xcni2atRmPR2h20hI4jokoMZMEmIFOm5GWfaOc8mxJilw5a4qiLY7RO1x2knWuBRQVoEvuChlt7cjsrOVPtRD_zfV5zQ_KApPqgInw0wy762AJyRkYMEeb1ITnuzF5Gdcmwm6ECctd56DD-AJ9UcxgXwqG9nuDmQUstkV8O6uiRREDgIB4OtPSrvT8kO"
+
+curl -s -o /dev/null -w "HTTP Status: %{http_code}\n" \
+  -X POST "https://api.locketcamera.com/createAccountWithEmailPassword" \
+  -H "Content-Type: application/json" \
+  -H "X-Firebase-AppCheck: $TOKEN" \
+  -H "User-Agent: com.locket.Locket/1.121.1 iPhone/18.2 hw/iPhone12_1" \
+  -d "{\"data\":{\"email\":\"test$(date +%s)@example.com\",\"password\":\"Test12345678\",\"client_email_verif\":true,\"client_token\":\"$(openssl rand -hex 20)\",\"platform\":\"ios\"}}"
+
+
+Lệnh 2 — Lấy response đầy đủ (có token)
+TOKEN="eyJraWQiOiJBNzFLSHciLCJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxOjY0MTAyOTA3NjA4Mzppb3M6Y2M4ZWI0NjI5MGQ2OWIyMzRmYTYwNiIsImF1ZCI6WyJwcm9qZWN0cy82NDEwMjkwNzYwODMiLCJwcm9qZWN0cy9sb2NrZXQtNDI1MmEiXSwicHJvdmlkZXIiOiJkZXZpY2VfY2hlY2tfZGV2aWNlX2lkZW50aWZpY2F0aW9uIiwiaXNzIjoiaHR0cHM6Ly9maXJlYmFzZWFwcGNoZWNrLmdvb2dsZWFwaXMuY29tLzY0MTAyOTA3NjA4MyIsImV4cCI6MTc5NTk4NTgzOCwiaWF0IjoxNzk1OTgyMjM4LCJqdGkiOiJBMHFCQ0k1MUdBVE1SOWNMVDlfUkxETVZha3FDbmxOUWk0QnRjdkRQY09zIn0.P1vPCBLF5H2h4smpgr_7unxTMIdWPTQ0RuAUieI7MAZHEV3X3K8DSck-GNChjCTKVp4yduH1R4CbinUrIEkylQLAN2oRXocpVas2cj02_RfbpA8XweSTu8cGNBdSAbH5JaYbXxb-6aKB7XduADApZas_kd1WMJ8AA3bZW_FWehJEV_zPk4ZduvqiW0JIBpGhqMcI1tR7umiAjK11C6GMZG4kPe5dvy24LYIQFVV_UU4IG0coTt-FiNiKjT76duAwiZ6q-2-zl5S7NYbeeSzDLSndRoGkhg_m9IkkCM2_pLfp4u3waty3WnaRm3B0mpz5lVk9xcni2atRmPR2h20hI4jokoMZMEmIFOm5GWfaOc8mxJilw5a4qiLY7RO1x2knWuBRQVoEvuChlt7cjsrOVPtRD_zfV5zQ_KApPqgInw0wy762AJyRkYMEeb1ITnuzF5Gdcmwm6ECctd56DD-AJ9UcxgXwqG9nuDmQUstkV8O6uiRREDgIB4OtPSrvT8kO"
+
+curl -X POST "https://api.locketcamera.com/createAccountWithEmailPassword" \
+  -H "Content-Type: application/json" \
+  -H "X-Firebase-AppCheck: $TOKEN" \
+  -H "User-Agent: com.locket.Locket/1.121.1 iPhone/18.2 hw/iPhone12_1" \
+  -d "{
+    \"data\": {
+      \"email\": \"test$(date +%s)@example.com\",
+      \"password\": \"Test12345678\",
+      \"client_email_verif\": true,
+      \"client_token\": \"$(openssl rand -hex 20)\",
+      \"platform\": \"ios\"
+    }
+  }"
