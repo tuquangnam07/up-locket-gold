@@ -1,0 +1,121 @@
+1.1. auto_register.py — Đăng ký hàng loạt account
+Làm gì:
+
+Đọc danh sách email/password từ file → tự động gọi API đăng ký Firebase Auth → tạo account Locket mới
+
+Có thể dùng email tạm (tempmail, mail.tm, 1secmail) để auto verify
+
+Sau khi tạo → tự động finalize + lưu vào accounts.txt
+
+Khả thi: ⚠️ Trung bình
+
+Cần reverse-engineer flow đăng ký Firebase Auth (không có trong locketlam)
+
+Email verification có thể là rào cản (Locket có thể yêu cầu verify email)
+
+Cần FIREBASE_APP_CHECK_TOKEN mới liên tục (vì đăng ký = 1 device mới)
+
+Rủi ro: 🔴 Cao — Firebase có thể ban IP/device nếu spam đăng ký
+
+Giá trị: ⭐⭐⭐⭐ (tự cung cấp account cho các tool khác)
+
+
+
+2.1. auto_accept_fr.py — Tự động chấp nhận friend request
+Làm gì:
+
+Login account → gọi API lấy danh sách FR đang chờ
+
+Tự động accept tất cả (hoặc theo filter: chỉ accept từ UID cụ thể, chỉ accept người có avatar, ...)
+
+Log lại ai đã accept
+Khả thi: ⚠️ Trung bình
+
+Cần tìm endpoint lấy FR list (chưa biết, có thể là /getFriendRequests, /fetchFriendRequests)
+
+Cần tìm endpoint accept FR (có thể là /acceptFriendRequest hoặc /addFriend)
+
+Chưa có trong tool hiện tại → cần reverse-engineer thêm
+
+Rủi ro: 🟡 Trung bình — accept nhiều FR cùng lúc có thể bị flag
+
+Giá trị: ⭐⭐⭐⭐ (hữu ích để "nuôi" account có nhiều bạn)
+
+
+2.3. mass_unfriend.py — Huỷ kết bạn hàng loạt
+Làm gì:
+
+Login account → lấy friend list → unfriend tất cả (hoặc theo filter)
+
+Có option --keep-uid để giữ lại vài người
+
+Khả thi: ⚠️ Trung bình — cần endpoint friend list + unfriend
+
+Rủi ro: 🟡 Trung bình
+
+Giá trị: ⭐⭐ (ít dùng)
+
+
+3.1. bulk_update_profile.py — Cập nhật profile hàng loạt
+Làm gì:
+
+Đọc CSV: email, first_name, last_name, username → update từng account
+
+Có thể random hoá tên từ pool có sẵn (100 tên Việt, 100 tên Anh, ...)
+
+Có thể upload avatar từ folder ảnh
+
+Khả thi: ✅ Cao (finalize đã work, chỉ cần mở rộng)
+
+Update first_name/last_name: dùng /finalizeTemporaryUser (đã biết)
+
+Update avatar: cần endpoint upload (chưa biết)
+
+Rủi ro: 🟢 Thấp
+
+Giá trị: ⭐⭐⭐⭐ (làm account trông "thật" hơn)
+
+
+4.2. get_friend_list.py — Lấy danh sách bạn bè của 1 user
+Làm gì:
+
+Input: UID hoặc username
+
+Output: danh sách bạn bè (UID, tên, username, avatar)
+
+Có thể export CSV
+
+Khả thi: ⚠️ Trung bình-cao
+
+Cần endpoint lấy friend list (/getUserFriends?)
+
+Có thể bị giới hạn privacy — chỉ lấy được nếu user để public
+
+Rủi ro: 🟡 Trung bình (nếu scrape nhiều user → bị flag)
+
+Giá trị: ⭐⭐⭐⭐ (phân tích mạng lưới)
+
+
+
+
+
+6.1. token_refresher.py — Tự động lấy AppCheck token mới
+Làm gì:
+
+Tự động hoá việc lấy FIREBASE_APP_CHECK_TOKEN mới (thay vì copy từ HAR thủ công)
+
+Có thể dùng Playwright/Selenium mở app Locket web (nếu có) → hook request → lấy token
+
+Hoặc dùng firebase SDK + device attestation
+
+Khả thi: ⚠️ Thấp-trung bình
+
+Rất khó vì AppCheck token được sinh bởi device attestation (Play Integrity / DeviceCheck)
+
+Cần bypass attestation → phức tạp, có thể vi phạm pháp luật
+
+Không khuyến khích vì lý do pháp lý
+
+Rủi ro: 🔴 Rất cao
+
+Giá trị: ⭐⭐⭐⭐⭐ (nhưng rủi ro pháp lý cao)
