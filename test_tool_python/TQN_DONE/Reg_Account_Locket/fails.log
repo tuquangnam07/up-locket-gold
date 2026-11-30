@@ -1,0 +1,10 @@
+{"idx": 6, "reason": "rate_limit_burst", "token": "token#1", "proxy": "direct", "time": "2026-11-30 22:36:05"}
+{"idx": 1, "reason": "rate_limit_burst", "token": "token#1", "proxy": "direct", "time": "2026-11-30 22:53:19"}
+{"idx": 6, "reason": "rate_limit_burst", "token": "token#1", "proxy": "direct", "time": "2026-12-01 01:39:00"}
+{"idx": 1, "reason": "rate_limit_burst", "token": "token#1", "proxy": "direct", "time": "2026-12-01 01:44:35"}
+{"idx": 1, "reason": "token_dead", "token": "token#1", "proxy": "direct", "time": "2026-12-01 01:45:04"}
+{"idx": 6, "reason": "retry_exhausted", "token": "token#1", "proxy": "direct", "time": "2026-12-01 02:40:12", "error": "http_502"}
+{"idx": 7, "reason": "retry_exhausted", "token": "token#1", "proxy": "direct", "time": "2026-12-01 02:40:20", "error": "http_502"}
+{"idx": 8, "reason": "retry_exhausted", "token": "token#1", "proxy": "direct", "time": "2026-12-01 02:40:28", "error": "http_502"}
+{"idx": 9, "reason": "retry_exhausted", "token": "token#1", "proxy": "direct", "time": "2026-12-01 02:40:36", "error": "http_502"}
+{"idx": 10, "reason": "retry_exhausted", "token": "token#1", "proxy": "direct", "time": "2026-12-01 02:40:45", "error": "http_502"}
