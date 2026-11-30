@@ -1,9 +1,0 @@
-TOKEN="eyJraWQiOiJBNzFLSHciLCJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxOjY0MTAyOTA3NjA4Mzppb3M6Y2M4ZWI0NjI5MGQ2OWIyMzRmYTYwNiIsImF1ZCI6WyJwcm9qZWN0cy82NDEwMjkwNzYwODMiLCJwcm9qZWN0cy9sb2NrZXQtNDI1MmEiXSwicHJvdmlkZXIiOiJkZXZpY2VfY2hlY2tfZGV2aWNlX2lkZW50aWZpY2F0aW9uIiwiaXNzIjoiaHR0cHM6Ly9maXJlYmFzZWFwcGNoZWNrLmdvb2dsZWFwaXMuY29tLzY0MTAyOTA3NjA4MyIsImV4cCI6MTc5NjAwODQxNSwiaWF0IjoxNzk2MDA0ODE1LCJqdGkiOiJGbllIUXNyN203ZHdCN2t2NGMwOWNhcEpVZFNNUHNpNDBLNS05MnE3WGRZIn0.en3b9eASCgp1PT7L7crVyo9VHZ_Gf25yo-FktaE7K9HXqqxkdqfBuc4HSDFPtTzD5Kl4eDEqm_PBRlsDvJ5zefTN1nAfCTzivjUJhjTw5EkE0DdwcC0R-PBIyEDCeOLzHgrguX6Ng-LX8yZSwvQjd1P_BCopFdeAg4SeCA4YUM4Vj9eSZDJmbaLOtiScVq7isskhtk_ZR95SM3ElQry49IFXDImRj6NexPOPPWXxFpUotIYGX5TKXxLzFuBJntCmOuaV_ahmofOn4nhnEgaaBEnJi_K-kUQo6MGq9B-ejETVEd82qcDXC7XYQyz1dNz1XJ0N8bjfcugy8vvwLVCa2TkG_6D07uBzqGmrklr9kIMUuLZTxK4dPWcCP9tScRXBtzhEjoBQBMGTQC6ZRfCJBRpuccj6C5hGu4ZQqvTj4owPnHYEiRPMx8hgPJVH--GZ8E2BVT0a_7aFxxYehQ_O1QCgfVFwu6f1SDmW5TC4bImtBftnFbn4LI7AZdpSXHA_"
-
-curl -s -o /dev/null -w "HTTP Status: %{http_code}\n" \
-  -X POST "https://api.locketcamera.com/createAccountWithEmailPassword" \
-  -H "Content-Type: application/json" \
-  -H "X-Firebase-AppCheck: $TOKEN" \
-  -H "User-Agent: com.locket.Locket/1.121.1 iPhone/18.2 hw/iPhone12_1" \
-  -d "{\"data\":{\"email\":\"test$(date +%s)@example.com\",\"password\":\"Test12345678\",\"client_email_verif\":true,\"client_token\":\"$(openssl rand -hex 20)\",\"platform\":\"ios\"}}"
-  

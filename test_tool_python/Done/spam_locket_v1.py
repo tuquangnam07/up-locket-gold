@@ -12,7 +12,7 @@ init(autoreset=True)
 
 # ==================== CẤU HÌNH CHUNG ====================
 # Token AppCheck của bạn (dán token còn hạn vào đây)
-FIREBASE_APP_CHECK_TOKEN = "eyJraWQiOiJBNzFLSHciLCJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxOjY0MTAyOTA3NjA4Mzppb3M6Y2M4ZWI0NjI5MGQ2OWIyMzRmYTYwNiIsImF1ZCI6WyJwcm9qZWN0cy82NDEwMjkwNzYwODMiLCJwcm9qZWN0cy9sb2NrZXQtNDI1MmEiXSwicHJvdmlkZXIiOiJkZXZpY2VfY2hlY2tfZGV2aWNlX2lkZW50aWZpY2F0aW9uIiwiaXNzIjoiaHR0cHM6Ly9maXJlYmFzZWFwcGNoZWNrLmdvb2dsZWFwaXMuY29tLzY0MTAyOTA3NjA4MyIsImV4cCI6MTc5NTk4NTgzOCwiaWF0IjoxNzk1OTgyMjM4LCJqdGkiOiJBMHFCQ0k1MUdBVE1SOWNMVDlfUkxETVZha3FDbmxOUWk0QnRjdkRQY09zIn0.P1vPCBLF5H2h4smpgr_7unxTMIdWPTQ0RuAUieI7MAZHEV3X3K8DSck-GNChjCTKVp4yduH1R4CbinUrIEkylQLAN2oRXocpVas2cj02_RfbpA8XweSTu8cGNBdSAbH5JaYbXxb-6aKB7XduADApZas_kd1WMJ8AA3bZW_FWehJEV_zPk4ZduvqiW0JIBpGhqMcI1tR7umiAjK11C6GMZG4kPe5dvy24LYIQFVV_UU4IG0coTt-FiNiKjT76duAwiZ6q-2-zl5S7NYbeeSzDLSndRoGkhg_m9IkkCM2_pLfp4u3waty3WnaRm3B0mpz5lVk9xcni2atRmPR2h20hI4jokoMZMEmIFOm5GWfaOc8mxJilw5a4qiLY7RO1x2knWuBRQVoEvuChlt7cjsrOVPtRD_zfV5zQ_KApPqgInw0wy762AJyRkYMEeb1ITnuzF5Gdcmwm6ECctd56DD-AJ9UcxgXwqG9nuDmQUstkV8O6uiRREDgIB4OtPSrvT8kO"
+FIREBASE_APP_CHECK_TOKEN = ""
 
 # Số yêu cầu "boost" thêm sau yêu cầu đầu tiên cho mỗi tài khoản
 BOOST_REQUESTS = 5  # Đặt 0 nếu chỉ muốn gửi 1 yêu cầu/tài khoản
