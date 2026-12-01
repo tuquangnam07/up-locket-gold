@@ -215,12 +215,12 @@ Khi sửa đổi, ưu tiên thay đổi nhỏ, giữ logic nghiệp vụ đồng
 - Các Worker trong repository có thể là những phiên bản hoặc triển khai khác nhau; tên thư mục không đảm bảo đang khớp với production.
 - Profile và dữ liệu Locket công khai có thể thay đổi hoặc không truy cập được; không đảm bảo độ chính xác/khả dụng.
 - Mã trong `API_Tham_Khao/` và `Tool_Python/` không được cài đặt, build hoặc kiểm định như một phần của website chính.
-- Chưa có license tổng thể ở root; cần xác minh quyền phân phối của mã nguồn và tài nguyên trước khi phát hành lại.
+- `LICENSE` ở root áp dụng cho phần mã nguồn mà Từ Quang Nam có quyền cấp phép; cần xác minh quyền phân phối của mã nguồn và tài nguyên khác trước khi phát hành lại.
 - Locket, Firebase, Cloudflare và SePay là các dịch vụ/nhãn hiệu của chủ sở hữu tương ứng. Repository không mặc nhiên được các bên này chứng thực hoặc bảo trợ.
 
 ## Giấy phép và ghi công
 
-Chưa tìm thấy tệp `LICENSE` ở cấp root trong repository. Một số thư mục tham khảo có giấy phép riêng; giấy phép của chúng không tự động áp dụng cho toàn bộ dự án. Trước khi công khai, hãy xác định chủ sở hữu và giấy phép của từng phần mã, tài liệu, hình ảnh, profile và tài sản được phân phối.
+Phần mã nguồn do Từ Quang Nam sở hữu được cấp phép theo Apache License 2.0; xem [LICENSE](./LICENSE). Giấy phép này không tự động áp dụng cho mã, tài liệu, hình ảnh, profile hoặc tài sản của bên thứ ba trong repository. Hãy giữ nguyên thông báo và giấy phép riêng của từng thành phần, đồng thời xác minh quyền phân phối trước khi phát hành lại.
 
 ---
 
