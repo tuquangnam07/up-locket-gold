@@ -20,7 +20,7 @@
     7. Delay giữa các lần submit worker (input delay, mặc định 3s)
 
   ─────────────────────────────────────────────────────────────────────
-  CẢI TIẾN so với bản v2:
+  CẢI TIẾN:
     ✓ Bỏ hoàn toàn birthday (Locket KHÔNG có endpoint — đã test 404)
     ✓ Prefix username: tuquangnam_ (thay tqnreg_)
     ✓ Multithreading an toàn với lock
