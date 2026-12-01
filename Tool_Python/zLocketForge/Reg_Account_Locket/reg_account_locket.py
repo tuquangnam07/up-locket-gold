@@ -1,5 +1,5 @@
 # =====================================================================
-# LOCKET REGISTER v3.2 — FIX 429 + MULTI-TOKEN + FAST
+# LOCKET REGISTER v1.0 — FIX 429 + MULTI-TOKEN + FAST
 # Fix chính:
 #   ✓ Bỏ verifyCustomToken (chỉ decode UID từ custom JWT) → giảm 50% request
 #   ✓ Phát hiện 429 diện rộng → cooldown token, dừng worker (không thử proxy vô ích)
@@ -328,7 +328,7 @@ def display_account(info, idx, total):
 # ==================== Main ====================
 def main():
     print(Fore.CYAN + "╔═══════════════════════════════════════════════════════╗")
-    print("║   LOCKET REGISTER v3.2 — FIX 429 + MULTI-TOKEN       ║")
+    print("║   LOCKET REGISTER v1.0 — FIX 429 + MULTI-TOKEN       ║")
     print("╚═══════════════════════════════════════════════════════╝" + Style.RESET_ALL)
 
     # --- 1. Tokens ---

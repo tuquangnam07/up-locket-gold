@@ -1,7 +1,7 @@
 # =====================================================================
 # LOCKET REGISTER v1.1 — FULL LOGGING + ROBUST ERROR HANDLING
 # =====================================================================
-# Thay đổi so với v3.2:
+# Thay đổi so với v1.0:
 #   ✓ VERBOSE mode: log request/response đầy đủ ra debug.log
 #   ✓ Log mọi fail (trước đây "other" im lặng)
 #   ✓ Sửa bug "burst" log sai khi chỉ cạn retry

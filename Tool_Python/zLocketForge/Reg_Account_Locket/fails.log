@@ -8,3 +8,7 @@
 {"idx": 8, "reason": "retry_exhausted", "token": "token#1", "proxy": "direct", "time": "2026-12-01 02:40:28", "error": "http_502"}
 {"idx": 9, "reason": "retry_exhausted", "token": "token#1", "proxy": "direct", "time": "2026-12-01 02:40:36", "error": "http_502"}
 {"idx": 10, "reason": "retry_exhausted", "token": "token#1", "proxy": "direct", "time": "2026-12-01 02:40:45", "error": "http_502"}
+{"idx": 6, "reason": "retry_exhausted", "token": "token#1", "proxy": "direct", "time": "2026-12-01 08:22:37", "error": "http_502"}
+{"idx": 6, "reason": "retry_exhausted", "token": "token#1", "proxy": "direct", "time": "2026-12-01 09:52:10", "error": "http_502"}
+{"idx": 1, "reason": "retry_exhausted", "token": "token#1", "proxy": "direct", "time": "2026-12-01 10:07:48", "error": "http_502"}
+{"idx": 1, "reason": "retry_exhausted", "token": "token#1", "proxy": "direct", "time": "2026-12-01 10:10:01", "error": "http_502"}
