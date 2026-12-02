@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFC21A">
+<meta name="description" content="Locket Gold — Nhập và lưu tài khoản Locket vào /accounts-locket.">
+<title>Locket Gold 💛 — Quản lý tài khoản (/accounts-locket)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💛%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0}
+:root{
+  --gold:#FFC21A;--gold-text:#8A5A00;--ink:#101426;--ink-2:#3A4058;
+  --mist:#EEF1F8;--paper:#fff;--line:#D9DEEC;--focus:#4B3FF0;
+  --ok:#137A52;--ok-bg:#E7F8F0;--danger:#B42318;--danger-bg:#FDECEA;
+  --info:#0E7490;--info-bg:#E6F7FB;--warn:#B45309;--warn-bg:#FEF3E2;
+  --display:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;
+  --body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --curve:clamp(28px,6vw,56px);
+  --shadow-sm:0 2px 10px rgba(16,20,38,.05);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:400 1rem/1.65 var(--body);color:var(--ink);background:var(--mist);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;min-height:100dvh}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.wrap{width:min(100% - 40px,1080px);margin-inline:auto}
+.i{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.h{fill:currentColor;stroke:none}
+
+.bar{background:var(--ink);color:#fff;font-size:.875rem;text-align:center;padding:10px 16px}
+.bar strong{color:var(--gold);font-weight:700}
+.bar a{color:var(--gold);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+
+.hero{background:var(--gold);border-radius:0 0 var(--curve) var(--curve);padding-bottom:clamp(36px,6vw,52px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px 22px}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.2rem var(--display);letter-spacing:-.02em;text-decoration:none}
+.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--ink);color:var(--gold);display:grid;place-items:center}
+.brand-mark svg{width:18px;height:18px}
+.nav-links{display:flex;align-items:center;gap:20px;font-weight:600;font-size:.95rem}
+.nav-links a:not(.btn){text-decoration:none;display:none}
+.nav-links a:not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
+@media(min-width:760px){.nav-links a:not(.btn){display:inline}}
+.hero-head{max-width:60ch}
+h1{font:800 clamp(2.2rem,6vw,3.6rem)/1.04 var(--display);letter-spacing:-.035em;text-wrap:balance}
+.lead{margin-top:14px;max-width:52ch;font-size:1.0625rem}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:2px solid var(--ink);font:700 .975rem var(--body);text-decoration:none;cursor:pointer;transition:background .2s,color .2s,transform .15s,border-color .2s,opacity .2s;background:none}
+.btn:active:not(:disabled){transform:scale(.98)}
+.btn-solid{background:var(--ink);color:#fff}
+.btn-solid:hover:not(:disabled){background:#242a4a}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-ghost{background:var(--paper);color:var(--ink-2);border-color:var(--line)}
+.btn-ghost:hover:not(:disabled){background:var(--mist);border-color:var(--ink)}
+.btn-sm{min-height:40px;padding:0 18px;font-size:.9rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+main{display:grid;gap:24px;align-items:start;padding-block:clamp(28px,5vw,48px) 56px}
+@media(min-width:920px){main{grid-template-columns:1fr 380px}}
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:22px 20px;box-shadow:var(--shadow-sm)}
+@media(min-width:640px){.panel{padding:28px}}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.card-head h2{font:800 1.3rem var(--display);letter-spacing:-.02em}
+.badge{font:700 .72rem var(--body);letter-spacing:.4px;text-transform:uppercase;padding:5px 12px;border-radius:999px;color:var(--gold-text);background:#FFF6D6;border:1px solid #F5D98A;display:inline-flex;align-items:center;gap:4px;flex:none}
+.badge.ok{color:var(--ok);background:var(--ok-bg);border-color:#b9ecd6}
+.badge.err{color:var(--danger);background:var(--danger-bg);border-color:#F1C0BB}
+
+.auth-grid{display:grid;gap:12px;margin-bottom:14px}
+@media(min-width:600px){.auth-grid{grid-template-columns:1fr 1fr}}
+.input-ctrl{width:100%;height:44px;padding:0 14px;background:var(--mist);border:1.5px solid var(--line);border-radius:12px;color:var(--ink);font:500 .92rem var(--body);outline:none}
+.input-ctrl:focus{background:#fff;border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,194,26,.35)}
+.auth-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:var(--mist);border:1px solid var(--line);margin-bottom:18px;font-size:.88rem}
+
+.field{margin-bottom:16px}
+.field label{display:block;font:700 .72rem var(--body);letter-spacing:.6px;text-transform:uppercase;color:var(--ink-2);margin-bottom:8px}
+textarea{width:100%;min-height:180px;padding:14px 16px;background:var(--mist);border:1.5px solid var(--line);border-radius:15px;color:var(--ink);font:500 .9rem/1.7 ui-monospace,Menlo,monospace;outline:none;resize:vertical}
+textarea::placeholder{color:#8b93a9;font-weight:400}
+textarea:focus{background:#fff;border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,194,26,.35)}
+textarea:disabled{opacity:.6;cursor:not-allowed}
+.hint{font-size:.82rem;color:#6f7690;margin-top:7px;padding-left:2px;line-height:1.45}
+.hint code{background:var(--mist);padding:1px 6px;border-radius:5px;font-size:.9em;border:1px solid var(--line)}
+
+.actions-row{display:grid;grid-template-columns:1fr auto auto;gap:10px;margin-top:4px}
+@media(max-width:560px){.actions-row{grid-template-columns:1fr 1fr}}
+.btn-primary{width:100%;padding:16px;font-size:1rem;color:var(--ink);background:var(--gold);border:2px solid var(--ink);box-shadow:0 12px 28px -10px rgba(255,194,26,.6)}
+.btn-primary:hover:not(:disabled){background:#ffd152}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(16,20,38,.25);border-top-color:var(--ink);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.status{margin-top:14px;text-align:center;font-size:.88rem;font-weight:700;min-height:20px;line-height:1.5}
+.status.ok{color:var(--ok)}
+.status.err{color:var(--danger)}
+.status.info{color:var(--info)}
+
+.preview-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.preview-head h3{font:800 1.05rem var(--display);letter-spacing:-.01em}
+.preview-head .stats{display:flex;gap:8px;flex-wrap:wrap;font-size:.8rem;font-weight:700}
+.stat{padding:3px 10px;border-radius:999px;border:1px solid}
+.stat.ok{color:var(--ok);background:var(--ok-bg);border-color:#b9ecd6}
+.stat.err{color:var(--danger);background:var(--danger-bg);border-color:#F1C0BB}
+.stat.dup{color:var(--warn);background:var(--warn-bg);border-color:#f8d9a8}
+
+.preview-table{border:1.5px solid var(--line);border-radius:18px;overflow:hidden;max-height:360px;overflow-y:auto}
+.preview-table table{width:100%;border-collapse:collapse;font-size:.85rem}
+.preview-table th{position:sticky;top:0;background:var(--mist);padding:10px 12px;text-align:left;font:800 .68rem var(--body);letter-spacing:.4px;text-transform:uppercase;color:#6f7690;border-bottom:1px solid var(--line);z-index:1}
+.preview-table td{padding:9px 12px;border-bottom:1px solid var(--line);word-break:break-all}
+.preview-table tr:last-child td{border-bottom:none}
+.preview-table tr.invalid td{background:#FFF5F4;color:var(--danger)}
+.preview-table tr.dup td{background:#FFFBEB}
+.preview-table .idx{width:36px;color:#8b93a9;font-weight:700}
+.preview-table .u{font-weight:700}
+.preview-table .p{font-family:ui-monospace,Menlo,monospace;color:var(--ink-2);font-size:.82rem}
+.preview-table .st{width:70px;text-align:right;font-weight:800;font-size:.75rem}
+.st.ok{color:var(--ok)}
+.st.err{color:var(--danger)}
+.st.dup{color:var(--warn)}
+.empty{text-align:center;padding:34px 16px;border:2px dashed var(--line);border-radius:18px;color:#6f7690;font-size:.9rem}
+.empty-ico{font-size:34px;margin-bottom:8px}
+
+.saved-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.saved-head h3{font:800 1.1rem var(--display);letter-spacing:-.01em}
+.saved-actions{display:flex;gap:8px;flex-wrap:wrap}
+.saved-actions .btn{min-height:38px;padding:0 14px;font-size:.82rem}
+.saved-list{display:grid;gap:10px;max-height:500px;overflow-y:auto}
+.saved-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;transition:border-color .2s}
+.saved-item:hover{border-color:var(--ink)}
+.saved-item .av{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;font:800 1rem var(--display);color:var(--gold-text);background:linear-gradient(135deg,#FFE9B8,#FFD47A);border:2px solid var(--gold)}
+.saved-item .info{flex:1;min-width:0}
+.saved-item .u{font-weight:800;font-size:.92rem;word-break:break-all}
+.saved-item .p{font-family:ui-monospace,Menlo,monospace;font-size:.8rem;color:#6f7690;word-break:break-all;margin-top:2px}
+.saved-item .ops{display:flex;gap:6px;flex:none}
+.saved-item .ops button{border:1px solid var(--line);background:var(--paper);color:var(--ink-2);width:34px;height:34px;border-radius:9px;cursor:pointer;display:grid;place-items:center;font-size:13px;transition:background .2s,color .2s,border-color .2s}
+.saved-item .ops button:hover{background:var(--mist);border-color:var(--ink);color:var(--ink)}
+.saved-item .ops button.del:hover{background:var(--danger);border-color:var(--danger);color:#fff}
+
+.side{display:grid;gap:20px}
+@media(min-width:920px){.side{position:sticky;top:16px}}
+.license-card{border-radius:24px;border:1px solid #F5D98A;background:linear-gradient(160deg,#FFF6D6,var(--paper) 70%);padding:20px 18px;box-shadow:var(--shadow-sm)}
+.license-card h4{font:800 .72rem var(--body);letter-spacing:.7px;text-transform:uppercase;color:var(--gold-text);margin-bottom:13px;display:flex;align-items:center;gap:7px}
+.license-card h4::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(255,194,26,.25)}
+.license-row{display:flex;align-items:flex-start;gap:9px;padding:7px 0;border-bottom:1px dashed #EADFC8;font-size:.82rem;line-height:1.5}
+.license-row:last-child{border-bottom:none;padding-bottom:0}
+.license-row .k{flex-shrink:0;width:84px;color:#8A6A2A;font:800 .7rem var(--body);letter-spacing:.3px;text-transform:uppercase;padding-top:1px}
+.license-row .v{color:var(--ink);font-weight:700;flex:1;word-break:break-all}
+.license-row .v.ok{color:var(--ok)}
+.license-row .v.err{color:var(--danger)}
+
+.cta-dealer{border-radius:18px;padding:16px;background:var(--ink);color:#fff;text-align:center;box-shadow:var(--shadow-sm)}
+.cta-dealer h5{font:800 .95rem var(--display);color:var(--gold);margin-bottom:5px}
+.cta-dealer p{font-size:.8rem;color:#C5CBE0;line-height:1.55;margin-bottom:12px}
+.cta-dealer a{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:999px;background:var(--gold);color:var(--ink);text-decoration:none;font:700 .85rem var(--body)}
+
+.footer-cta{background:var(--ink);color:#fff;border-radius:var(--curve) var(--curve) 0 0;margin-top:clamp(40px,7vw,72px)}
+.footer-cta .inner{display:grid;gap:28px;align-items:center;padding-block:56px 40px}
+@media(min-width:760px){.footer-cta .inner{grid-template-columns:1fr auto}}
+.footer-cta h2{font:800 clamp(1.6rem,4vw,2.2rem)/1.1 var(--display);letter-spacing:-.025em}
+.footer-cta p{margin-top:10px;color:#C5CBE0;max-width:46ch;font-size:.95rem}
+.footer-cta .actions{display:flex;flex-wrap:wrap;gap:12px}
+.footer-cta .btn-gold{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.footer-cta .btn-wline{background:transparent;border-color:#fff;color:#fff}
+.footer-cta .btn-wline:hover{background:#fff;color:var(--ink)}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-block:22px 28px;border-top:1px solid rgba(255,255,255,.14);font-size:.82rem;color:#9EA6C4}
+.legal b{color:#fff;font-weight:700}
+
+.toast{position:fixed;bottom:18px;left:50%;z-index:2000;transform:translateX(-50%) translateY(140px);background:var(--ink);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 18px;font-size:.85rem;font-weight:700;color:#fff;box-shadow:0 18px 44px -10px rgba(0,0,0,.5);transition:transform .4s var(--ease);max-width:min(92vw,420px);display:flex;align-items:center;gap:9px}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.success{border-color:rgba(19,122,82,.7)}
+.toast.error{border-color:rgba(180,35,24,.7)}
+.toast.info{border-color:rgba(14,116,144,.7)}
+.toast.warn{border-color:rgba(255,194,26,.7)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+</svg>
+
+<div class="bar">
+  <strong>Locket Gold</strong> — Lưu tài khoản Locket vào collection riêng <code>accounts-locket</code>.
+  <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">Mở Firebase Console →</a>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a class="brand" href="./">
+        <span class="brand-mark"><svg class="h" viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg></span>
+        Locket Gold
+      </a>
+      <div class="nav-links">
+        <a href="#form">Nhập tài khoản</a>
+        <a href="#saved">Đã lưu</a>
+        <a class="btn btn-solid btn-sm" href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase</a>
+      </div>
+    </nav>
+    <div class="hero-head">
+      <h1>Quản lý tài khoản Locket 💛</h1>
+      <p class="lead">Dán danh sách tài khoản theo định dạng <code>username:password</code>. Hệ thống kiểm tra trùng, xem trước và lưu vào collection riêng <b>accounts-locket</b>.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div>
+    <section class="panel" id="form" aria-labelledby="h-form">
+      <div class="card-head">
+        <h2 id="h-form">Nhập tài khoản</h2>
+        <span class="badge" id="connBadge">🔒 Chưa đăng nhập</span>
+      </div>
+
+      <div class="auth-bar" id="authBar">
+        <span id="authStateText">Đăng nhập tài khoản <code>admin</code> để ghi/đọc <code>accounts-locket</code>.</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn" style="display:none">Đăng xuất</button>
+      </div>
+
+      <div class="auth-grid" id="loginForm">
+        <input type="email" class="input-ctrl" id="adminEmail" placeholder="@locketgold.local" autocomplete="username">
+        <div style="display:flex;gap:8px">
+          <input type="password" class="input-ctrl" id="adminPass" placeholder="Mật khẩu" autocomplete="current-password">
+          <button type="button" class="btn btn-solid btn-sm" id="loginBtn">Đăng nhập</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="input">Danh sách tài khoản</label>
+        <textarea id="input" spellcheck="false" autocapitalize="off" autocomplete="off" disabled
+          placeholder="tuquangnam07:matkhau123&#10;user2:pass456&#10;user3:pass789"></textarea>
+        <p class="hint">Mỗi dòng một tài khoản theo dạng <code>username:password</code>. Dòng trống sẽ bị bỏ qua. Tối đa 500 dòng/lần.</p>
+      </div>
+
+      <div class="actions-row">
+        <button type="button" class="btn btn-primary" id="saveBtn" disabled>
+          <span id="saveBtnText">Lưu lên Firebase</span>
+        </button>
+        <button type="button" class="btn btn-ghost" id="previewBtn">Xem trước</button>
+        <button type="button" class="btn btn-ghost" id="clearBtn">Xoá</button>
+      </div>
+
+      <div class="status" id="status"></div>
+    </section>
+
+    <section class="panel" id="previewPanel" style="margin-top:24px;display:none" aria-labelledby="h-preview">
+      <div class="preview-head">
+        <h3 id="h-preview">Xem trước</h3>
+        <div class="stats" id="previewStats"></div>
+      </div>
+      <div class="preview-table" id="previewTable"></div>
+    </section>
+
+    <section class="panel" id="saved" style="margin-top:24px" aria-labelledby="h-saved">
+      <div class="saved-head">
+        <h3 id="h-saved">Tài khoản đã lưu</h3>
+        <div class="saved-actions">
+          <button type="button" class="btn btn-ghost" id="refreshBtn" disabled>
+            <svg class="i" aria-hidden="true"><use href="#refresh"/></svg>Tải lại
+          </button>
+          <button type="button" class="btn btn-ghost" id="exportBtn" disabled>
+            <svg class="i" aria-hidden="true"><use href="#copy"/></svg>Export
+          </button>
+        </div>
+      </div>
+      <div id="savedList">
+        <div class="empty">
+          <div class="empty-ico">🔒</div>
+          Đăng nhập tài khoản <b>admin</b> để xem danh sách từ <code>accounts-locket</code>.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="side">
+    <div class="license-card">
+      <h4>Trạng thái Firebase</h4>
+      <div class="license-row"><span class="k">Project</span><span class="v">locket-gold-tuquangnam</span></div>
+      <div class="license-row"><span class="k">Collection</span><span class="v">accounts-locket</span></div>
+      <div class="license-row"><span class="k">Kết nối</span><span class="v" id="sideConn">Chờ đăng nhập</span></div>
+      <div class="license-row"><span class="k">Đã lưu</span><span class="v" id="sideCount">—</span></div>
+      <div class="license-row"><span class="k">Cập nhật</span><span class="v" id="sideUpdated">—</span></div>
+    </div>
+
+    <div class="cta-dealer">
+      <h5>Cần hỗ trợ?</h5>
+      <p>Nếu báo lỗi quyền truy cập, kiểm tra đã Publish rule <code>accounts-locket</code> và tài khoản <code>admin</code>.</p>
+      <a href="https://zalo.me/0888385536" target="_blank" rel="noopener">💬 Nhắn Zalo</a>
+    </div>
+  </aside>
+</main>
+
+<footer class="footer-cta">
+  <div class="wrap">
+    <div class="inner">
+      <div>
+        <h2>Collection riêng: accounts-locket</h2>
+        <p>Mỗi tài khoản là một document trong <b>accounts-locket</b> với các trường <code>username</code>, <code>password</code>, <code>createdAt</code>, <code>source</code>.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-gold" href="https://console.firebase.google.com/project/locket-gold-tuquangnam/firestore" target="_blank" rel="noopener">📊 Xem Firestore</a>
+        <a class="btn btn-wline" href="#form">⬆ Lên đầu trang</a>
+      </div>
+    </div>
+    <div class="legal">
+      <b>Từ Quang Nam</b>
+      <span>© 2026 LocketGold</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {
+  getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import {
+  getFirestore, collection, doc, getDocs, getDoc, query, where,
+  writeBatch, serverTimestamp, deleteDoc, onSnapshot, orderBy
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCrrHvwoCn_TNkFa8HjC3XdRtpMqHl-k4w",
+  authDomain: "locket-gold-tuquangnam.firebaseapp.com",
+  projectId: "locket-gold-tuquangnam",
+  storageBucket: "locket-gold-tuquangnam.firebasestorage.app",
+  messagingSenderId: "577811797475",
+  appId: "1:577811797475:web:e05032ffdaf0e9ef737cd6",
+  measurementId: "G-PHMRVB5DJ6"
+};
+
+const COLLECTION = "accounts-locket";
+const MAX_LINES = 500;
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const accountsRef = collection(db, COLLECTION);
+
+const $ = (id) => document.getElementById(id);
+const input = $('input');
+const saveBtn = $('saveBtn');
+const saveBtnText = $('saveBtnText');
+const previewBtn = $('previewBtn');
+const clearBtn = $('clearBtn');
+const statusEl = $('status');
+const previewPanel = $('previewPanel');
+const previewTable = $('previewTable');
+const previewStats = $('previewStats');
+const savedList = $('savedList');
+const connBadge = $('connBadge');
+const exportBtn = $('exportBtn');
+const refreshBtn = $('refreshBtn');
+const loginBtn = $('loginBtn');
+const logoutBtn = $('logoutBtn');
+const loginForm = $('loginForm');
+const authStateText = $('authStateText');
+
+let savedAccounts = [];
+let currentUser = null;
+let currentProfile = null;
+let unsub = null;
+let toastTimer = null;
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function showToast(msg, kind = 'info') {
+  const t = $('toast');
+  const icons = { info: 'ℹ️', success: '✅', error: '⛔', warn: '⚠️' };
+  t.innerHTML = `<span>${icons[kind] || 'ℹ️'}</span><span>${escapeHtml(msg)}</span>`;
+  t.className = 'toast show ' + kind;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3400);
+}
+function setStatus(msg, kind = '') {
+  statusEl.textContent = msg;
+  statusEl.className = 'status' + (kind ? ' ' + kind : '');
+}
+async function copyText(text, msg) {
+  try { await navigator.clipboard.writeText(text); showToast(msg || 'Đã sao chép.', 'success'); }
+  catch { showToast('Không sao chép được, hãy chép thủ công.', 'error'); }
+}
+
+function parseInput() {
+  const raw = input.value.split(/\r?\n/);
+  const items = [];
+  raw.forEach((line, i) => {
+    const trimmed = line.trim();
+    if (!trimmed || items.length >= MAX_LINES) return;
+    const idx = trimmed.indexOf(':');
+    if (idx <= 0) {
+      items.push({ line: i + 1, raw: trimmed, username: '', password: '', status: 'invalid', reason: 'Thiếu dấu ":" hoặc username rỗng' });
+      return;
+    }
+    const username = trimmed.slice(0, idx).trim();
+    const password = trimmed.slice(idx + 1).trim();
+    if (!username) {
+      items.push({ line: i + 1, raw: trimmed, username: '', password, status: 'invalid', reason: 'Username rỗng' });
+    } else if (!password) {
+      items.push({ line: i + 1, raw: trimmed, username, password: '', status: 'invalid', reason: 'Password rỗng' });
+    } else {
+      items.push({ line: i + 1, raw: trimmed, username, password, status: 'ok', reason: '' });
+    }
+  });
+
+  const seen = new Map();
+  items.forEach(it => {
+    if (it.status !== 'ok') return;
+    const key = it.username.toLowerCase();
+    if (seen.has(key)) { it.status = 'dup'; it.reason = 'Trùng trong danh sách nhập'; }
+    else seen.set(key, it);
+  });
+  return items;
+}
+
+function renderPreview(items) {
+  previewPanel.style.display = '';
+  if (!items.length) {
+    previewTable.innerHTML = `<div class="empty"><div class="empty-ico">📝</div>Chưa có dòng nào hợp lệ.</div>`;
+    previewStats.innerHTML = '';
+    return;
+  }
+  const ok = items.filter(i => i.status === 'ok').length;
+  const err = items.filter(i => i.status === 'invalid').length;
+  const dup = items.filter(i => i.status === 'dup').length;
+  previewStats.innerHTML = `
+    <span class="stat ok">✓ ${ok} hợp lệ</span>
+    ${err ? `<span class="stat err">✗ ${err} lỗi</span>` : ''}
+    ${dup ? `<span class="stat dup">⚠ ${dup} trùng</span>` : ''}
+    <span class="stat" style="border-color:var(--line);color:var(--ink-2)">${items.length} dòng</span>
+  `;
+  previewTable.innerHTML = `
+    <table>
+      <thead><tr><th class="idx">#</th><th>Username</th><th>Password</th><th class="st">Trạng thái</th></tr></thead>
+      <tbody>
+        ${items.map((it, i) => {
+          const cls = it.status === 'ok' ? '' : it.status === 'dup' ? 'dup' : 'invalid';
+          const label = it.status === 'ok' ? '✓ OK' : it.status === 'dup' ? '⚠ Trùng' : '✗ Lỗi';
+          const title = it.reason ? ` title="${escapeHtml(it.reason)}"` : '';
+          return `<tr class="${cls}">
+            <td class="idx">${i + 1}</td>
+            <td class="u">${escapeHtml(it.username || '—')}</td>
+            <td class="p">${it.password ? escapeHtml('•'.repeat(Math.min(it.password.length, 20))) : '—'}</td>
+            <td class="st ${it.status}"${title}>${label}</td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>`;
+}
+
+async function saveToFirebase() {
+  if (!currentUser || currentProfile?.role !== 'admin' || currentProfile?.status !== 'active') {
+    showToast('Cần đăng nhập tài khoản admin đang hoạt động.', 'error');
+    return;
+  }
+
+  const items = parseInput();
+  renderPreview(items);
+
+  const valid = items.filter(i => i.status === 'ok');
+  const invalid = items.filter(i => i.status !== 'ok');
+  if (!valid.length) {
+    setStatus('Không có tài khoản hợp lệ để lưu.', 'err');
+    showToast('Không có tài khoản hợp lệ để lưu.', 'error');
+    return;
+  }
+  if (invalid.length) {
+    showToast(`Có ${invalid.length} dòng lỗi/trùng sẽ bị bỏ qua.`, 'warn');
+  }
+
+  saveBtn.disabled = true;
+  saveBtnText.innerHTML = '<span class="spinner"></span> Đang kiểm tra trùng…';
+  setStatus('Đang kiểm tra username đã tồn tại trong accounts-locket…', 'info');
+
+  try {
+    const existing = new Set();
+    const usernames = [...new Set(valid.map(i => i.username))];
+    for (let i = 0; i < usernames.length; i += 30) {
+      const chunk = usernames.slice(i, i + 30);
+      const q = query(accountsRef, where('username', 'in', chunk));
+      const snap = await getDocs(q);
+      snap.forEach(d => existing.add(d.data().username));
+    }
+
+    const toCreate = valid.filter(i => !existing.has(i.username));
+    const skipped = valid.length - toCreate.length;
+
+    if (!toCreate.length) {
+      setStatus(`Tất cả ${valid.length} username đã tồn tại trong accounts-locket.`, 'err');
+      showToast('Tất cả username đã tồn tại, không ghi thêm.', 'warn');
+      return;
+    }
+
+    saveBtnText.innerHTML = `<span class="spinner"></span> Đang lưu ${toCreate.length} tài khoản…`;
+    setStatus(`Đang ghi ${toCreate.length} tài khoản vào accounts-locket…`, 'info');
+
+    let saved = 0;
+    for (let i = 0; i < toCreate.length; i += 500) {
+      const chunk = toCreate.slice(i, i + 500);
+      const batch = writeBatch(db);
+      chunk.forEach(it => {
+        const ref = doc(accountsRef);
+        batch.set(ref, {
+          username: it.username,
+          password: it.password,
+          createdAt: serverTimestamp(),
+          source: 'web-ui'
+        });
+      });
+      await batch.commit();
+      saved += chunk.length;
+    }
+
+    const msg = `Đã lưu ${saved}/${valid.length} tài khoản vào accounts-locket` + (skipped ? ` · bỏ qua ${skipped} trùng` : '') + (invalid.length ? ` · bỏ ${invalid.length} lỗi` : '');
+    setStatus(msg, 'ok');
+    showToast(msg, 'success');
+    input.value = '';
+    renderPreview([]);
+  } catch (e) {
+    console.error(e);
+    const m = e?.code === 'permission-denied'
+      ? 'Không có quyền ghi. Kiểm tra rule /accounts-locket và role admin.'
+      : (e?.message || 'Lỗi không xác định');
+    setStatus('Lỗi: ' + m, 'err');
+    showToast('Lỗi: ' + m, 'error');
+  } finally {
+    saveBtn.disabled = false;
+    saveBtnText.textContent = 'Lưu lên Firebase';
+  }
+}
+
+function renderSaved(list) {
+  exportBtn.disabled = !list.length;
+  $('sideCount').textContent = list.length;
+  $('sideUpdated').textContent = new Date().toLocaleTimeString('vi-VN', { hour12: false });
+  if (!list.length) {
+    savedList.innerHTML = `<div class="empty"><div class="empty-ico">📭</div>Chưa có tài khoản nào trong <code>accounts-locket</code>.</div>`;
+    return;
+  }
+  savedList.innerHTML = list.map((a, i) => `
+    <div class="saved-item" data-id="${escapeHtml(a.id)}">
+      <span class="av">${escapeHtml((a.username || '?').charAt(0).toUpperCase())}</span>
+      <div class="info">
+        <div class="u">${escapeHtml(a.username || '—')}</div>
+        <div class="p">${escapeHtml(a.password || '—')}</div>
+      </div>
+      <div class="ops">
+        <button type="button" title="Sao chép" data-op="copy" data-i="${i}">
+          <svg class="i" aria-hidden="true"><use href="#copy"/></svg>
+        </button>
+        <button type="button" title="Xoá" data-op="del" data-i="${i}" class="del">
+          <svg class="i" aria-hidden="true"><use href="#trash"/></svg>
+        </button>
+      </div>
+    </div>`).join('');
+}
+
+function loadSaved() {
+  if (unsub) { unsub(); unsub = null; }
+  if (!currentUser || currentProfile?.role !== 'admin' || currentProfile?.status !== 'active') {
+    savedAccounts = [];
+    renderSaved([]);
+    return;
+  }
+
+  connBadge.textContent = '⏳ Đang tải…';
+  connBadge.className = 'badge';
+  $('sideConn').textContent = 'Đang kết nối…';
+  $('sideConn').className = 'v';
+
+  const q = query(accountsRef, orderBy('createdAt', 'desc'));
+  unsub = onSnapshot(q, (snap) => {
+    savedAccounts = snap.docs.map(d => {
+      const data = d.data();
+      return { id: d.id, username: data.username || '', password: data.password || '' };
+    });
+    renderSaved(savedAccounts);
+    connBadge.textContent = '● Admin đã kết nối';
+    connBadge.className = 'badge ok';
+    $('sideConn').textContent = 'Đã kết nối';
+    $('sideConn').className = 'v ok';
+  }, (err) => {
+    console.error(err);
+    connBadge.textContent = '● Lỗi quyền';
+    connBadge.className = 'badge err';
+    $('sideConn').textContent = 'Lỗi quyền truy cập';
+    $('sideConn').className = 'v err';
+    savedList.innerHTML = `<div class="empty"><div class="empty-ico">⛔</div>Không đọc được <code>accounts-locket</code>: ${escapeHtml(err?.message || '')}</div>`;
+  });
+}
+
+async function handleAuthChange(user) {
+  currentUser = user;
+  currentProfile = null;
+  if (unsub) { unsub(); unsub = null; }
+
+  if (!user) {
+    input.disabled = true;
+    saveBtn.disabled = true;
+    refreshBtn.disabled = true;
+    exportBtn.disabled = true;
+    loginForm.style.display = '';
+    logoutBtn.style.display = 'none';
+    connBadge.textContent = '🔒 Chưa đăng nhập';
+    connBadge.className = 'badge';
+    authStateText.innerHTML = 'Đăng nhập tài khoản <code>admin</code> để ghi/đọc <code>accounts-locket</code>.';
+    $('sideConn').textContent = 'Chờ đăng nhập';
+    $('sideConn').className = 'v';
+    savedAccounts = [];
+    renderSaved([]);
+    return;
+  }
+
+  try {
+    const snap = await getDoc(doc(db, 'users', user.uid));
+    currentProfile = snap.exists() ? snap.data() : null;
+  } catch (err) {
+    console.error(err);
+  }
+
+  const okAdmin = currentProfile?.role === 'admin' && currentProfile?.status === 'active';
+  loginForm.style.display = 'none';
+  logoutBtn.style.display = '';
+
+  if (okAdmin) {
+    authStateText.innerHTML = `Đã đăng nhập: <b>${escapeHtml(currentProfile.username || user.email)}</b> (<code>admin</code>)`;
+    input.disabled = false;
+    saveBtn.disabled = false;
+    refreshBtn.disabled = false;
+    setStatus('Sẵn sàng lưu vào collection accounts-locket.', 'ok');
+    loadSaved();
+  } else {
+    input.disabled = true;
+    saveBtn.disabled = true;
+    refreshBtn.disabled = true;
+    exportBtn.disabled = true;
+    connBadge.textContent = '⛔ Không phải Admin';
+    connBadge.className = 'badge err';
+    authStateText.innerHTML = `Tài khoản <b>${escapeHtml(user.email)}</b> chưa có quyền <code>admin</code> hoạt động.`;
+    $('sideConn').textContent = 'Từ chối quyền';
+    $('sideConn').className = 'v err';
+    setStatus('Tài khoản hiện tại không đủ quyền admin theo Firestore Rules.', 'err');
+  }
+}
+
+loginBtn.addEventListener('click', async () => {
+  const email = $('adminEmail').value.trim();
+  const pass = $('adminPass').value;
+  if (!email || !pass) {
+    showToast('Nhập đầy đủ email và mật khẩu.', 'warn');
+    return;
+  }
+  loginBtn.disabled = true;
+  try {
+    await signInWithEmailAndPassword(auth, email, pass);
+    showToast('Đăng nhập thành công.', 'success');
+  } catch (err) {
+    console.error(err);
+    showToast('Đăng nhập thất bại: ' + (err?.code || err.message), 'error');
+  } finally {
+    loginBtn.disabled = false;
+  }
+});
+
+logoutBtn.addEventListener('click', async () => {
+  await signOut(auth);
+  showToast('Đã đăng xuất.', 'info');
+});
+
+saveBtn.addEventListener('click', saveToFirebase);
+previewBtn.addEventListener('click', () => {
+  const items = parseInput();
+  renderPreview(items);
+  if (items.length) showToast(`Đã phân tích ${items.length} dòng.`, 'info');
+});
+clearBtn.addEventListener('click', () => {
+  input.value = '';
+  renderPreview([]);
+  setStatus('Đã xoá nội dung nhập.');
+  input.focus();
+});
+refreshBtn.addEventListener('click', () => {
+  loadSaved();
+  showToast('Đang tải lại…', 'info');
+});
+exportBtn.addEventListener('click', () => {
+  if (!savedAccounts.length) return;
+  const lines = savedAccounts.map(a => `${a.username}:${a.password}`);
+  copyText(lines.join('\n'), `Đã sao chép ${lines.length} tài khoản.`);
+});
+
+savedList.addEventListener('click', async (e) => {
+  const btn = e.target.closest('button[data-op]');
+  if (!btn) return;
+  const i = +btn.dataset.i;
+  const acc = savedAccounts[i];
+  if (!acc) return;
+  if (btn.dataset.op === 'copy') {
+    copyText(`${acc.username}:${acc.password}`, 'Đã sao chép tài khoản.');
+  } else if (btn.dataset.op === 'del') {
+    if (!confirm(`Xoá tài khoản "${acc.username}"? Hành động không thể hoàn tác.`)) return;
+    try {
+      await deleteDoc(doc(db, COLLECTION, acc.id));
+      showToast('Đã xoá.', 'success');
+    } catch (err) {
+      console.error(err);
+      showToast('Không xoá được: ' + (err?.code || err.message), 'error');
+    }
+  }
+});
+
+onAuthStateChanged(auth, handleAuthChange);
+</script>
+</body>
+</html>
