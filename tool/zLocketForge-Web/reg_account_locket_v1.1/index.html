@@ -116,6 +116,8 @@ select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='htt
 /* Mode badge */
 .mode-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:var(--ok-bg);color:var(--ok);border-radius:10px;font:600 .85rem var(--body)}
 .mode-badge::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px rgba(19,122,82,.18)}
+.mode-badge.warn{background:var(--warn-bg);color:var(--warn)}
+.mode-badge.warn::before{box-shadow:0 0 0 3px rgba(180,83,9,.18)}
 
 /* Layout 2 cols */
 .grid2{display:grid;gap:20px;grid-template-columns:1fr}
@@ -132,12 +134,14 @@ select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='htt
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
 .status-text{color:var(--ink-2);font-size:.86rem;font-family:var(--mono)}
 
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0 18px}
-@media(min-width:520px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0 18px}
+@media(min-width:640px){.stats{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:520px) and (max-width:639px){.stats{grid-template-columns:repeat(3,1fr)}}
 .stat{padding:14px 12px;background:var(--mist);border-radius:14px;border:1px solid #E1E5EF}
 .stat .lbl{font:600 .72rem var(--body);text-transform:uppercase;letter-spacing:.5px;color:var(--ink-2);margin-bottom:4px}
 .stat .val{font:800 1.5rem var(--display);letter-spacing:-.02em;line-height:1.1}
 .stat.ok .val{color:var(--ok)}
+.stat.warn .val{color:var(--warn)}
 .stat.err .val{color:var(--danger)}
 .stat.gold .val{color:var(--gold-text)}
 .stat.ink .val{color:var(--ink);font-family:var(--mono);font-size:1.1rem}
@@ -174,17 +178,28 @@ select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='htt
 .results-count{font-family:var(--mono);font-size:.84rem;color:var(--ink-2)}
 .results-count b{color:var(--ink);font-weight:700}
 .results-actions{display:flex;flex-wrap:wrap;gap:8px}
-.results{max-height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.results{max-height:520px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
 .results::-webkit-scrollbar{width:8px}
 .results::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
 .result{display:grid;grid-template-columns:1fr auto;gap:12px;padding:14px 16px;background:var(--mist);border:1px solid #E1E5EF;border-radius:14px;transition:border-color .18s,background .18s}
 .result:hover{background:#E7EBF5;border-color:var(--line)}
-.result .info{min-width:0}
+.result.partial{background:var(--warn-bg);border-color:#F5D9A8}
+.result.partial:hover{background:#FDF0DB}
+.result .info{min-width:0;display:flex;flex-direction:column;gap:2px}
 .result .email{font-family:var(--mono);font-weight:600;font-size:.88rem;color:var(--ink);word-break:break-all}
-.result .pw{font-family:var(--mono);font-size:.82rem;color:var(--ok);word-break:break-all;margin-top:2px}
-.result .uid{font-family:var(--mono);font-size:.74rem;color:#8b93a9;margin-top:4px}
-.result .copy{flex:none;align-self:center}
-.result .copy svg{width:15px;height:15px}
+.result .pw{font-family:var(--mono);font-size:.82rem;color:var(--ok);word-break:break-all}
+.result.partial .pw{color:var(--warn)}
+.result .username{font-family:var(--mono);font-size:.82rem;color:var(--ink);font-weight:600;margin-top:6px;word-break:break-all}
+.result .username.warn{color:var(--warn);font-weight:500;font-style:italic}
+.result .name{font-family:var(--body);font-size:.8rem;color:var(--ink-2);word-break:break-word}
+.result .uid{font-family:var(--mono);font-size:.74rem;color:#8b93a9;margin-top:6px;display:flex;flex-wrap:wrap;gap:0 8px}
+.result .uid .badge-sm{display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:5px;font-size:.7rem;font-weight:600;letter-spacing:.3px}
+.result .uid .badge-sm.act{background:var(--ok-bg);color:var(--ok)}
+.result .uid .badge-sm.pend{background:var(--warn-bg);color:var(--warn)}
+.result-actions{display:flex;gap:6px;align-self:center;flex:none}
+.result .copy svg,.result .retry svg{width:15px;height:15px}
+.result .retry{color:var(--warn);border-color:#F1C4A8}
+.result .retry:hover{border-color:var(--warn);background:#FDF0DB}
 .empty-state{padding:36px 20px;text-align:center;border:1px dashed var(--line);border-radius:16px;color:var(--ink-2)}
 .empty-state h3{font:800 1.05rem var(--display);color:var(--ink);margin-bottom:6px}
 .empty-state p{font-size:.88rem}
@@ -204,9 +219,9 @@ select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='htt
 .legal a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
 
 /* Toast */
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;font:600 .9rem var(--body);box-shadow:0 12px 30px rgba(16,20,38,.3);transition:transform .3s var(--ease);z-index:9999;display:flex;align-items:center;gap:10px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;font:600 .9rem var(--body);box-shadow:0 12px 30px rgba(16,20,38,.3);transition:transform .3s var(--ease);z-index:9999;display:flex;align-items:center;gap:10px;max-width:90vw}
 .toast.show{transform:translateX(-50%) translateY(0)}
-.toast svg{color:var(--gold);width:18px;height:18px}
+.toast svg{color:var(--gold);width:18px;height:18px;flex:none}
 
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .fade-in{animation:fadeUp .4s var(--ease) both}
@@ -244,6 +259,10 @@ select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='htt
   <symbol id="loader" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></symbol>
   <symbol id="terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></symbol>
   <symbol id="users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
 </svg>
 
 <!-- Topbar -->
@@ -271,9 +290,10 @@ select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='htt
     <div class="hero-head">
       <span class="eyebrow">Reg Account Locket · v1.1</span>
       <h1>Đăng ký tài khoản Locket hàng loạt, tự động, miễn phí.</h1>
-      <p class="lead">Nhập AppCheck token, chọn số lượng và delay — hệ thống tự tạo tài khoản, xoay token khi rate-limit, backoff khi lỗi. Accounts tự lưu vào máy bạn.</p>
+      <p class="lead">Nhập AppCheck token, chọn số lượng và delay — hệ thống tự tạo tài khoản, <b>set username + họ tên</b>, lấy full profile, xoay token khi rate-limit, backoff khi lỗi. Accounts tự lưu vào máy bạn.</p>
       <ul class="perks">
         <li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Không giới hạn số account</li>
+        <li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Set <code style="background:rgba(16,20,38,.1);padding:1px 6px;border-radius:4px;font-size:.85em">@username</code> + tên tự động</li>
         <li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Lưu local, F5 không mất</li>
         <li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Auto cooldown token</li>
         <li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Miễn phí 100%</li>
@@ -326,10 +346,17 @@ select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='htt
 
           <div class="field" style="margin-bottom:8px">
             <label>Chế độ</label>
-            <div class="mode-badge">Direct · Cloudflare Worker IP</div>
+            <div class="mode-badge">
+              <svg class="i" aria-hidden="true" style="width:14px;height:14px"><use href="#star"/></svg>
+              Register + Set username + Tên
+            </div>
+            <div class="hint">
+              <svg class="i" aria-hidden="true"><use href="#info"/></svg>
+              <span>Mỗi account được set username <code style="font-family:var(--mono);font-size:.95em">tuquangnam_xxxxxxx</code> và tên <code style="font-family:var(--mono);font-size:.95em">Từ Quang Nam + 5 emoji</code>. Mất thêm ~4–6s/account.</span>
+            </div>
             <div class="hint warn">
               <svg class="i" aria-hidden="true"><use href="#warn"/></svg>
-              <span>Cloudflare Workers không hỗ trợ HTTP proxy. Nếu delay &lt; 2s dễ bị rate-limit.</span>
+              <span>Cloudflare Workers không hỗ trợ HTTP proxy. Nếu delay &lt; 3s dễ bị rate-limit 429 ở bước finalize.</span>
             </div>
           </div>
 
@@ -368,8 +395,12 @@ select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='htt
 
           <div class="stats">
             <div class="stat ok">
-              <div class="lbl">Thành công</div>
-              <div class="val" id="statOk">0</div>
+              <div class="lbl">Activated</div>
+              <div class="val" id="statActivated">0</div>
+            </div>
+            <div class="stat warn">
+              <div class="lbl">Một phần</div>
+              <div class="val" id="statPartial">0</div>
             </div>
             <div class="stat err">
               <div class="lbl">Thất bại</div>
@@ -418,13 +449,13 @@ select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='htt
       <div class="head">
         <span class="eyebrow">Kết quả</span>
         <h2>Tài khoản đã tạo</h2>
-        <p>Tự động lưu vào trình duyệt (localStorage). Bạn có thể tải về hoặc xoá bất kỳ lúc nào.</p>
+        <p>Tự động lưu vào trình duyệt (localStorage). Tài khoản chưa set được username (một phần) có thể bấm nút <svg class="i" style="width:14px;height:14px;vertical-align:middle;color:var(--warn)"><use href="#refresh"/></svg> để retry provision.</p>
       </div>
 
       <div class="card">
         <div class="results-head">
           <div class="results-count">
-            Đã lưu: <b id="resCount">0</b> account
+            Đã lưu: <b id="resCount">0</b> account · <b id="resActivated">0</b> activated
           </div>
           <div class="results-actions">
             <button type="button" class="btn btn-line btn-sm" id="copyAllBtn">
@@ -488,11 +519,11 @@ select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='htt
 <script>
 /* ============================================================
    zLocketForge — Reg Account Locket v1.1
-   Frontend controller — chạy hoàn toàn client-side
+   Frontend controller — register + provision (username + name)
    ============================================================ */
 
 // ---------- CONFIG ----------
-const API_BASE = "https://zlocketforge-regaccountslocket.tuquangnamht2007.workers.dev";
+const API_BASE = "https://tuquangnam-test.tuquangnamht2007.workers.dev";
 const STORAGE = {
   accounts: "zlf_accounts",
   settings: "zlf_settings",
@@ -504,10 +535,10 @@ const $ = (id) => document.getElementById(id);
 const tokensEl = $("tokens"), countEl = $("count"), delayEl = $("delay"), domainEl = $("domain");
 const startBtn = $("startBtn"), stopBtn = $("stopBtn"), testBtn = $("testBtn"), clearLogBtn = $("clearLogBtn");
 const statusBadge = $("statusBadge"), statusText = $("statusText");
-const statOk = $("statOk"), statFail = $("statFail"), statProg = $("statProg"),
-      statTime = $("statTime"), progBar = $("progBar"), tokenListEl = $("tokenList");
+const statActivated = $("statActivated"), statPartial = $("statPartial"), statFail = $("statFail"),
+      statProg = $("statProg"), statTime = $("statTime"), progBar = $("progBar"), tokenListEl = $("tokenList");
 const logEl = $("log");
-const resCount = $("resCount"), resultsEl = $("results");
+const resCount = $("resCount"), resActivated = $("resActivated"), resultsEl = $("results");
 const copyAllBtn = $("copyAllBtn"), dlTxtBtn = $("dlTxtBtn"), dlJsonBtn = $("dlJsonBtn"), clearResultsBtn = $("clearResultsBtn");
 const toastEl = $("toast"), toastMsg = $("toastMsg");
 
@@ -583,9 +614,10 @@ function setStatus(state, text = "") {
   statusText.textContent = text;
 }
 
-function updateStats(success, fails, done, total) {
-  statOk.textContent = success;
-  statFail.textContent = fails;
+function updateStats({ activated = 0, partial = 0, fail = 0, done = 0, total = 0 } = {}) {
+  statActivated.textContent = activated;
+  statPartial.textContent = partial;
+  statFail.textContent = fail;
   statProg.textContent = `${done}/${total}`;
   const elapsed = Math.floor((Date.now() - jobStartTs) / 1000);
   statTime.textContent = elapsed + "s";
@@ -611,7 +643,7 @@ function renderTokenStatus() {
       label = r > 60 ? `COOL ${Math.floor(r/60)}p${r%60}s` : `COOL ${r}s`;
     }
     const rem = jwtRemaining(ts.token);
-    const meta = `rem ${Math.floor(rem/60)}p${rem%60}s · ✓${ts.successCount} ✗${ts.failCount}`;
+    const meta = `rem ${Math.floor(rem/60)}p${rem%60}s · ✓${ts.successCount} ⚠${ts.partialCount} ✗${ts.failCount}`;
     return `<div class="token-item">
       <span class="name">Token#${i+1} · ${esc(ts.label)}</span>
       <span class="state ${cls}">${label}<span class="meta">${meta}</span></span>
@@ -662,8 +694,24 @@ function loadSettings() {
   } catch {}
 }
 
+function formatUIDLine(a) {
+  const parts = [];
+  if (a.uid) parts.push(`uid=${esc(a.uid)}`);
+  const cls = a.activated ? "act" : "pend";
+  const badge = a.activated
+    ? '<span class="badge-sm act">✓ activated</span>'
+    : '<span class="badge-sm pend">⚠ chưa active</span>';
+  parts.push(badge);
+  if (a.elapsedMs) parts.push(`${a.elapsedMs}ms`);
+  const t = (a.createdAt || a.provisionedAt || "").replace("T"," ").slice(0,19);
+  if (t) parts.push(esc(t));
+  return parts.join(" · ");
+}
+
 function renderResults() {
   resCount.textContent = accounts.length;
+  resActivated.textContent = accounts.filter(a => a.activated).length;
+
   if (!accounts.length) {
     resultsEl.innerHTML = `
       <div class="empty-state">
@@ -672,24 +720,53 @@ function renderResults() {
       </div>`;
     return;
   }
-  resultsEl.innerHTML = accounts.map((a, i) => `
-    <div class="result fade-in" data-idx="${i}">
-      <div class="info">
-        <div class="email">${esc(a.email)}</div>
-        <div class="pw">${esc(a.password)}</div>
-        <div class="uid">uid=${esc(a.uid || "—")} · ${a.elapsedMs || "?"}ms · ${esc((a.createdAt || "").replace("T"," ").slice(0,19))}</div>
+
+  resultsEl.innerHTML = accounts.map((a, i) => {
+    const partial = !a.activated || !a.username;
+    const usernameHtml = a.username
+      ? `<div class="username">@${esc(a.username)}</div>`
+      : `<div class="username warn">⚠ Chưa set username</div>`;
+    const nameHtml = a.name
+      ? `<div class="name">${esc(a.name)}</div>`
+      : "";
+    const retryBtn = partial
+      ? `<button type="button" class="btn btn-ico btn-line retry" data-retry="${i}" title="Retry provision (set username + tên)">
+           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#refresh"/></svg>
+         </button>`
+      : "";
+    return `
+      <div class="result${partial ? " partial" : ""} fade-in" data-idx="${i}">
+        <div class="info">
+          <div class="email">${esc(a.email)}</div>
+          <div class="pw">${esc(a.password)}</div>
+          ${usernameHtml}
+          ${nameHtml}
+          <div class="uid">${formatUIDLine(a)}</div>
+        </div>
+        <div class="result-actions">
+          ${retryBtn}
+          <button type="button" class="btn btn-ico btn-line copy" data-copy="${i}" title="Copy email:password">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#copy"/></svg>
+          </button>
+        </div>
       </div>
-      <button type="button" class="btn btn-ico btn-line copy" data-copy="${i}" title="Copy email:password">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#copy"/></svg>
-      </button>
-    </div>
-  `).join("");
+    `;
+  }).join("");
 }
 
 function addResult(info) {
   accounts.unshift(info); // mới nhất lên đầu
   saveAccounts();
   renderResults();
+}
+
+function updateResult(email, newInfo) {
+  const idx = accounts.findIndex(a => a.email === email);
+  if (idx < 0) return false;
+  accounts[idx] = { ...accounts[idx], ...newInfo };
+  saveAccounts();
+  renderResults();
+  return true;
 }
 
 // ---------- TOKENS ----------
@@ -704,6 +781,7 @@ function initTokenStates(tokens) {
       dead: rem <= 120,
       failCount: 0,
       successCount: 0,
+      partialCount: 0,
     };
   });
 }
@@ -723,6 +801,15 @@ async function callRegister(token, emailDomain) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ token, emailDomain }),
+  });
+  return await res.json();
+}
+
+async function callProvision(token, email, password) {
+  const res = await fetch(API_BASE + "/api/provision", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ token, email, password }),
   });
   return await res.json();
 }
@@ -747,14 +834,17 @@ async function createOne(ts, emailDomain, idx, total) {
       continue;
     }
 
-    if (data.ok && data.info) return data;
+    // Full success (register + provision OK)
+    if (data.ok === true && data.info) return data;
 
+    // Token dead → mark token, give up this account
     if (data.status === "token_dead") {
       ts.dead = true;
       pushLog("err", `[${idx}] token ${ts.label} dead (401)`);
       return { ok: false, status: "token_dead" };
     }
 
+    // Rate limit → cooldown + retry
     if (data.status === "rate_limit") {
       const now = Math.floor(Date.now() / 1000);
       ts.recent429 = ts.recent429.filter((t) => now - t < 30);
@@ -772,6 +862,28 @@ async function createOne(ts, emailDomain, idx, total) {
       continue;
     }
 
+    // Partial: register OK, but auth/finalize failed → save with warning
+    if (data.stage === "auth" || data.stage === "finalize") {
+      const why = data.error || (data.errors && data.errors.join("; ")) || data.status || "unknown";
+      pushLog("warn", `[${idx}] Đã tạo account nhưng ${data.stage} fail: ${why}`);
+      return {
+        ok: "partial",
+        info: {
+          email: data.email,
+          password: data.password,
+          uid: null,
+          username: null,
+          name: null,
+          activated: false,
+          publicVerified: false,
+          provisionErrors: data.errors || [why],
+          stage: data.stage,
+          createdAt: new Date().toISOString(),
+        },
+      };
+    }
+
+    // Other transient errors → retry
     lastStatus = data.status || "other";
     pushLog("err", `[${idx}] ${lastStatus}${data.http ? ` (HTTP ${data.http})` : ""}`);
     if (attempt < MAX_ATTEMPTS - 1) await sleep(2000);
@@ -811,12 +923,13 @@ async function runJob() {
   startBtn.disabled = true;
   stopBtn.disabled = false;
   clearLog();
-  updateStats(0, 0, 0, total);
+  updateStats({ done: 0, total });
   renderTokenStatus();
   setStatus("running", `Đang chạy · ${alive}/${rawTokens.length} token sống · delay ${delay}s`);
   pushLog("info", `▶ Bắt đầu · ${total} account · ${alive}/${rawTokens.length} token · delay=${delay}s · domain=${emailDomain}`);
+  pushLog("dbg", `Pipeline: register → auth → finalize (username + tên) → fetch profile → verify`);
 
-  let success = 0, fails = 0, consecutive = 0, delayFactor = 1.0;
+  let activated = 0, partial = 0, fails = 0, consecutive = 0, delayFactor = 1.0;
 
   for (let idx = 1; idx <= total; idx++) {
     if (stopRequested) {
@@ -832,19 +945,32 @@ async function runJob() {
 
     const result = await createOne(ts, emailDomain, idx, total);
 
-    if (result.ok && result.info) {
-      success++;
+    if (result.ok === true && result.info) {
+      // Full success
+      activated++;
       consecutive = 0;
       delayFactor = 1.0;
       ts.successCount++;
       ts.failCount = 0;
       ts.recent429 = [];
       addResult(result.info);
-      pushLog("ok", `✓ [${idx}/${total}] ${result.info.email} (${result.info.elapsedMs}ms)`);
+      const uname = result.info.username ? `@${result.info.username}` : "(no username)";
+      pushLog("ok", `✓ [${idx}/${total}] ${result.info.email} → ${uname} · ${result.info.elapsedMs}ms`);
+      if (result.info.publicVerified === false) {
+        pushLog("warn", `⚠ [${idx}] @${result.info.username} chưa public searchable (có thể chậm propagate)`);
+      }
+    } else if (result.ok === "partial") {
+      // Register OK, provision failed
+      partial++;
+      consecutive = 0;
+      ts.partialCount++;
+      addResult(result.info);
+      pushLog("warn", `⚠ [${idx}/${total}] ${result.info.email} — đã tạo, chưa set username (${result.info.stage})`);
     } else if (result.status === "stopped") {
       pushLog("warn", "⏹ Dừng giữa attempt");
       break;
     } else {
+      // Hard fail
       fails++;
       consecutive++;
       ts.failCount++;
@@ -858,7 +984,7 @@ async function runJob() {
       }
     }
 
-    updateStats(success, fails, idx, total);
+    updateStats({ activated, partial, fail: fails, done: idx, total });
     renderTokenStatus();
 
     // Delay trước account tiếp theo
@@ -878,12 +1004,63 @@ async function runJob() {
 
   running = false;
   const elapsed = Math.floor((Date.now() - jobStartTs) / 1000);
-  setStatus(stopRequested ? "stopped" : "done", `${success} OK / ${fails} fail · ${elapsed}s`);
-  pushLog("info", `🏁 Kết thúc · ${success} ✓ / ${fails} ✗ · ${elapsed}s`);
+  const summary = `${activated} activated · ${partial} một phần · ${fails} fail · ${elapsed}s`;
+  setStatus(stopRequested ? "stopped" : "done", summary);
+  pushLog("info", `🏁 Kết thúc · ${summary}`);
   startBtn.disabled = false;
   stopBtn.disabled = true;
-  updateStats(success, fails, total, total);
+  updateStats({ activated, partial, fail: fails, done: total, total });
   renderTokenStatus();
+}
+
+// ---------- RETRY PROVISION ----------
+async function retryProvision(idx) {
+  const a = accounts[idx];
+  if (!a) return;
+
+  const ts = pickAvailableToken();
+  if (!ts) {
+    toast("❌ Không có token khả dụng");
+    return;
+  }
+
+  pushLog("info", `→ Retry provision: ${a.email}`);
+  toast("Đang retry provision...");
+
+  try {
+    const data = await callProvision(ts.token, a.email, a.password);
+
+    if (data.ok && data.info) {
+      // Merge — giữ uid/createdAt cũ nếu API không trả
+      const merged = {
+        ...a,
+        ...data.info,
+        createdAt: a.createdAt || data.info.provisionedAt,
+        elapsedMs: data.info.elapsedMs || a.elapsedMs,
+      };
+      accounts[idx] = merged;
+      saveAccounts();
+      renderResults();
+
+      if (data.info.activated) {
+        ts.successCount++;
+        pushLog("ok", `✓ Retry OK: @${data.info.username} · activated`);
+        toast("✅ Retry thành công — đã set username");
+      } else {
+        pushLog("warn", `⚠ Retry OK nhưng chưa activated: @${data.info.username || "(no username)"}`);
+        toast("⚠ Đã set username nhưng chưa public searchable");
+      }
+      return;
+    }
+
+    // Retry fail
+    const reason = data.error || (data.errors && data.errors.join("; ")) || data.status || data.stage || "unknown";
+    pushLog("err", `✗ Retry fail: ${reason}`);
+    toast("❌ Retry fail: " + reason);
+  } catch (e) {
+    pushLog("err", `✗ Retry network: ${e.message}`);
+    toast("❌ Lỗi mạng");
+  }
 }
 
 // ---------- EVENTS ----------
@@ -923,7 +1100,7 @@ copyAllBtn.onclick = async () => {
   const txt = accounts.map((a) => `${a.email}:${a.password}`).join("\n");
   try {
     await navigator.clipboard.writeText(txt);
-    toast(`Đã copy ${accounts.length} accounts`);
+    toast(`Đã copy ${accounts.length} accounts (email:password)`);
   } catch {
     toast("Không copy được — trình duyệt chặn");
   }
@@ -949,7 +1126,7 @@ dlJsonBtn.onclick = () => {
   if (!accounts.length) return toast("Chưa có account nào");
   const txt = accounts.map((a) => JSON.stringify(a)).join("\n");
   download(`zlocketforge_accounts_${Date.now()}.jsonl`, txt, "application/x-ndjson");
-  toast(`Đã tải ${accounts.length} accounts (.jsonl)`);
+  toast(`Đã tải ${accounts.length} accounts (.jsonl full info)`);
 };
 
 clearResultsBtn.onclick = () => {
@@ -961,18 +1138,28 @@ clearResultsBtn.onclick = () => {
   toast("Đã xoá toàn bộ accounts");
 };
 
-// Copy button per-result (delegation)
+// Delegation: copy + retry per-result
 resultsEl.addEventListener("click", async (e) => {
-  const b = e.target.closest("[data-copy]");
-  if (!b) return;
-  const i = parseInt(b.dataset.copy);
-  const a = accounts[i];
-  if (!a) return;
-  try {
-    await navigator.clipboard.writeText(`${a.email}:${a.password}`);
-    toast("Đã copy: " + a.email);
-  } catch {
-    toast("Không copy được");
+  const copyBtn = e.target.closest("[data-copy]");
+  if (copyBtn) {
+    const i = parseInt(copyBtn.dataset.copy);
+    const a = accounts[i];
+    if (!a) return;
+    try {
+      await navigator.clipboard.writeText(`${a.email}:${a.password}`);
+      toast("Đã copy: " + a.email);
+    } catch {
+      toast("Không copy được");
+    }
+    return;
+  }
+
+  const retryBtn = e.target.closest("[data-retry]");
+  if (retryBtn) {
+    const i = parseInt(retryBtn.dataset.retry);
+    retryBtn.disabled = true;
+    await retryProvision(i);
+    retryBtn.disabled = false;
   }
 });
 
@@ -983,37 +1170,26 @@ tokensEl.addEventListener("input", () => {
   saveSettings();
 });
 countEl.addEventListener("input", saveSettings);
-delayEl.addEventListener("input", () => {
-  const v = parseFloat(delayEl.value);
-  if (!isNaN(v) && v < 2) {
-    // chỉ cảnh báo nhẹ nhàng
-  }
-  saveSettings();
-});
+delayEl.addEventListener("input", saveSettings);
 domainEl.addEventListener("input", saveSettings);
 
 // ---------- INIT ----------
 (function init() {
-  // Settings
   loadSettings();
-
-  // Accounts
   accounts = loadAccounts();
   renderResults();
 
-  // Token count
   const n = tokensEl.value.split("\n").filter((t) => t.trim() && !t.trim().startsWith("#")).length;
   $("tokenCount").textContent = n + " token";
 
-  // Status
   setStatus("idle", "Sẵn sàng");
-  updateStats(0, 0, 0, 0);
+  updateStats({ done: 0, total: 0 });
 
   if (accounts.length) {
-    pushLog("info", `📦 Đã khôi phục ${accounts.length} accounts từ localStorage`);
+    const act = accounts.filter(a => a.activated).length;
+    pushLog("info", `📦 Đã khôi phục ${accounts.length} accounts từ localStorage (${act} activated)`);
   }
 
-  // Warn on unsaved domains
   console.log("[zLocketForge] API:", API_BASE);
 })();
 </script>

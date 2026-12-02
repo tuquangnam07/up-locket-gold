@@ -16,3 +16,4 @@
 {"idx": 6, "reason": "retry_exhausted", "token": "token#1", "proxy": "direct", "time": "2026-12-01 12:10:26", "error": "http_502"}
 {"idx": 7, "reason": "retry_exhausted", "token": "token#1", "proxy": "direct", "time": "2026-12-01 12:10:34", "error": "http_502"}
 {"idx": 8, "reason": "retry_exhausted", "token": "token#1", "proxy": "direct", "time": "2026-12-01 12:10:42", "error": "http_502"}
+{"idx": 1, "reason": "rate_limit_burst", "token": "token#1", "proxy": "direct", "time": "2026-12-02 02:51:48"}

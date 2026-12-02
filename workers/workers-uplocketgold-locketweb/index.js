@@ -1,4 +1,5 @@
 /**
+ * FIREBASE_API_KEY: Chuỗi API Key của Firebase Identity Toolkit (Identity Platform)
  * Locket Web Viewer - Cloudflare Worker Backend Complete
  * 
  * Secret cấu hình trên Cloudflare:
