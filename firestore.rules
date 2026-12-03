@@ -147,7 +147,13 @@ service cloud.firestore {
       // Nhật ký không được sửa hoặc xóa
       allow update, delete: if false;
     }
-
+    // ============================================================
+    // ACCOUNTS-LOCKET (collection riêng cho tài khoản Locket)
+    // ============================================================
+    match /accounts-locket/{accId} {
+      allow read, create, delete: if isAdmin();
+      allow update: if false;
+    }
     // ============================================================
     // MẶC ĐỊNH: CHẶN MỌI COLLECTION KHÁC
     // ============================================================

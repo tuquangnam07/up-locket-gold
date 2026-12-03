@@ -1,227 +1,464 @@
-# Locket Gold
+# up-locket-gold
 
-**Phiên bản tài liệu/dự án: 1.0.0**
+**Tài liệu repository — phiên bản 1.0.0**
 
-Locket Gold là bộ website tĩnh tiếng Việt cung cấp giao diện giới thiệu dịch vụ, cửa hàng, kích hoạt mã, quản lý mã và tài khoản, cùng một số tiện ích liên quan đến hồ sơ Locket. Dự án kết hợp HTML/CSS/JavaScript phía trình duyệt với Firebase và Cloudflare Workers.
+`up-locket-gold` là website tĩnh tiếng Việt cho các luồng giới thiệu dịch vụ, cửa hàng, kích hoạt mã, quản trị/đại lý và tiện ích Locket. Frontend viết bằng HTML, CSS và JavaScript thuần; dữ liệu tài khoản/mã dùng Firebase Authentication và Cloud Firestore; các API và tích hợp thanh toán được tách thành Cloudflare Workers, trong đó Worker cửa hàng dùng Cloudflare D1.
 
-> **Lưu ý về phiên bản:** `1.0.0` trong README này là phiên bản mô tả của repository chính. Một số thư mục tham khảo bên trong có lịch sử, phiên bản và giấy phép riêng; ví dụ thư viện `locketlam` trong `API_Tham_Khao/` khai báo phiên bản riêng. Không xem các số phiên bản đó là phiên bản của toàn bộ website.
+> **Phạm vi phiên bản:** repository không khai báo `package.json`, cấu hình release hoặc manifest phiên bản ở cấp root. `1.0.0` là phiên bản tài liệu được yêu cầu, không khẳng định mọi Worker hay thư viện tham khảo bên trong cùng một phiên bản.
 
 ## Mục lục
 
-- [Tổng quan](#tổng-quan)
-- [Tính năng](#tính-năng)
-- [Kiến trúc](#kiến-trúc)
-- [Cấu trúc repository](#cấu-trúc-repository)
-- [Công nghệ](#công-nghệ)
-- [Chạy thử giao diện](#chạy-thử-giao-diện)
-- [Triển khai](#triển-khai)
-- [Cấu hình dịch vụ](#cấu-hình-dịch-vụ)
-- [Dữ liệu và phân quyền](#dữ-liệu-và-phân-quyền)
-- [Bảo mật và quyền riêng tư](#bảo-mật-và-quyền-riêng-tư)
-- [Kiểm thử và bảo trì](#kiểm-thử-và-bảo-trì)
-- [Giới hạn và lưu ý](#giới-hạn-và-lưu-ý)
-- [Giấy phép và ghi công](#giấy-phép-và-ghi-công)
+- [✨ Tính năng](#-tính-năng)
+- [🏗 Kiến trúc hệ thống](#-kiến-trúc-hệ-thống-architecture--tech-stack)
+- [📁 Cấu trúc thư mục](#-cấu-trúc-thư-mục-project-structure)
+- [🚀 Cài đặt và phát triển](#-cài-đặt-và-phát-triển-setup--local-development)
+- [🌐 Triển khai](#-triển-khai-deployment)
+- [📌 Chi tiết chức năng và luồng xử lý](#-chi-tiết-chức-năng-và-luồng-xử-lý)
+- [🔌 API routes](#-api-routes)
+- [🛡 Bảo mật và hiệu năng](#-bảo-mật-và-hiệu-năng-security--performance)
+- [🧪 Kiểm thử và trạng thái dự án](#-kiểm-thử-và-trạng-thái-dự-án)
+- [📄 Giấy phép](#-giấy-phép)
 
-## Tổng quan
+## ✨ Tính năng
 
-Repository hiện gồm hai nhóm chính:
+### Website chính
 
-1. **Website Locket Gold:** các trang HTML tĩnh ở thư mục gốc và các thư mục con. Không có bước build frontend hoặc trình quản lý package Node.js ở cấp repository.
-2. **Mã backend và tài liệu tham khảo:** Cloudflare Workers, quy tắc Firestore, cấu hình mobile, cùng những dự án/script Python được lưu trong các thư mục riêng. Các thành phần này không tự động được cài đặt hay triển khai cùng website tĩnh.
+| Trang | Chức năng theo mã nguồn |
+|---|---|
+| `/` | Landing page, điều hướng tới cửa hàng, kích hoạt, tiện ích và khu vực đại lý |
+| `/kich-hoat/` | Tra cứu profile theo username, nhập và xác thực mã, đánh dấu mã đã dùng, tải profile cấu hình |
+| `/cua-hang/` | Chọn gói, tạo mã đơn, hiển thị hướng dẫn chuyển khoản, polling trạng thái, khôi phục đơn đã thanh toán và nhận sản phẩm |
+| `/login/` | Đăng nhập Firebase Authentication, kiểm tra hồ sơ Firestore và điều hướng theo vai trò |
+| `/admin/` | Quản lý mã, tài khoản admin/đại lý, trạng thái, hạn mức, nhật ký; tìm kiếm, phân trang và xuất CSV |
+| `/agency/` | Xem hạn mức và mã của đại lý; tạo/xóa mã trong phạm vi được cấp, sao chép hoặc xuất danh sách |
+| `/tool/` | Danh mục tiện ích |
+| `/tool/check_info_locket/` | Tra cứu profile công khai qua Worker; hỗ trợ thao tác tra cứu và xuất kết quả trong giao diện |
+| `/tool/text_styler/` | Chuyển văn bản sang các kiểu ký tự để sao chép |
+| `/tool/locketweb/` | Giao diện viewer riêng: đăng nhập, profile, feed/moments, bạn bè, nhóm và dữ liệu API; phụ thuộc Worker riêng |
+| `/tool/scan-acc-locket-nu/` | Tiện ích thử nghiệm tự tạo username ứng viên và tra cứu profile; không phải chức năng xác minh danh tính |
+| `/tool/zLocketForge-Web/` | Các giao diện thử nghiệm liên quan tới token và đăng ký tài khoản; không thuộc luồng website cửa hàng/kích hoạt |
+| `/admin/input-accounts-locket/` | Trang nhập/lưu dữ liệu vào collection riêng `accounts-locket`; Rules hiện giới hạn đọc/tạo/xóa cho admin và chặn cập nhật |
+| `/404.html` | Trang lỗi không tìm thấy và liên kết điều hướng nhanh |
 
-Các trang hiện kết nối tới những dịch vụ bên ngoài được cấu hình trong mã nguồn. Chạy website trên máy cá nhân chỉ phục vụ việc xem giao diện; các thao tác cần Firebase, thanh toán hoặc Workers chỉ hoạt động khi những dịch vụ tương ứng đã được cấu hình và còn khả dụng.
+### Thành phần backend
 
-## Tính năng
+- Cloud Firestore lưu hồ sơ người dùng, mã và log quản trị theo `firestore.rules`.
+- Cloudflare Worker tra cứu profile lấy dữ liệu từ trang profile công khai.
+- Worker cửa hàng nhận webhook SePay, ghi giao dịch và trạng thái đơn vào D1, sau đó xử lý cấp mã hoặc tạo tài khoản đại lý.
+- Một Worker thanh toán riêng khác cũng có route webhook/check-payment; không giả định nó đồng bộ với Worker cửa hàng.
+- Worker viewer là backend riêng, gọi Firebase Identity Toolkit và API Locket; đây là tích hợp không chính thức.
+- Các Worker token/đăng ký trong repository là mã thử nghiệm riêng. Không xem chúng là dịch vụ được bảo đảm, không triển khai công khai nếu chưa có rà soát bảo mật, căn cứ quyền sử dụng và cơ chế kiểm soát truy cập.
 
-### Website
+## 🏗 Kiến trúc hệ thống (Architecture & Tech Stack)
 
-- **Trang chủ (`/`):** giới thiệu dịch vụ và điều hướng tới các khu vực chính.
-- **Kích hoạt (`/kich-hoat/`):** tra cứu thông tin hồ sơ công khai bằng username, xem trước thông tin, xác thực mã và tải cấu hình cài đặt tương ứng.
-- **Cửa hàng (`/cua-hang/`):** chọn sản phẩm, hiển thị hướng dẫn thanh toán, kiểm tra trạng thái đơn và tiếp tục nhận kết quả qua Worker.
-- **Đăng nhập (`/login/`):** xác thực người dùng quản trị/đại lý qua Firebase Authentication và chuyển tới khu vực phù hợp với vai trò.
-- **Quản trị (`/admin/`):** giao diện quản lý mã, tài khoản, hạn mức và nhật ký hoạt động.
-- **Đại lý (`/agency/`):** giao diện xem hạn mức, quản lý mã của đại lý, xuất danh sách và cập nhật mật khẩu.
-- **Tiện ích (`/tool/`):** trang tổng hợp các công cụ web.
-- **Tra cứu hồ sơ (`/tool/check_info_locket/`):** tra cứu hồ sơ Locket công khai qua Worker và xuất dữ liệu từ giao diện.
-- **Text Styler (`/tool/text_styler/`):** tạo kiểu chữ để sao chép vào nội dung văn bản.
-- **Locket Viewer (`/tool/login-locket/`):** giao diện riêng, phụ thuộc Worker riêng; cần rà soát và triển khai độc lập nếu sử dụng.
+### Frontend
 
-### Backend và dịch vụ tích hợp
+- HTML tĩnh, CSS nhúng trong từng trang và JavaScript phía trình duyệt.
+- Một số trang nạp Firebase Web SDK qua CDN; không có framework SPA, bundler hay bước build frontend ở root.
+- Điều hướng dựa trên đường dẫn thư mục (`/admin/`, `/agency/`, `/tool/...`), do đó static hosting cần giữ nguyên cấu trúc thư mục.
+- Frontend gọi Firebase trực tiếp cho Auth/Firestore ở các trang quản trị, đại lý và kích hoạt; gọi Cloudflare Workers cho tra cứu, cửa hàng và viewer.
+- Một vài tiện ích sử dụng `localStorage` cho trạng thái giao diện/đơn đang chờ. Không coi trình duyệt là nơi lưu trữ an toàn cho thông tin xác thực.
 
-- **Firebase Authentication và Cloud Firestore:** đăng nhập, lưu hồ sơ người dùng, mã và log quản trị.
-- **Worker tra cứu hồ sơ:** cung cấp health check và endpoint tra cứu hồ sơ từ username.
-- **Worker cửa hàng:** nhận webhook thanh toán, ghi nhận giao dịch/đơn hàng và phục vụ các bước kiểm tra đơn hàng.
-- **Worker webhook thanh toán riêng:** một bản triển khai webhook/check-payment khác được lưu trong repository. Hãy xác minh bản nào đang được sử dụng trước khi triển khai hoặc thay thế.
-- **D1:** Worker cửa hàng sử dụng database binding để lưu giao dịch và trạng thái đơn.
-- **Mobileconfig:** lưu các profile cấu hình iOS trong `mobileconfig/`; nội dung profile cần được xem xét kỹ trước khi phân phối.
+### Backend / Serverless
 
-## Kiến trúc
+- Mỗi thư mục con trong `workers/` là một Worker độc lập; không có router hoặc cấu hình deploy dùng chung ở root.
+- Cloudflare Pages phù hợp để phục vụ website tĩnh; repository hiện không chứa `wrangler.toml`, `wrangler.jsonc`, cấu hình Pages hoặc workflow deploy.
+- Worker cửa hàng sử dụng binding D1 tên `DB`. Worker viewer và Worker cửa hàng gọi dịch vụ Firebase/Locket từ server-side.
+- CORS được định nghĩa riêng trong từng Worker. Một số Worker cho phép `*` khi không có cấu hình origin; không mặc định điều này phù hợp cho production.
+
+### Database và xác thực
+
+**Firebase Authentication / Cloud Firestore**
+
+- Frontend đăng nhập bằng Firebase Authentication.
+- Hồ sơ tương ứng trong collection `users` xác định `role`, `status` và quota.
+- `firestore.rules` giới hạn thao tác `users`, `codes`, `logs`, `accounts-locket` và từ chối các collection chưa khai báo theo mặc định.
+- Worker cửa hàng dùng service-account credential phía server để thao tác Firebase Auth/Firestore trong luồng giao hàng.
+
+**Cloudflare D1**
+
+- Worker cửa hàng dùng các bảng `transactions` và `orders`.
+- Webhook lưu giao dịch; `sepay_id` được dùng để tránh ghi lặp; trạng thái đơn được dùng để tránh giao một đơn nhiều lần.
+- Cấu trúc bảng được mô tả trong comment đầu `workers/workers-uplocketgold-cuahang/index.js`; không có migration hoặc schema file riêng trong repository.
+
+### Sơ đồ luồng
 
 ```text
 Trình duyệt
-  ├── Website tĩnh (HTML/CSS/JavaScript)
-  ├── Firebase Authentication
-  ├── Cloud Firestore
-  └── Cloudflare Workers
-        ├── Tra cứu hồ sơ công khai
-        ├── Webhook và kiểm tra thanh toán
-        └── Cửa hàng / xử lý đơn hàng
-              └── Cloudflare D1
+  ├─ Static hosting / Cloudflare Pages
+  ├─ Firebase Authentication ── Firestore (users, codes, logs)
+  └─ Cloudflare Workers
+       ├─ Profile Worker ── trang profile Locket công khai
+       ├─ Store Worker ── D1 (transactions, orders)
+       │                    ├─ Firebase Auth / Firestore khi giao hàng
+       │                    └─ webhook thanh toán SePay
+       └─ Viewer Worker ── Firebase Identity Toolkit / API Locket
 ```
 
-Luồng nghiệp vụ tổng quát:
+Mô tả luồng quan trọng:
 
-1. Người dùng mở website được host dưới dạng static site.
-2. Trang quản trị/đại lý xác thực qua Firebase Authentication; Firestore Rules giới hạn các thao tác dữ liệu theo vai trò.
-3. Các trang cần tra cứu gọi Worker tương ứng thay vì tự chạy backend trong trình duyệt.
-4. Thông báo thanh toán được Worker tiếp nhận và lưu vào D1; giao diện cửa hàng hỏi trạng thái đơn thông qua Worker.
-5. Tác vụ cấp mã hoặc cập nhật dữ liệu kích hoạt sử dụng Firestore theo các quy tắc được cấu hình.
+1. Người dùng vào website tĩnh; trang được tải độc lập, không có server ứng dụng ở root.
+2. Khi tra cứu username, trình duyệt gọi Profile Worker; Worker tải HTML profile công khai, trích xuất các trường khả dụng rồi trả JSON.
+3. Khi kích hoạt, trình duyệt đọc mã theo ID và dùng transaction Firestore để chuyển mã từ chưa dùng sang đã dùng, gắn thông tin sử dụng rồi tải profile cấu hình được tạo ở client.
+4. Khi mua hàng, trình duyệt tạo đơn và kiểm tra trạng thái định kỳ. SePay gọi webhook Worker; Worker xác minh webhook, ghi transaction vào D1; polling Worker so khớp mã đơn và số tiền để giao mã hoặc cho phép thiết lập tài khoản đại lý.
+5. Đăng nhập admin/đại lý dựa trên Firebase Auth; các thao tác dữ liệu sau đó chịu sự kiểm soát của Firestore Rules, không chỉ bởi giao diện.
+6. Các tool viewer/token/account trong những thư mục thử nghiệm là nhánh riêng, không phải dependency bắt buộc của các luồng trên.
 
-Các URL dịch vụ đang có trong mã nguồn là cấu hình triển khai hiện tại, không phải endpoint dùng chung cho mọi bản cài đặt. Khi fork hoặc tự triển khai, cần thay thế chúng bằng endpoint do chính bạn quản lý.
+## 📁 Cấu trúc thư mục (Project Structure)
 
-## Cấu trúc repository
+```text
+up-locket-gold/
+├── 404.html
+├── index.html
+├── firestore.rules
+├── LICENSE
+├── README.md
+├── .gitignore
+├── .vscode/
+│   └── settings.json
+├── admin/
+│   ├── index.html
+│   └── input-accounts-locket/
+│       └── index.html
+├── agency/
+│   └── index.html
+├── cua-hang/
+│   └── index.html
+├── kich-hoat/
+│   └── index.html
+├── login/
+│   └── index.html
+├── tool/
+│   ├── index.html
+│   ├── check_info_locket/index.html
+│   ├── locketweb/index.html
+│   ├── scan-acc-locket-nu/index.html
+│   ├── text_styler/index.html
+│   └── zLocketForge-Web/
+│       ├── get_token_appcheck/index.html
+│       └── reg_account_locket/index.html
+├── workers/
+│   ├── api-workers-uplocketgold-autoregtoken/index.js
+│   ├── get-info-locket/index.js
+│   ├── tuquangnam-test/index.js
+│   ├── webhooks-locketgold/index.js
+│   ├── workers-uplocketgold-cuahang/index.js
+│   ├── workers-uplocketgold-locketweb/index.js
+│   └── zlocketforge-regaccountslocket/
+│       └── reg_account_locket_v1.0.0.js
+├── mobileconfig/
+│   ├── File_Goc/
+│   ├── TQN/
+│   └── up-locket-gold/
+├── Tool_Python/
+│   └── zLocketForge/
+│       ├── Add_FR/locket_send_fr.py
+│       ├── Data/
+│       ├── Quan_Ly_Accounts_Locket/
+│       │   ├── manage.py
+│       │   └── tool_login_locket.py
+│       ├── Reg_Accounts_Locket/
+│       │   ├── reg_account_locket.py
+│       │   └── reg_account_locket_v1.1.py
+│       └── Set_Name+username_locket/
+│           └── tool_provision_locket_v1.0.py
+├── API_Tham_Khao/
+│   ├── api.txt
+│   ├── api_reg.txt
+│   ├── api_get_token_appcheck.txt
+│   ├── locketlam-main/
+│   │   ├── client.py, device.py, session.py, user.py
+│   │   ├── moments.py, friends.py, chat.py, exceptions.py
+│   │   ├── 01_login_and_session.py ... 07_chat_and_reactions.py
+│   │   ├── interactive_demo.py
+│   │   ├── test_client.py, test_video_upload.py
+│   │   ├── caption_presets.json, pyproject.toml, setup.py, LICENSE
+│   │   └── README*.md, FEATURES*.md, INTEGRATION*.md
+│   ├── locketlam-shadowrocket/
+│   │   ├── index.html, README.md, conf.html, module.html
+│   │   ├── assets/ (banner và ảnh hướng dẫn)
+│   │   └── locketlam/
+│   │       ├── locketlam.conf, locketlam.sgmodule, locketlam.mobileconfig
+│   │       ├── locketlam.js, locket_profile.js, locket_remote.js
+│   │       ├── deleteHeader.js, index.html, README.md
+│   │       └── assets/
+│   ├── zLocket-Tool-Pro-main/
+│   │   ├── zLocket-Tool.py
+│   │   ├── requirements.txt, start.bat
+│   │   ├── README.md, huong-dan.txt
+│   └── *_tai_lieu_day_du.md
+├── Deloy_Local/
+│   └── index.html
+└── y_tuong.txt
+```
 
-| Đường dẫn | Nội dung |
+### Giải thích các thư mục/file
+
+| Đường dẫn | Vai trò / lưu ý |
 |---|---|
-| `index.html` | Trang chủ website |
-| `kich-hoat/index.html` | Luồng tra cứu, xác thực mã và tải cấu hình |
-| `cua-hang/index.html` | Giao diện cửa hàng và trạng thái đơn |
-| `login/index.html` | Đăng nhập và điều hướng theo vai trò |
-| `admin/index.html` | Giao diện quản trị |
-| `agency/index.html` | Giao diện đại lý |
-| `tool/index.html` | Danh mục tiện ích |
-| `tool/check_info_locket/` | Giao diện tra cứu hồ sơ |
-| `tool/text_styler/` | Công cụ tạo kiểu chữ |
-| `tool/login-locket/` | Giao diện viewer riêng và mã Worker đi kèm |
-| `firestore.rules` | Quy tắc bảo mật Cloud Firestore |
-| `workers/get-info-locket/` | Các phiên bản mã Worker tra cứu hồ sơ |
-| `workers/webhooks-locketgold/` | Worker webhook/check-payment riêng |
-| `workers/workers-uplocketgold-cuahang/` | Worker cửa hàng, webhook và xử lý đơn |
-| `mobileconfig/` | Các profile cấu hình iOS |
-| `Tool_Python/zLocketForge/` | Các tiện ích Python cục bộ/đã lưu trữ |
-| `API_Tham_Khao/` | Tài liệu và dự án tham khảo của bên thứ ba |
-| `test_tool_python/` | Ghi chú ý tưởng thử nghiệm |
+| `index.html`, `404.html` | Trang chủ và trang lỗi static |
+| `admin/`, `agency/`, `login/` | Giao diện quản trị, đại lý và xác thực |
+| `admin/input-accounts-locket/` | Công cụ nhập dữ liệu vào collection riêng; Rules chỉ cho admin đọc/tạo/xóa, không cho cập nhật |
+| `kich-hoat/`, `cua-hang/` | Luồng kích hoạt và thanh toán/giao hàng |
+| `tool/` | Tiện ích web; một số trang dùng Worker riêng hoặc là thử nghiệm |
+| `firestore.rules` | Security Rules hiện hành cho Firestore |
+| `workers/get-info-locket/` | Worker tra cứu profile công khai |
+| `workers/workers-uplocketgold-cuahang/` | Worker tích hợp webhook, D1 và giao hàng cửa hàng |
+| `workers/webhooks-locketgold/` | Worker webhook/check-payment độc lập, phiên bản riêng |
+| `workers/workers-uplocketgold-locketweb/` | Backend viewer gọi Firebase/Locket |
+| `workers/api-workers-uplocketgold-autoregtoken/` | Worker tiện ích token thử nghiệm; có dữ liệu nhạy cảm trong source hiện tại |
+| `workers/tuquangnam-test/`, `workers/zlocketforge-regaccountslocket/` | Worker thử nghiệm/đăng ký; không phải backend nền tảng chính |
+| `Tool_Python/zLocketForge/Add_FR/` | Script tương tác với lời mời kết bạn; không dùng để gửi hàng loạt tới người khác |
+| `Tool_Python/zLocketForge/Quan_Ly_Accounts_Locket/` | Script kiểm tra/hiển thị và quản lý danh sách tài khoản |
+| `Tool_Python/zLocketForge/Reg_Accounts_Locket/` | Các phiên bản script đăng ký tài khoản; không phải tooling chính thức của website |
+| `Tool_Python/zLocketForge/Set_Name+username_locket/` | Script provision/cập nhật tên và username |
+| `API_Tham_Khao/locketlam-main/` | Python client không chính thức gồm client/session/device/user/moments/friends/chat, ví dụ, docs, package metadata và hai test |
+| `API_Tham_Khao/zLocket-Tool-Pro-main/` | Bản lưu trữ công cụ Python bên thứ ba và hướng dẫn riêng |
+| `API_Tham_Khao/locketlam-shadowrocket/` | Bộ cấu hình/script Shadowrocket và ảnh hướng dẫn; một số chức năng can thiệp lưu lượng HTTPS |
+| `mobileconfig/` | Các profile cài đặt iOS; phải kiểm tra toàn bộ payload, chứng thư, DNS/proxy và nguồn tải trước khi phân phối |
+| `Deloy_Local/index.html` | File placeholder rỗng trong snapshot hiện tại |
+| `y_tuong.txt` | Ghi chú ý tưởng, không phải cấu hình build |
 
-`API_Tham_Khao/` và `Tool_Python/` là các phần riêng biệt, không phải dependency của website. Một số nội dung là mã bên thứ ba hoặc script thao tác với dịch vụ Locket; cần kiểm tra nguồn gốc, giấy phép, độ an toàn và điều khoản của dịch vụ trước khi sử dụng.
+Các thư mục Python và `API_Tham_Khao/` không được cài đặt hoặc build cùng website chính. Một số thư mục chứa ảnh, file cấu hình, bản export/capture hoặc dữ liệu chạy; cây trên lược bỏ những file dữ liệu, credential và asset nhị phân, không đồng nghĩa chúng không tồn tại trong workspace.
 
-## Công nghệ
+## 🚀 Cài đặt và phát triển (Setup & Local Development)
 
-- HTML, CSS và JavaScript thuần cho giao diện.
-- Firebase Web SDK được tải trực tiếp từ CDN trong các trang cần xác thực/dữ liệu.
-- Firebase Authentication và Cloud Firestore.
-- Cloudflare Workers cho API và webhook.
-- Cloudflare D1 cho dữ liệu giao dịch/đơn hàng của Worker cửa hàng.
-- Python trong một số thư mục công cụ tham khảo; các script này có dependency riêng.
+### Tiền đề
 
-## Chạy thử giao diện
+| Công cụ | Bắt buộc? | Mục đích |
+|---|---:|---|
+| Trình duyệt hiện đại | Có | Chạy giao diện |
+| Python 3 | Chỉ cho cách chạy local dưới đây | Máy chủ static đơn giản |
+| Node.js / npm | Không cho frontend root | Chỉ cần nếu tự cài Wrangler hoặc làm việc với một tool riêng |
+| Wrangler CLI | Không có sẵn/cấu hình sẵn trong repository | Phát triển và triển khai từng Worker |
+| Firebase CLI | Tùy chọn | Có thể dùng nếu tự thiết lập cấu hình triển khai Rules |
+| Python dependencies | Chỉ cho package/script tương ứng | Mỗi dự án tham khảo có dependency riêng |
 
-Yêu cầu: Python 3 có sẵn trên máy (chỉ dùng để chạy máy chủ static cục bộ).
+Repository root **không có** `package.json`, lockfile npm, `firebase.json`, `.firebaserc`, `wrangler.toml`, `wrangler.jsonc`, `requirements.txt` hay script build/test frontend. Vì vậy không có lệnh `npm install`, `npm run dev` hoặc một lệnh deploy chung có thể chạy ngay cho toàn bộ dự án.
 
-Từ thư mục gốc repository:
+### Chạy website tĩnh
 
 ```bash
+git clone <URL_REPOSITORY>
+cd up-locket-gold
 python3 -m http.server 8000
 ```
 
-Mở `http://localhost:8000/` trong trình duyệt. Dừng máy chủ bằng `Ctrl+C`.
+Mở [http://localhost:8000](http://localhost:8000). Dừng máy chủ bằng `Ctrl+C`.
 
-Máy chủ này chỉ phục vụ tệp tĩnh. Nó **không** giả lập Firebase, Firestore, Cloudflare Workers, D1 hoặc webhook. Các trang có thể vẫn gọi những endpoint đang được khai báo trong mã nguồn. Không nhập thông tin tài khoản thật hoặc dữ liệu cá nhân vào bản chạy thử chưa được bạn kiểm soát.
+Máy chủ này chỉ phục vụ file. Nó không giả lập Firebase, D1, webhook hoặc Workers. Các trang có thể vẫn gửi request tới URL Worker đang gắn trong HTML; dùng dữ liệu thử nghiệm và chỉ kết nối tới dịch vụ do bạn quản lý.
 
-## Triển khai
+### Chạy riêng một Worker
 
-### Website tĩnh
+Mỗi Worker cần được mở từ đúng thư mục và có bindings/biến phù hợp. Mẫu tổng quát với Wrangler (cần tự cài và đăng nhập Wrangler):
 
-Có thể triển khai thư mục gốc lên Cloudflare Pages hoặc một static hosting tương đương:
+```bash
+cd workers/get-info-locket
+npx wrangler dev index.js
+```
 
-1. Chọn repository và thư mục gốc làm thư mục publish.
-2. Không cần lệnh build nếu chỉ triển khai website hiện tại; không cấu hình build output cho một framework không có trong repository.
-3. Đảm bảo hosting hỗ trợ đường dẫn thư mục như `/kich-hoat/`, `/cua-hang/`, `/admin/` và `/tool/`.
-4. Cập nhật các Firebase config và URL Worker trong mã giao diện cho môi trường của bạn.
-5. Kiểm tra CORS, rules, xác thực, đường dẫn sau đăng nhập và mọi luồng trên domain production.
+Lệnh trên chỉ minh họa Worker không cần D1/service-account để khởi động cơ bản. Các Worker khác cần cấu hình D1 binding và secrets trước khi kiểm tra; không có file Wrangler mẫu trong repository. Không chép credentials vào command line, log hoặc git. Nếu dùng file secrets cục bộ, phải bảo đảm file đó bị loại khỏi Git; `.gitignore` hiện tại không cấu hình rõ cho `.dev.vars`.
 
-### Workers và Firestore
+### Cấu hình theo dịch vụ
 
-Workers được lưu theo từng thư mục và không có cấu hình triển khai chung ở cấp root. Triển khai từng Worker độc lập bằng cấu hình Cloudflare của môi trường bạn; tạo bindings/secrets theo phần cấu hình của Worker, sau đó cập nhật URL trong trang web.
+**Firebase**
 
-Đưa `firestore.rules` vào đúng Firebase project và kiểm thử quyền bằng tài khoản admin, đại lý, người dùng thường và người chưa đăng nhập. Không xem việc frontend ẩn nút hoặc kiểm tra vai trò là cơ chế bảo vệ dữ liệu.
+1. Tạo Firebase project mà bạn được quyền quản lý.
+2. Bật Authentication provider mà trang đăng nhập dùng; cập nhật cấu hình Web Firebase trong các trang HTML liên quan.
+3. Tạo các hồ sơ `users` phù hợp với cấu trúc mà trang login/admin/agency mong đợi.
+4. Rà soát và triển khai `firestore.rules`. Cấu hình project/CLI không có sẵn; có thể dùng Firebase Console hoặc tự bổ sung cấu hình Firebase CLI.
+5. Dùng Firebase Emulator/production project tách biệt nếu cần thử nghiệm. Không dùng dữ liệu thật trong emulator fixture.
 
-Không có pipeline CI, lệnh build tổng thể hoặc bộ kiểm thử end-to-end được khai báo ở cấp root trong snapshot hiện tại.
+**Cloudflare D1 và Worker cửa hàng**
 
-## Cấu hình dịch vụ
+Worker cửa hàng cần binding D1 tên `DB` cùng các bảng `transactions` và `orders`. Comment đầu file Worker mô tả schema SQL dự kiến; repository không có migration tự chạy. Tạo bảng trên database thử nghiệm trước, sau đó xác nhận tên binding trong cấu hình Cloudflare.
+
+Các **tên biến** được Worker cửa hàng đọc:
+
+| Tên | Dùng cho | Phân loại |
+|---|---|---|
+| `FIREBASE_SERVICE_ACCOUNT` | Worker xác thực với Firebase Auth/Firestore để xử lý giao hàng | Secret |
+| `ORDER_SECRET` | HMAC/logic bảo vệ thao tác xử lý đơn | Secret |
+| `SEPAY_WEBHOOK_SECRET` | Xác minh chữ ký HMAC webhook nếu được cấu hình | Secret |
+| `SEPAY_API_KEY` | Xác minh header webhook theo cơ chế API key nếu được cấu hình | Secret |
+| `ALLOWED_ORIGIN` | Giới hạn CORS cho API cửa hàng; nếu bỏ trống, code mặc định `*` | Cấu hình không bí mật |
+
+Worker `workers/webhooks-locketgold/` riêng đọc `DB` và `SEPAY_WEBHOOK_SECRET`. Trong mã hiện tại, xác minh HMAC chỉ chạy khi biến secret có giá trị; không triển khai Worker legacy khi chưa xác nhận cơ chế xác thực bắt buộc.
+
+**Worker viewer**
+
+`workers/workers-uplocketgold-locketweb/index.js` đọc `FIREBASE_API_KEY`, `FIREBASE_APP_ID`, `LOCKET_PATH_PREFIX` và `ALLOWED_ORIGIN`. `FIREBASE_API_KEY`/`FIREBASE_APP_ID` là cấu hình nhận diện project/app, nhưng vẫn cần hạn chế theo domain/API và không thay thế Auth/Rules. `ALLOWED_ORIGIN` nếu bỏ trống dùng wildcard theo code.
+
+Không đưa giá trị thật của bất kỳ secret nào vào README, frontend, repository hoặc issue công khai. Tạo/đổi secrets bằng Cloudflare secret manager sau khi thu hồi những giá trị đã từng xuất hiện trong source, file local, log hoặc lịch sử Git.
+
+## 🌐 Triển khai (Deployment)
+
+### Website static / Cloudflare Pages
+
+1. Trước khi kết nối repository, dọn dữ liệu tài khoản, secrets, private key, HAR/capture và profile chưa được rà soát; xem [Bảo mật và hiệu năng](#-bảo-mật-và-hiệu-năng-security--performance).
+2. Tạo Pages project trỏ tới repository.
+3. Dùng root repository làm thư mục publish; để build command trống vì website root là HTML/CSS/JS thuần.
+4. Cấu hình domain/custom domain và HTTPS trên Pages.
+5. Kiểm tra đường dẫn thư mục và page 404 sau khi deploy; đường dẫn tương đối/tuyệt đối trong các trang hiện phụ thuộc cấu trúc site.
+6. Cập nhật các Firebase config và Worker URL trong HTML để chúng trỏ tới project/môi trường đúng.
+7. Kiểm tra CORS, Firestore Rules, callback/điều hướng đăng nhập, thanh toán sandbox và tải profile trên thiết bị thử nghiệm.
+
+Repository không chứa cấu hình DNS hoặc Cloudflare Pages-as-code; bước domain/DNS phải được làm ở dashboard DNS/Cloudflare của chủ sở hữu domain.
+
+### Cloudflare Workers
+
+- Triển khai từng thư mục Worker độc lập; không có một entrypoint tổng hợp.
+- Cấu hình biến, secrets, D1 binding/database và allowed origins theo Worker.
+- Worker store và webhook phải cùng trỏ tới đúng D1/database. Khai báo webhook SePay trỏ vào Worker được chọn và thử HMAC/API-key bằng cấu hình sandbox.
+- Đồng bộ Worker URL trong frontend với môi trường triển khai; không ghép website production với Worker thử nghiệm.
+- Các Worker test, viewer và token/account không phải phụ thuộc mặc định của Pages. Không triển khai chúng public chỉ vì có file trong repository.
 
 ### Firebase
 
-- Tạo/chọn Firebase project của riêng bạn và bật các dịch vụ cần thiết.
-- Cập nhật đối tượng cấu hình Firebase được khai báo trong các trang HTML liên quan.
-- Bật phương thức đăng nhập mà ứng dụng sử dụng; tạo hồ sơ người dùng Firestore theo cấu trúc mà giao diện và rules mong đợi.
-- Áp dụng `firestore.rules` sau khi rà soát kỹ. Quy tắc hiện định nghĩa các vai trò `admin` và `agency`, trạng thái tài khoản, hạn mức sử dụng, mã và log.
-- Firebase Web config không thay thế cho quy tắc bảo mật. Mọi quyền truy cập phải được enforce ở Rules/backend.
+- Deploy `firestore.rules` vào đúng Firebase project sau khi review các collection/role và thử cả request hợp lệ lẫn bị từ chối.
+- Hiện không có `firebase.json`/`.firebaserc`; nếu dùng Firebase CLI, tự khởi tạo cấu hình hoặc triển khai Rules qua Console.
+- Không sao chép service account key vào Pages/HTML. Secret phía server đặt trong Cloudflare; Firebase Web config ở client phải được giới hạn phù hợp, và Firestore Rules vẫn là lớp kiểm soát truy cập.
 
-### Cloudflare Workers và D1
+## 📌 Chi tiết chức năng và luồng xử lý
 
-Trước khi triển khai, đọc phần mô tả binding trong mã Worker tương ứng. Worker cửa hàng hiện dự kiến có D1 binding tên `DB`; các tên secret được Worker tham chiếu gồm:
+### Kích hoạt mã
 
-- `FIREBASE_SERVICE_ACCOUNT`
-- `ORDER_SECRET`
-- `SEPAY_WEBHOOK_SECRET` và/hoặc `SEPAY_API_KEY` tùy cách xác thực webhook
-- `ALLOWED_ORIGIN` (tùy chọn)
+1. Trang kích hoạt chuẩn hóa/kiểm tra username và gọi Profile Worker để tạo preview.
+2. Người dùng nhập mã và tên tài khoản.
+3. Client đọc document `codes/{code}`; Rules cho phép `get` mã theo ID nhưng không cho khách liệt kê toàn bộ mã.
+4. Transaction chuyển `status` từ `unused` sang `used`, kèm username, thời điểm và thông tin tải profile.
+5. Client sinh UUID và nội dung profile cấu hình, sau đó tải file xuống.
 
-Đây là **tên biến cấu hình**, không phải giá trị để đưa vào mã nguồn hoặc README công khai. Tạo secrets trong dashboard/CLI của nhà cung cấp; không commit file key hoặc giá trị secret. Worker có ghi chú cấu trúc bảng D1 trong phần đầu file nguồn; tạo schema từ nguồn đã rà soát và kiểm thử trên database thử nghiệm trước.
+Thao tác xác thực/tiêu thụ mã phụ thuộc Firestore transaction và Security Rules; không có API riêng trên server cho luồng này trong repository. Kiểm tra nội dung profile trước khi cài, vì profile cài trên iOS có thể thay đổi cấu hình mạng/DNS/chứng thư.
 
-Các trang HTML và các Worker phải sử dụng endpoint cùng môi trường. Không ghép frontend production với Worker thử nghiệm hoặc database khác môi trường.
+### Cửa hàng và giao hàng
 
-## Dữ liệu và phân quyền
+- UI và Worker định nghĩa bảng giá/loại sản phẩm ở hai nơi; khi đổi giá phải cập nhật và kiểm tra cả hai.
+- Trang tạo mã đơn, hiển thị QR/thông tin chuyển khoản, thăm dò trạng thái khoảng mỗi 5 giây và hết hạn đơn đang chờ sau khoảng 10 phút.
+- Cửa hàng giữ trạng thái đơn chờ/đã thanh toán trong `localStorage` để hỗ trợ tiếp tục sau reload; code có luồng khôi phục thanh toán đã ghi nhận trong khoảng thời gian dài hơn.
+- SePay webhook chỉ nhận giao dịch vào phù hợp; Worker xác thực webhook, lưu giao dịch vào D1 và chống trùng theo ID giao dịch.
+- `/check-payment` đối chiếu mã đơn, số tiền, loại và số lượng đã được Worker xác nhận; có thể giao mã kích hoạt hoặc yêu cầu thiết lập tài khoản đại lý.
+- `/setup-agency` kiểm tra đơn đã trả tiền, khóa xử lý đơn đang chạy để giảm giao hàng trùng, rồi tạo tài khoản Auth/hồ sơ Firestore. Trường hợp lỗi có xử lý hoàn tác/xóa trạng thái đang xử lý ở một số nhánh.
 
-Theo `firestore.rules`, các collection chính gồm:
+Không dùng trạng thái giao diện hay tham số do trình duyệt gửi làm bằng chứng thanh toán; nguồn xác nhận là giao dịch đã được webhook xác thực và lưu trong D1.
 
-- **`users`**: hồ sơ người dùng, vai trò, trạng thái và hạn mức. Người dùng được đọc hồ sơ của mình; admin quản lý hồ sơ; agency chỉ có phạm vi thay đổi hạn mức sử dụng được rules cho phép.
-- **`codes`**: mã kích hoạt và trạng thái sử dụng. Mã được đọc đơn lẻ theo ID cho luồng kích hoạt; quyền liệt kê/tạo/xóa được giới hạn theo vai trò và người tạo.
-- **`logs`**: nhật ký chỉ admin được đọc; quy tắc chặn sửa và xóa log.
-- Các collection không được khai báo bị từ chối mặc định.
+### Admin và đại lý
 
-Worker cửa hàng sử dụng các bảng D1 `transactions` và `orders` để lưu giao dịch nhận được và trạng thái cấp đơn. Tránh lưu payload thanh toán hoặc thông tin tài khoản lâu hơn thời hạn cần thiết; xác định rõ quy trình lưu trữ, truy cập và xóa dữ liệu trước khi vận hành thực tế.
+- Login xác thực Firebase, đọc `users/{uid}`, kiểm tra `status` và `role`, sau đó chuyển tới `/admin/` hoặc `/agency/`.
+- Admin quản lý codes/users/logs, phân trang, tìm kiếm, lọc và xuất CSV; các hành động quan trọng ghi log trong batch/transaction theo code giao diện.
+- Agency truy vấn mã theo `createdByUid`, tạo mã và tăng `usedQuota` cùng transaction.
+- Rules đặt giới hạn vai trò ở server: Agency chỉ được tăng quota của chính mình đúng một đơn vị và không vượt `maxQuota`; admin có quyền quản lý theo rule.
+- Khóa hồ sơ làm người dùng không còn thỏa `isActive()` trong Rules. Xóa hồ sơ Firestore không đồng nghĩa xóa tài khoản Firebase Authentication.
 
-## Bảo mật và quyền riêng tư
+### Tra cứu profile
 
-> **Cảnh báo trước khi công khai repository:** trong snapshot hiện tại có các tệp dữ liệu được theo dõi chứa thông tin xác thực/tài khoản và có tệp mang tên khóa dịch vụ Firebase. README này không chứa lại các giá trị đó. Không publish hoặc tiếp tục sử dụng các credential có thể đã bị lộ.
+Profile Worker chuẩn hóa username, kiểm tra định dạng, tải trang profile công khai với timeout, rồi tìm các dấu hiệu như tên, avatar, UID hoặc invite slug. Kết quả phụ thuộc định dạng HTML bên thứ ba và có thể thay đổi bất kỳ lúc nào.
 
-Việc xóa file khỏi commit mới không xóa dữ liệu khỏi lịch sử Git hoặc bản clone cũ. Trước khi phát hành:
+Trang `/tool/scan-acc-locket-nu/` tự sinh nhiều username ứng viên để tra cứu. Đây là hoạt động tự động truy vấn profile; không dùng để lập hồ sơ hàng loạt, thu thập dữ liệu cá nhân hoặc làm phiền người dùng. Hãy giới hạn tần suất và chỉ truy cập dữ liệu có căn cứ hợp pháp.
 
-1. Thu hồi và tạo lại mọi khóa/credential có thể đã được commit, bao gồm khóa dịch vụ, token, mật khẩu và webhook secret.
-2. Rà soát lịch sử Git và các bản sao đã chia sẻ; xử lý lịch sử theo chính sách của đội ngũ sau khi đã thu hồi credential.
-3. Loại dữ liệu tài khoản, log, token, file `.env`, private key và bản sao dữ liệu khỏi repository; bổ sung quy tắc ignore phù hợp và xác minh bằng Git.
-4. Chỉ đưa secrets vào secret manager hoặc biến môi trường ở môi trường triển khai; không nhúng service-account key vào frontend hoặc Worker source.
-5. Xem xét lại quyền Firestore, CORS, xác thực webhook, quyền truy cập D1, log và chính sách lưu dữ liệu.
-6. Kiểm tra nội dung profile `.mobileconfig` và mọi endpoint bên ngoài trước khi cài hoặc phân phối. Chỉ cài profile mà bạn tin cậy và hiểu rõ tác động.
+### Locket Viewer và các tool thử nghiệm
 
-Các script Python và tài liệu API lưu trữ trong repository có thể chứa mã không chính thức, dữ liệu đầu vào/đầu ra hoặc logic chưa được kiểm định. Không chạy chúng với tài khoản thật, dữ liệu thật hoặc máy có quyền truy cập nhạy cảm trước khi đọc và rà soát mã. Chỉ sử dụng tài khoản và dữ liệu mà bạn được phép quản lý; tuân thủ điều khoản dịch vụ và quy định hiện hành.
+- Viewer frontend giữ ID/refresh token trong `localStorage`, gọi Worker riêng để login/refresh/profile/feed/friends/upload và các thao tác khác.
+- Worker viewer proxy một số lời gọi tới API Locket; route `/api/call` nhận tên endpoint từ client nên cần được giới hạn/allowlist trước production.
+- Trang nhập account ghi collection `accounts-locket`, nhưng collection này không được mở trong `firestore.rules`; thao tác sẽ bị từ chối nếu dùng rules hiện tại.
+- Nhóm zLocketForge có giao diện/backend thử nghiệm lấy token, đăng ký/provision và các script Python quản lý tài khoản. Chúng không phải chức năng website cốt lõi, chưa có cấu hình cấp root và không được tài liệu này cung cấp hướng dẫn vận hành.
+- `API_Tham_Khao/` chứa mã/tài liệu không chính thức, bao gồm client Python cho profile/moments/friends/chat và cấu hình Shadowrocket. Coi là mã bên thứ ba chưa xác minh, không phải API chính thức hay dependency của website.
 
-## Kiểm thử và bảo trì
+## 🔌 API routes
 
-- Dùng `python3 -m http.server 8000` để kiểm tra tải trang và điều hướng cơ bản.
-- Kiểm tra riêng các luồng cần Firebase/Workers trên môi trường thử nghiệm với dữ liệu giả.
-- Kiểm tra quyền Firestore bằng các vai trò và trạng thái khác nhau; xác minh cả thao tác bị từ chối.
-- Kiểm tra webhook với chữ ký/credential thử nghiệm, giao dịch trùng, payload lỗi và tình huống database không sẵn sàng.
-- Giữ giá/loại sản phẩm ở giao diện cửa hàng và Worker đồng bộ; không chỉ cập nhật một phía.
-- Xác minh endpoint Worker, CORS, tên binding, schema D1 và cấu hình Firebase trước mỗi lần phát hành.
-- Repository chưa khai báo runner test tổng thể; không có lệnh `npm test` hoặc build frontend ở root.
+Các routes dưới đây được trích từ mã Worker hiện có. Base URL cụ thể được cấu hình trong frontend/dashboard; các URL đang có trong source là môi trường triển khai, không phải endpoint dùng chung cho fork.
 
-Khi sửa đổi, ưu tiên thay đổi nhỏ, giữ logic nghiệp vụ đồng bộ giữa frontend, Worker và Firestore Rules; không đưa thông tin xác thực hoặc dữ liệu thật vào fixture/test.
+### Profile Worker — `workers/get-info-locket/index.js`
 
-## Giới hạn và lưu ý
+| Method | Path | Mục đích |
+|---|---|---|
+| `GET` | `/` | Health/status |
+| `GET` | `/health` | Health/status |
+| `GET` | `/api/user?username=...` | Tra cứu profile công khai, trả trạng thái và các trường profile trích xuất |
+| `OPTIONS` | Các route được gọi từ browser | CORS preflight |
 
-- Website là static site; không có backend Node.js chạy tại root.
-- Một số tính năng phụ thuộc dịch vụ bên thứ ba, mạng Internet, cấu hình domain/CORS và endpoint còn hoạt động.
-- Các Worker trong repository có thể là những phiên bản hoặc triển khai khác nhau; tên thư mục không đảm bảo đang khớp với production.
-- Profile và dữ liệu Locket công khai có thể thay đổi hoặc không truy cập được; không đảm bảo độ chính xác/khả dụng.
-- Mã trong `API_Tham_Khao/` và `Tool_Python/` không được cài đặt, build hoặc kiểm định như một phần của website chính.
-- `LICENSE` ở root áp dụng cho phần mã nguồn mà Từ Quang Nam có quyền cấp phép; cần xác minh quyền phân phối của mã nguồn và tài nguyên khác trước khi phát hành lại.
-- Locket, Firebase, Cloudflare và SePay là các dịch vụ/nhãn hiệu của chủ sở hữu tương ứng. Repository không mặc nhiên được các bên này chứng thực hoặc bảo trợ.
+### Store Worker — `workers/workers-uplocketgold-cuahang/index.js`
 
-## Giấy phép và ghi công
+| Method | Path | Mục đích |
+|---|---|---|
+| `GET` | `/` | Health/status |
+| `POST` | `/` | SePay webhook; yêu cầu cấu hình ít nhất một cơ chế xác thực webhook |
+| `GET` | `/check-payment` | Kiểm tra trạng thái thanh toán/đơn; nhận tham số mã, số tiền, loại và số lượng; Worker đối chiếu D1 |
+| `POST` | `/setup-agency` | Hoàn tất bước thiết lập tài khoản đại lý cho đơn đã thanh toán |
+| `OPTIONS` | `/check-payment`, `/setup-agency` | CORS preflight |
 
-Phần mã nguồn do Từ Quang Nam sở hữu được cấp phép theo Apache License 2.0; xem [LICENSE](./LICENSE). Giấy phép này không tự động áp dụng cho mã, tài liệu, hình ảnh, profile hoặc tài sản của bên thứ ba trong repository. Hãy giữ nguyên thông báo và giấy phép riêng của từng thành phần, đồng thời xác minh quyền phân phối trước khi phát hành lại.
+### Worker webhook riêng — `workers/webhooks-locketgold/index.js`
 
----
+| Method | Path | Mục đích |
+|---|---|---|
+| `POST` | `/` | Nhận webhook, ghi `transactions` vào D1 |
+| `GET` | `/check-payment` | Kiểm tra giao dịch theo mã và số tiền |
+| `OPTIONS` | Các route browser | CORS preflight |
 
-README được viết cho snapshot repository **Locket Gold 1.0.0**. Hãy cập nhật tài liệu khi cấu trúc trang, Worker, schema, tích hợp hoặc quy trình triển khai thay đổi.
+Đây là Worker khác với Store Worker: nó không thực hiện toàn bộ quy trình `/setup-agency`/giao hàng. Xác minh cấu hình HMAC trước khi sử dụng.
+
+### Viewer Worker — `workers/workers-uplocketgold-locketweb/index.js`
+
+| Method | Path | Mục đích |
+|---|---|---|
+| `POST` | `/api/login` | Đăng nhập Firebase Identity Toolkit |
+| `POST` | `/api/refresh` | Đổi refresh token lấy ID token |
+| `GET` | `/api/profile` | Lấy profile với bearer token |
+| `GET` | `/api/feed` | Lấy feed moments |
+| `GET` | `/api/friends` | Lấy trạng thái bạn bè/nhóm |
+| `POST` | `/api/upload` | Tải ảnh theo luồng Firebase Storage |
+| `POST` | `/api/customize-icon` | Chuyển tiếp thao tác tùy chỉnh icon |
+| `POST` | `/api/call` | Proxy lời gọi API; rủi ro cao nếu không giới hạn endpoint |
+| `GET` | `/`, `/api/health` | Health/status và thông tin cấu hình không bí mật |
+| `OPTIONS` | Các route browser | CORS preflight |
+
+### Workers thử nghiệm
+
+Repository còn các Worker dành cho tiện ích token và đăng ký/provision tài khoản. Chúng giao tiếp với hệ thống bên thứ ba và có logic cấp token/tạo tài khoản. Vì đây không phải API sản phẩm an toàn đã được rà soát, README không công bố hướng dẫn request, payload hoặc quy trình tự động hóa các route này. Trước khi sử dụng, cần quyền rõ ràng, review bảo mật, xác thực, giới hạn tốc độ, giám sát và xác minh điều khoản dịch vụ.
+
+## 🛡 Bảo mật và hiệu năng (Security & Performance)
+
+### Cảnh báo credential và dữ liệu
+
+Trong workspace hiện có các file local/export chứa thông tin xác thực hoặc tài liệu nhạy cảm, gồm dữ liệu tài khoản/token, file môi trường dịch vụ, khóa service account, khóa/chứng thư và bản capture lưu lượng. Một số file bị Git ignore nhưng vẫn hiện diện cục bộ; ignore **không** xóa file, không thu hồi secret và không bảo vệ dữ liệu khỏi bị chia sẻ thủ công. README không lặp lại giá trị nào trong số đó.
+
+**Trước khi public/fork/deploy:**
+
+1. Thu hồi và tạo lại credential/token/chứng thư có thể đã bị commit, đưa vào file local hoặc chia sẻ; gồm cả credential từng nằm trong lịch sử Git.
+2. Loại dữ liệu tài khoản, token, `.env`, service-account JSON, private key, HAR/capture chứa request nhạy cảm khỏi repo và bản phân phối.
+3. Rà soát Git history và bản clone/backup đã chia sẻ; xóa file ở commit mới không xóa dữ liệu khỏi lịch sử.
+4. Cập nhật `.gitignore` cho secret, credential, dump, log, capture và file cấu hình cục bộ; kiểm tra cả file đã tracked lẫn ignored.
+5. Chuyển secrets sang Cloudflare/Firebase secret manager phù hợp; không đưa secrets vào HTML, README, test fixture hay command-line history.
+6. Kiểm tra certificate/profile iOS và URL bên trong trước khi cài. Không cài chứng thư gốc hoặc cấu hình DNS/proxy không rõ nguồn gốc.
+
+### Rules, CORS và API
+
+- `firestore.rules` dùng role/status từ document `users/{uid}`. Bảo vệ chặt thao tác tạo/sửa/xóa hồ sơ và các thay đổi quota.
+- Rules công khai `get` một mã cụ thể để hỗ trợ kích hoạt; client không được list codes khi chưa xác thực. Kiểm tra rủi ro đoán ID và giới hạn request ở hạ tầng.
+- Collection `accounts-locket` chỉ cho admin đọc/tạo/xóa; cập nhật bị chặn. Xác minh thao tác UI phù hợp với rule và phân loại dữ liệu trước khi dùng collection này.
+- Kiểm tra CORS từng Worker. Wildcard CORS không phải cơ chế xác thực.
+- Webhook cửa hàng phải yêu cầu HMAC/API key hợp lệ, kiểm tra timestamp, giao dịch lặp, chiều chuyển tiền, số tiền và thời gian. Không dùng Worker legacy nếu secret xác thực chưa được cấu hình.
+- Worker viewer có route proxy tổng quát; chỉ chấp nhận endpoint allowlist, xác thực user, giới hạn request/body và tránh trả lỗi upstream chứa thông tin nội bộ.
+- Không thấy cấu hình rate-limit ở cấp repository; nếu cần chống abuse, cấu hình tại Cloudflare hoặc thêm kiểm soát server-side phù hợp.
+- API key Firebase phía client không phải secret; bảo vệ dữ liệu bằng Rules, restrictions và kiểm soát truy cập backend.
+
+### Hiệu năng và độ tin cậy
+
+- Profile Worker phụ thuộc HTML bên thứ ba và có timeout; parser có thể hỏng khi site đổi cấu trúc.
+- Store frontend polling mỗi vài giây; D1/index/schema và retry webhook cần được vận hành nhất quán.
+- Các trang dùng JavaScript nhúng trực tiếp, nên cần lint/test riêng nếu thay đổi; repository không có bundler hoặc type-check.
+- Không ghi token, mật khẩu, raw payment payload hoặc dữ liệu cá nhân vào console/log nếu không cần và không có chính sách retention.
+
+## 🧪 Kiểm thử và trạng thái dự án
+
+- Root không có test runner, CI workflow, build script hoặc test end-to-end.
+- `API_Tham_Khao/locketlam-main/` có test riêng cho khởi tạo client và upload video; test đó thuộc package tham khảo, không kiểm thử website Locket Gold.
+- Kiểm tra giao diện cơ bản bằng static server; kiểm tra Firebase/Worker/D1 riêng trên môi trường thử nghiệm.
+- Trước release, xác minh các trang chính, đăng nhập theo role, Rules cho request hợp lệ/từ chối, code redemption transaction, webhook chữ ký, giao dịch trùng, mất kết nối khi giao hàng, CORS và profile iOS.
+- Không chạy script đăng ký, provision, gửi lời mời hoặc tool sử dụng token với tài khoản/dữ liệu thật nếu chưa xác minh quyền, mục đích và điều khoản của dịch vụ.
+
+## 📄 Giấy phép
+
+Phần mã nguồn do Từ Quang Nam sở hữu được phát hành theo Apache License 2.0; xem [LICENSE](./LICENSE). Giấy phép root không tự động áp dụng cho tài liệu, thư viện, script, hình ảnh, cấu hình, profile hoặc tài sản của bên thứ ba trong `API_Tham_Khao/` và các thư mục khác. Giữ nguyên thông báo/giấy phép của từng thành phần và xác minh quyền phân phối trước khi phát hành lại.
+
+Locket, Firebase, Cloudflare và SePay là dịch vụ/nhãn hiệu của chủ sở hữu tương ứng. Repository không khẳng định được họ chứng thực hoặc bảo trợ. Tích hợp Locket không chính thức có thể thay đổi hoặc ngừng hoạt động; người vận hành chịu trách nhiệm tuân thủ điều khoản, luật và quyền riêng tư áp dụng.
