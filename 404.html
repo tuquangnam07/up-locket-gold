@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFC21A">
+<meta name="description" content="404 — Không tìm thấy tài nguyên trên hệ thống Locket Gold.">
 <title>404 — Không tìm thấy trang | Locket Gold 💛</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💛%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,40 +13,135 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0}
 :root{
-  --gold:#FFC21A;--gold-hover:#ffd152;--ink:#101426;--ink-2:#3A4058;
-  --mist:#EEF1F8;--paper:#fff;--line:#D9DEEC;--focus:#4B3FF0;
+  --gold:#FFC21A;
+  --gold-bright:#FFD447;
+  --gold-soft:rgba(255,194,26,.16);
+  --gold-glow:rgba(255,194,26,.32);
+  --gold-text:#8A5A00;
+  --ink:#0E1222;
+  --ink-2:#3A415A;
+  --muted:#6B728E;
+  --mist:#EEF1F8;
+  --paper:#FFFFFF;
+  --line:#DCE2F0;
+  --focus:#4B3FF0;
+  --ok:#137A52;
+  --ok-bg:#E7F8F0;
   --display:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;
   --body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
 }
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
   font:400 1rem/1.65 var(--body);
   color:var(--ink);
-  background:var(--mist);
+  background-color:var(--mist);
+  background-image:
+    radial-gradient(circle at 12% 8%, var(--gold-glow), transparent 36%),
+    radial-gradient(circle at 90% 18%, rgba(75,63,240,.08), transparent 38%),
+    linear-gradient(to right, rgba(16,20,38,.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16,20,38,.035) 1px, transparent 1px);
+  background-size:auto, auto, 32px 32px, 32px 32px;
   min-height:100dvh;
   display:grid;
   grid-template-rows:auto 1fr auto;
   -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
 }
-:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
-.wrap{width:min(100% - 40px,960px);margin-inline:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:8px}
+.wrap{width:min(100% - 36px,1060px);margin-inline:auto}
 
-.top{background:var(--gold);border-bottom:1px solid rgba(16,20,38,.08)}
-.nav{display:flex;align-items:center;justify-content:space-between;padding-block:16px}
-.brand{display:flex;align-items:center;gap:10px;font:800 1.15rem var(--display);letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
-.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--ink);color:var(--gold);display:grid;place-items:center;font-size:1rem}
+/* Top bar */
+.bar{
+  background:var(--ink);
+  color:#E5E9F5;
+  font-size:.82rem;
+  padding:8px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  text-align:center;
+}
+.bar .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.bar strong{color:var(--gold);font-weight:700}
 
-main{display:grid;place-items:center;padding-block:40px}
-.card{
+/* Header */
+.top{
+  background:var(--gold);
+  border-bottom:1px solid rgba(16,20,38,.1);
+  position:sticky;
+  top:0;
+  z-index:20;
+  backdrop-filter:blur(8px);
+}
+.nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding-block:14px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font:800 1.2rem var(--display);
+  letter-spacing:-.025em;
+  text-decoration:none;
+  color:var(--ink);
+}
+.brand-mark{
+  width:36px;
+  height:36px;
+  border-radius:12px;
+  background:var(--ink);
+  color:var(--gold);
+  display:grid;
+  place-items:center;
+  font-size:1.05rem;
+  box-shadow:0 6px 16px -6px rgba(16,20,38,.45);
+}
+.nav-links{display:flex;align-items:center;gap:14px;font-weight:700;font-size:.88rem}
+.nav-links a:not(.btn){
+  text-decoration:none;
+  padding:6px 10px;
+  border-radius:999px;
+  transition:background .2s;
+  display:none;
+}
+.nav-links a:not(.btn):hover{background:rgba(16,20,38,.08)}
+@media(min-width:680px){.nav-links a:not(.btn){display:inline-flex}}
+
+/* Main layout */
+main{display:grid;place-items:center;padding-block:clamp(28px,6vw,56px)}
+.stage{
   width:100%;
-  max-width:600px;
+  display:grid;
+  gap:22px;
+  animation:rise .55s var(--ease) both;
+}
+@media(min-width:920px){
+  .stage{grid-template-columns:1.15fr .85fr;align-items:stretch}
+}
+@keyframes rise{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.card{
   background:var(--paper);
   border:1px solid var(--line);
   border-radius:28px;
-  padding:clamp(28px,6vw,48px) clamp(20px,5vw,40px);
-  text-align:center;
-  box-shadow:0 18px 50px -18px rgba(16,20,38,.14);
+  padding:clamp(26px,5vw,42px);
+  box-shadow:0 24px 60px -24px rgba(16,20,38,.18);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
 }
+.pill-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .code{
   display:inline-flex;
   align-items:center;
@@ -53,45 +149,164 @@ main{display:grid;place-items:center;padding-block:40px}
   padding:6px 14px;
   border-radius:999px;
   background:#FFF6D6;
-  border:1px solid #F5D98A;
-  color:#8A5A00;
-  font:800 .8rem var(--body);
-  letter-spacing:.5px;
+  border:1px solid #F3D47E;
+  color:var(--gold-text);
+  font:800 .75rem var(--body);
+  letter-spacing:.6px;
   text-transform:uppercase;
 }
+.status-chip{
+  font:700 .75rem var(--body);
+  padding:5px 12px;
+  border-radius:999px;
+  background:var(--mist);
+  color:var(--ink-2);
+  border:1px solid var(--line);
+}
+
+.hero-404{
+  margin-top:20px;
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+  flex-wrap:wrap;
+}
 h1{
-  margin-top:16px;
-  font:800 clamp(2.6rem,9vw,4.2rem)/1 var(--display);
-  letter-spacing:-.04em;
+  font:800 clamp(3.4rem,11vw,5.4rem)/0.95 var(--display);
+  letter-spacing:-.045em;
+  background:linear-gradient(135deg, var(--ink) 45%, #8A5A00 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.tag-404{
+  font:800 .95rem var(--display);
+  padding:6px 12px;
+  border-radius:12px;
+  background:var(--ink);
+  color:var(--gold);
+  letter-spacing:.02em;
 }
 h2{
-  margin-top:10px;
-  font:700 clamp(1.15rem,3vw,1.45rem)/1.3 var(--display);
+  margin-top:14px;
+  font:800 clamp(1.25rem,3vw,1.6rem)/1.25 var(--display);
+  letter-spacing:-.02em;
   color:var(--ink);
 }
-p{
-  margin:12px auto 0;
-  max-width:44ch;
+.desc{
+  margin-top:10px;
   color:var(--ink-2);
-  font-size:.975rem;
+  font-size:.97rem;
+  max-width:52ch;
 }
-.path-box{
-  margin:18px auto 0;
-  display:inline-block;
-  max-width:100%;
-  padding:6px 14px;
-  border-radius:10px;
+
+/* Diagnostic box */
+.diag{
+  margin-top:22px;
   background:var(--mist);
   border:1px solid var(--line);
-  font:600 .85rem/1.4 ui-monospace,Menlo,Consolas,monospace;
-  color:var(--ink-2);
+  border-radius:18px;
+  padding:14px 16px;
+}
+.diag-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:8px;
+  font:800 .72rem var(--body);
+  letter-spacing:.6px;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.copy-mini{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink);
+  border-radius:999px;
+  padding:4px 11px;
+  font:700 .74rem var(--body);
+  cursor:pointer;
+  transition:background .15s,border-color .15s;
+}
+.copy-mini:hover{background:#FFF6D6;border-color:#E5C158}
+.copy-mini.copied{background:var(--ok-bg);border-color:#A9E5C8;color:var(--ok)}
+.path-code{
+  display:block;
+  padding:10px 12px;
+  border-radius:12px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  font:600 .85rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color:var(--ink);
   word-break:break-all;
 }
+.meta-grid{
+  margin-top:10px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:8px;
+  font-size:.8rem;
+}
+.meta-item{
+  background:rgba(255,255,255,.72);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:7px 10px;
+}
+.meta-item span{display:block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.meta-item b{font-weight:700;color:var(--ink);word-break:break-word}
+
+/* Redirect bar */
+.redirect-box{
+  margin-top:18px;
+  padding:12px 14px;
+  border-radius:16px;
+  background:#FFF9E6;
+  border:1px solid #F3D88B;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  font-size:.86rem;
+}
+.redirect-left{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink-2)}
+.redirect-left b{color:var(--gold-text);font-weight:800}
+.progress-track{
+  width:100%;
+  height:5px;
+  border-radius:999px;
+  background:rgba(138,90,0,.15);
+  overflow:hidden;
+  margin-top:8px;
+}
+.progress-fill{
+  height:100%;
+  width:100%;
+  background:linear-gradient(90deg, var(--gold), var(--ink));
+  transform-origin:left;
+  transition:width .25s linear;
+}
+.btn-tiny{
+  border:1.5px solid var(--ink);
+  background:transparent;
+  color:var(--ink);
+  border-radius:999px;
+  padding:5px 12px;
+  font:700 .76rem var(--body);
+  cursor:pointer;
+}
+.btn-tiny:hover{background:var(--ink);color:#fff}
+
+/* Buttons */
 .actions{
-  margin-top:26px;
+  margin-top:24px;
   display:flex;
   flex-wrap:wrap;
-  justify-content:center;
   gap:12px;
 }
 .btn{
@@ -99,60 +314,292 @@ p{
   align-items:center;
   justify-content:center;
   gap:8px;
-  min-height:46px;
+  min-height:48px;
   padding:0 22px;
   border-radius:999px;
   border:2px solid var(--ink);
-  font:700 .95rem var(--body);
+  font:700 .94rem var(--body);
   text-decoration:none;
   cursor:pointer;
-  transition:background .2s,color .2s,transform .15s;
+  transition:background .2s,color .2s,transform .15s,box-shadow .2s;
 }
 .btn:active{transform:scale(.98)}
-.btn-gold{background:var(--gold);color:var(--ink)}
-.btn-gold:hover{background:var(--gold-hover)}
+.btn-gold{
+  background:var(--gold);
+  color:var(--ink);
+  box-shadow:0 12px 26px -10px rgba(255,194,26,.75);
+}
+.btn-gold:hover{background:var(--gold-bright)}
+.btn-solid{background:var(--ink);color:#fff}
+.btn-solid:hover{background:#232946}
 .btn-ghost{background:transparent;color:var(--ink)}
-.btn-ghost:hover{background:var(--ink);color:#fff}
+.btn-ghost:hover{background:var(--mist)}
 
-footer{padding-block:20px;text-align:center;font-size:.82rem;color:#6f7690}
+/* Side panel */
+.side-card{
+  background:var(--ink);
+  color:#fff;
+  border-radius:28px;
+  padding:clamp(24px,4.5vw,34px);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:22px;
+  box-shadow:0 24px 60px -24px rgba(16,20,38,.35);
+}
+.side-card h3{
+  font:800 1.2rem var(--display);
+  letter-spacing:-.02em;
+  color:var(--gold);
+}
+.side-card p.side-sub{
+  margin-top:6px;
+  font-size:.88rem;
+  color:#C5CBE0;
+}
+.quick-links{
+  display:grid;
+  gap:10px;
+  margin-top:16px;
+}
+.q-link{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 14px;
+  border-radius:16px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  text-decoration:none;
+  transition:background .2s,border-color .2s,transform .15s;
+}
+.q-link:hover{
+  background:rgba(255,194,26,.14);
+  border-color:rgba(255,194,26,.55);
+  transform:translateX(3px);
+}
+.q-link strong{display:block;font-size:.9rem;font-weight:700;color:#fff}
+.q-link small{display:block;font-size:.76rem;color:#9EA6C4;font-family:ui-monospace,Menlo,Consolas,monospace}
+.q-arrow{
+  width:28px;height:28px;border-radius:50%;
+  background:rgba(255,255,255,.1);
+  display:grid;place-items:center;
+  font-weight:800;font-size:.85rem;color:var(--gold);flex:none;
+}
+
+.tips{
+  border-top:1px solid rgba(255,255,255,.12);
+  padding-top:16px;
+  font-size:.82rem;
+  color:#B4BCD6;
+}
+.tips b{color:#fff;display:block;margin-bottom:6px;font-size:.84rem}
+.tips ul{padding-left:18px;display:grid;gap:4px}
+
+/* Footer */
+footer{
+  padding-block:18px 24px;
+  text-align:center;
+  font-size:.82rem;
+  color:var(--muted);
+}
+footer b{color:var(--ink)}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body>
+  <div class="bar">
+    <span class="dot" aria-hidden="true"></span>
+    <span><strong>Locket Gold</strong> · Hệ thống điều hướng &amp; tài nguyên</span>
+    <span>·</span>
+    <span id="liveClock">--:--:--</span>
+  </div>
+
   <header class="top">
     <div class="wrap">
-      <nav class="nav" aria-label="Điều hướng">
+      <nav class="nav" aria-label="Điều hướng chính">
         <a class="brand" href="/">
           <span class="brand-mark" aria-hidden="true">💛</span>
           Locket Gold
         </a>
+        <div class="nav-links">
+          <a href="/">Trang chủ</a>
+          <a href="/kich-hoat/">Kích hoạt</a>
+          <a href="/cua-hang/">Cửa hàng</a>
+          <a class="btn btn-solid btn-sm" href="/">Về trang chủ</a>
+        </div>
       </nav>
     </div>
   </header>
 
   <main>
-    <div class="wrap" style="display:grid;place-items:center">
-      <section class="card" aria-labelledby="t-404">
-        <span class="code">Lỗi 404 · Không tìm thấy</span>
-        <h1 id="t-404">404</h1>
-        <h2>Trang bạn tìm không tồn tại hoặc đã bị di chuyển</h2>
-        <p>Đường dẫn có thể bị gõ sai, đã hết hạn hoặc không còn trên hệ thống.</p>
-        <div class="path-box" id="badPath">Đang kiểm tra đường dẫn…</div>
-        <div class="actions">
-          <a class="btn btn-gold" href="/">← Về trang chủ</a>
-          <button type="button" class="btn btn-ghost" id="backBtn">Quay lại trang trước</button>
-        </div>
-      </section>
+    <div class="wrap">
+      <div class="stage">
+        <section class="card" aria-labelledby="t-404">
+          <div>
+            <div class="pill-row">
+              <span class="code">⚡ HTTP 404 · Resource Not Found</span>
+              <span class="status-chip" id="hostBadge">Đang tải…</span>
+            </div>
+
+            <div class="hero-404">
+              <h1 id="t-404">404</h1>
+              <span class="tag-404">ĐƯỜNG DẪN KHÔNG TỒN TẠI</span>
+            </div>
+
+            <h2>Trang hoặc tài nguyên bạn tìm không có trên hệ thống</h2>
+            <p class="desc">
+              Đường dẫn có thể đã được đổi tên, gỡ bỏ sau bản cập nhật, gõ sai chính tả hoặc chưa được triển khai trên nhánh hiện tại.
+            </p>
+
+            <div class="diag" aria-label="Thông tin đường dẫn">
+              <div class="diag-head">
+                <span>Đường dẫn đã yêu cầu</span>
+                <button type="button" class="copy-mini" id="copyBtn">📋 Sao chép đường dẫn</button>
+              </div>
+              <code class="path-code" id="badPath">/unknown-route</code>
+
+              <div class="meta-grid">
+                <div class="meta-item">
+                  <span>Mã trạng thái</span>
+                  <b>404 Not Found</b>
+                </div>
+                <div class="meta-item">
+                  <span>Tham số / Query</span>
+                  <b id="queryInfo">Không có</b>
+                </div>
+                <div class="meta-item">
+                  <span>Trang giới thiệu</span>
+                  <b id="refInfo">Truy cập trực tiếp</b>
+                </div>
+              </div>
+            </div>
+
+            <div class="redirect-box" id="redirectBox">
+              <div style="flex:1;min-width:220px">
+                <div class="redirect-left">
+                  <span>⏱️</span>
+                  <span>Tự động về trang chủ sau <b id="countdown">12</b>s</span>
+                </div>
+                <div class="progress-track" aria-hidden="true">
+                  <div class="progress-fill" id="progressBar"></div>
+                </div>
+              </div>
+              <button type="button" class="btn-tiny" id="toggleAutoBtn">Tạm dừng</button>
+            </div>
+          </div>
+
+          <div class="actions">
+            <a class="btn btn-gold" href="/">← Về trang chủ ngay</a>
+            <button type="button" class="btn btn-ghost" id="backBtn">↩ Quay lại trang trước</button>
+            <button type="button" class="btn btn-ghost" id="reloadBtn">↻ Tải lại</button>
+          </div>
+        </section>
+
+        <aside class="side-card" aria-label="Điều hướng nhanh">
+          <div>
+            <h3>Lối tắt nhanh</h3>
+            <p class="side-sub">Chọn một điểm đến có sẵn trên hệ thống thay vì thử lại đường dẫn cũ.</p>
+
+            <div class="quick-links">
+              <a class="q-link" href="/">
+                <div>
+                  <strong>Trang chủ Locket Gold</strong>
+                  <small>/</small>
+                </div>
+                <span class="q-arrow">→</span>
+              </a>
+              <a class="q-link" href="/kich-hoat/">
+                <div>
+                  <strong>Kích hoạt &amp; Tra cứu</strong>
+                  <small>/kich-hoat/</small>
+                </div>
+                <span class="q-arrow">→</span>
+              </a>
+              <a class="q-link" href="/cua-hang/">
+                <div>
+                  <strong>Cửa hàng dịch vụ</strong>
+                  <small>/cua-hang/</small>
+                </div>
+                <span class="q-arrow">→</span>
+              </a>
+              <a class="q-link" href="/tool/">
+                <div>
+                  <strong>Kho công cụ &amp; Tiện ích</strong>
+                  <small>/tool/</small>
+                </div>
+                <span class="q-arrow">→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="tips">
+            <b>Gợi ý kiểm tra nhanh</b>
+            <ul>
+              <li>Kiểm tra lại tên thư mục hoặc hậu tố phiên bản (ví dụ <code>v1.1</code> đã đổi).</li>
+              <li>Nhấn <b>Ctrl + Shift + R</b> nếu vừa cập nhật bản build mới.</li>
+              <li>Nếu bạn là quản trị viên, kiểm tra route hoặc thư mục trên repo.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
     </div>
   </main>
 
   <footer>
-    <div class="wrap">© 2026 Locket Gold</div>
+    <div class="wrap">
+      <b>Từ Quang Nam</b> · © 2026 Locket Gold
+    </div>
   </footer>
 
   <script>
-    const el = document.getElementById('badPath');
-    el.textContent = window.location.pathname + window.location.search;
+    const fullPath = window.location.pathname || '/';
+    const searchStr = window.location.search || '';
+    const displayTarget = fullPath + searchStr;
 
+    document.getElementById('badPath').textContent = displayTarget;
+    document.getElementById('hostBadge').textContent = window.location.hostname || 'local';
+    document.getElementById('queryInfo').textContent = searchStr ? searchStr : 'Không có';
+
+    const refEl = document.getElementById('refInfo');
+    if (document.referrer) {
+      try {
+        const refUrl = new URL(document.referrer);
+        refEl.textContent = refUrl.pathname || refUrl.hostname;
+      } catch {
+        refEl.textContent = document.referrer;
+      }
+    }
+
+    // Đồng hồ thời gian thực
+    const clockEl = document.getElementById('liveClock');
+    function tickClock() {
+      clockEl.textContent = new Date().toLocaleTimeString('vi-VN', { hour12: false });
+    }
+    tickClock();
+    setInterval(tickClock, 1000);
+
+    // Sao chép đường dẫn đầy đủ
+    const copyBtn = document.getElementById('copyBtn');
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        copyBtn.textContent = '✓ Đã sao chép URL';
+        copyBtn.classList.add('copied');
+        setTimeout(() => {
+          copyBtn.textContent = '📋 Sao chép đường dẫn';
+          copyBtn.classList.remove('copied');
+        }, 2200);
+      } catch {
+        copyBtn.textContent = 'Không sao chép được';
+      }
+    });
+
+    // Nút điều hướng
     document.getElementById('backBtn').addEventListener('click', () => {
       if (window.history.length > 1) {
         window.history.back();
@@ -160,6 +607,36 @@ footer{padding-block:20px;text-align:center;font-size:.82rem;color:#6f7690}
         window.location.href = '/';
       }
     });
+    document.getElementById('reloadBtn').addEventListener('click', () => {
+      window.location.reload();
+    });
+
+    // Đếm ngược tự động chuyển hướng về trang chủ
+    const TOTAL = 12;
+    let remaining = TOTAL;
+    let paused = false;
+    const cdEl = document.getElementById('countdown');
+    const barEl = document.getElementById('progressBar');
+    const toggleBtn = document.getElementById('toggleAutoBtn');
+
+    toggleBtn.addEventListener('click', () => {
+      paused = !paused;
+      toggleBtn.textContent = paused ? 'Tiếp tục' : 'Tạm dừng';
+    });
+
+    const timer = setInterval(() => {
+      if (paused) return;
+      remaining -= 0.25;
+      if (remaining <= 0) {
+        clearInterval(timer);
+        cdEl.textContent = '0';
+        barEl.style.width = '0%';
+        window.location.href = '/';
+        return;
+      }
+      cdEl.textContent = String(Math.ceil(remaining));
+      barEl.style.width = `${(remaining / TOTAL) * 100}%`;
+    }, 250);
   </script>
 </body>
 </html>
