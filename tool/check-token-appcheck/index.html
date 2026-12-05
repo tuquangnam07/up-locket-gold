@@ -1,700 +1,705 @@
 <!DOCTYPE html>
-<html lang="vi" class="dark">
+<html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Firebase App Check & JWT Inspector</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Inter Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#eff6ff',
-                            100: '#dbeafe',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                        },
-                        dark: {
-                            bg: '#0f172a',
-                            card: '#1e293b',
-                            border: '#334155',
-                            hover: '#334155',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Custom scrollbar for dark mode code blocks */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0f172a;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #334155;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #475569;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFC21A">
+<meta name="description" content="Locket Gold — Công cụ giải mã & kiểm tra thời gian sống của Firebase App Check Token (JWT), chạy hoàn toàn trên trình duyệt.">
+<title>Kiểm tra App Check Token 💛 — Locket Gold</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💛%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0}
+:root{
+  --gold:#FFC21A;--gold-text:#8A5A00;--ink:#101426;--ink-2:#3A4058;
+  --mist:#EEF1F8;--paper:#fff;--line:#D9DEEC;--focus:#4B3FF0;
+  --ok:#137A52;--ok-bg:#E3F5EC;--warn:#8A5A00;--warn-bg:#FFF3D6;--danger:#B42318;--danger-bg:#FBE7E5;
+  --display:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;
+  --body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --curve:clamp(24px,5vw,44px);
+}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:400 1rem/1.65 var(--body);color:var(--ink);background:var(--mist);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.wrap{width:min(100% - 40px,1120px);margin-inline:auto}
+.i{width:1.1em;height:1.1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.h{fill:currentColor;stroke:none}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:#B9C0DA}
+
+/* Thanh thông báo */
+.bar{background:var(--ink);color:#fff;font-size:.875rem;text-align:center;padding:10px 16px}
+.bar strong{color:var(--gold);font-weight:700}
+.bar a{color:var(--gold);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+
+/* Header nhỏ dạng hero vàng */
+.hero{background:var(--gold);border-radius:0 0 var(--curve) var(--curve)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding-block:20px;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.2rem var(--display);letter-spacing:-.02em;text-decoration:none}
+.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--ink);color:var(--gold);display:grid;place-items:center}
+.brand-mark svg{width:18px;height:18px}
+.nav-links{display:flex;align-items:center;gap:18px;font-weight:600;font-size:.92rem}
+.nav-links a:not(.btn){text-decoration:none;display:none}
+.nav-links a:not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
+@media(min-width:760px){.nav-links a:not(.btn){display:inline}}
+.page-head{padding-block:12px clamp(28px,6vw,52px)}
+.eyebrow{display:inline-block;padding:4px 12px;border-radius:99px;background:var(--ink);color:var(--gold);font:700 .78rem var(--body);letter-spacing:.4px;text-transform:uppercase;margin-bottom:14px}
+.page-head h1{font:800 clamp(1.9rem,5vw,2.9rem)/1.08 var(--display);letter-spacing:-.03em;text-wrap:balance;max-width:26ch}
+.page-head p{margin-top:12px;max-width:58ch;font-size:1.02rem;color:#2A2E12}
+.page-head .tags{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;list-style:none;padding:0;font-size:.85rem;font-weight:700;color:var(--ink)}
+.page-head .tags li{display:flex;align-items:center;gap:7px}
+
+/* Nút */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--ink);font:700 .9rem var(--body);text-decoration:none;cursor:pointer;transition:background .2s,color .2s,transform .15s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn-solid{background:var(--ink);color:#fff}
+.btn-solid:hover{background:#242a4a}
+.btn-line{background:transparent;color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:#ffd152}
+.btn-ghost{border-color:var(--line);background:var(--paper);color:var(--ink-2);min-height:38px;padding:0 14px;font-size:.82rem}
+.btn-ghost:hover{border-color:var(--ink);color:var(--ink)}
+.btn-ghost.danger{color:var(--danger)}
+.btn-ghost.danger:hover{border-color:var(--danger)}
+.btn-ghost.gold{color:var(--gold-text)}
+.btn-ghost.gold:hover{border-color:var(--gold-text)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+/* Section chung */
+main{padding-block:clamp(28px,6vw,52px) 80px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,26px);box-shadow:0 1px 0 rgba(16,20,38,.02)}
+.card + .card{margin-top:22px}
+.card h2{font:800 1.05rem var(--display);letter-spacing:-.01em;display:flex;align-items:center;gap:9px;color:var(--ink)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+
+/* Ô nhập token */
+.field-label{font-weight:700;font-size:.92rem;display:flex;align-items:center;gap:8px;color:var(--ink)}
+textarea#tokenInput{width:100%;margin-top:14px;background:var(--mist);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font:400 .85rem/1.6 var(--mono);color:var(--ink);resize:vertical;transition:border-color .2s,background .2s}
+textarea#tokenInput:focus-visible{background:var(--paper);border-color:var(--focus)}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.toolbar .group{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Thông báo lỗi */
+.alert{margin-top:16px;padding:14px 16px;border-radius:16px;display:flex;align-items:flex-start;gap:10px;font-size:.88rem}
+.alert-danger{background:var(--danger-bg);color:var(--danger);border:1px solid #F3C6C1}
+.alert svg{margin-top:2px}
+
+.actions-row{margin-top:16px;display:flex;justify-content:flex-end}
+
+/* Trạng thái rỗng */
+.empty{border:2px dashed var(--line);border-radius:24px;padding:54px 24px;text-align:center;color:var(--ink-2)}
+.empty svg{width:46px;height:46px;color:var(--line);margin-bottom:14px}
+.empty h3{font:700 1.05rem var(--display);color:var(--ink-2);margin-bottom:6px}
+.empty p{max-width:46ch;margin-inline:auto;font-size:.88rem;color:#7A81A0}
+
+/* Trạng thái & đếm ngược */
+.status-grid{display:grid;gap:20px;align-items:center}
+@media(min-width:900px){.status-grid{grid-template-columns:1.2fr .8fr}}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:5px 14px;border-radius:99px;font:700 .72rem var(--body);text-transform:uppercase;letter-spacing:.4px}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}
+.badge.warn{background:var(--warn-bg);color:var(--warn)}
+.badge.danger{background:var(--danger-bg);color:var(--danger)}
+.provider-tag{font:600 .78rem var(--mono);color:var(--ink-2)}
+.countdown-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:12px}
+.countdown{font:800 clamp(1.8rem,4vw,2.4rem) var(--mono);letter-spacing:-.01em;color:var(--ink)}
+.countdown.ok{color:var(--ok)}
+.countdown.warn{color:var(--warn)}
+.countdown.danger{color:var(--danger)}
+.time-summary{font-size:.88rem;color:var(--ink-2)}
+
+.progress-card{background:var(--mist);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.progress-top{display:flex;justify-content:space-between;font-size:.78rem;font-weight:700;color:var(--ink-2)}
+.progress-top span:last-child{font:700 .8rem var(--mono);color:var(--ink)}
+.progress-track{margin-top:8px;background:#E3E7F2;height:10px;border-radius:99px;overflow:hidden;padding:2px}
+.progress-fill{height:100%;border-radius:99px;background:var(--ok);transition:width .4s ease,background .3s ease}
+.progress-fill.warn{background:var(--warn)}
+.progress-fill.danger{background:var(--danger)}
+.progress-bottom{display:flex;justify-content:space-between;margin-top:8px;font:600 .72rem var(--mono);color:#7A81A0}
+
+/* Grid chi tiết */
+.detail-grid{display:grid;gap:22px;margin-top:0}
+@media(min-width:980px){.detail-grid{grid-template-columns:1.6fr 1fr}}
+
+table.claims{width:100%;border-collapse:collapse;font-size:.85rem}
+table.claims th{text-align:left;padding:8px 10px;font:700 .68rem var(--mono);text-transform:uppercase;letter-spacing:.3px;color:var(--ink-2);border-bottom:1px solid var(--line)}
+table.claims td{padding:11px 10px;border-bottom:1px solid var(--mist);font-family:var(--mono);font-size:.82rem;vertical-align:top;word-break:break-all}
+table.claims tr:hover td{background:var(--mist)}
+table.claims td.k{color:var(--focus);font-weight:700;white-space:nowrap}
+table.claims td.l{color:var(--ink-2);font-family:var(--body);white-space:nowrap}
+table.claims td.v{color:var(--ink)}
+table.claims td.v.exp{color:var(--gold-text);font-weight:600}
+
+pre.code-block{background:var(--ink);color:#DCE1F5;border-radius:16px;padding:16px;font:400 .78rem/1.6 var(--mono);overflow-x:auto;border:1px solid var(--ink)}
+pre.code-block.light{background:var(--mist);color:var(--ink-2);border:1px solid var(--line)}
+
+.tag-chip{font:700 .66rem var(--mono);background:#ECE8FF;color:var(--focus);border:1px solid #D7CFFF;padding:2px 9px;border-radius:99px}
+
+.tool-list{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.tool-row{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--mist);border:1px solid var(--line);color:var(--ink);font:600 .82rem var(--body);padding:10px 13px;border-radius:12px;cursor:pointer;transition:border-color .2s,background .2s}
+.tool-row:hover{border-color:var(--ink);background:var(--paper)}
+.tool-row span{display:flex;align-items:center;gap:9px}
+
+/* Tabs code snippet */
+.tabs{display:inline-flex;gap:4px;background:var(--mist);padding:4px;border-radius:12px;border:1px solid var(--line)}
+.tab-btn{border:0;background:transparent;padding:7px 14px;border-radius:9px;font:700 .78rem var(--body);color:var(--ink-2);cursor:pointer;transition:background .2s,color .2s}
+.tab-btn.active{background:var(--ink);color:var(--gold)}
+.code-wrap{position:relative;margin-top:14px}
+.code-copy{position:absolute;top:12px;right:12px}
+
+/* Footer */
+.cta{background:var(--ink);color:#fff;border-radius:var(--curve) var(--curve) 0 0;margin-top:52px}
+.cta .inner{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding-block:40px 30px}
+.cta p{margin-top:8px;color:#C5CBE0;max-width:48ch;font-size:.92rem}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-block:20px 26px;border-top:1px solid rgba(255,255,255,.14);font-size:.82rem;color:#9EA6C4}
+.legal b{color:#fff;font-weight:700}
+.legal a{color:#C5CBE0;text-decoration:none}
+.legal a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+
+/* Toast */
+.toast{position:fixed;bottom:22px;right:22px;background:var(--ink);color:#fff;border:1px solid #242a4a;padding:12px 18px;border-radius:14px;font-size:.85rem;display:flex;align-items:center;gap:9px;box-shadow:0 18px 40px -14px rgba(16,20,38,.45);transform:translateY(24px);opacity:0;pointer-events:none;transition:transform .3s,opacity .3s;z-index:60}
+.toast.show{transform:translateY(0);opacity:1}
+.toast svg.ok{color:#58E6A8}
+.toast svg.bad{color:#FF8A80}
+
+@media(max-width:440px){.btn{padding:0 18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white">
+<body>
 
-    <!-- Header Navigation -->
-    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-orange-500 via-amber-500 to-blue-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-amber-500/10">
-                    <i class="fa-solid me-0.5 fa-shield-halved"></i>
-                </div>
-                <div>
-                    <h1 class="font-bold text-lg leading-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
-                        Firebase App Check <span class="text-blue-500 text-sm font-semibold">Inspector</span>
-                    </h1>
-                    <p class="text-xs text-slate-400">JWT Decoder & Time Validity Analyzer</p>
-                </div>
-            </div>
-            
-            <div class="flex items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20">
-                    <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
-                    UTC+7 GMT
-                </span>
-            </div>
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3z"/></symbol>
+  <symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m10.85 12.15 7.15-7.15M15 5l3 3M18 8l2-2"/></symbol>
+  <symbol id="clipboard" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V2h6v2"/></symbol>
+  <symbol id="vial" viewBox="0 0 24 24"><path d="M9 2v8L4 18a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-5-8V2M7 15h10"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="tag" viewBox="0 0 24 24"><path d="M20 10 13 3H5v8l7 7 8-8z"/><circle cx="8.5" cy="7.5" r="1"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></symbol>
+  <symbol id="circle-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+</svg>
+
+<div class="bar">
+  <strong>Locket Gold</strong> — Công cụ kiểm tra App Check Token chạy 100% trên trình duyệt, không gửi dữ liệu lên máy chủ nào. <a href="https://zalo.me/0888385536" target="_blank" rel="noopener">Cần hỗ trợ? Nhắn Zalo →</a>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark"><svg class="h" viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg></span>
+        Locket Gold
+      </a>
+      <div class="nav-links">
+        <a href="../index.html#dich-vu">Dịch vụ</a>
+        <a href="../cua-hang/index.html">Cửa hàng</a>
+        <a href="../kich-hoat/index.html">Kích hoạt</a>
+        <a class="btn btn-solid btn-sm" href="../index.html">Trang chủ</a>
+      </div>
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">Tool &amp; tiện ích</span>
+      <h1>Giải mã &amp; kiểm tra Firebase App Check Token</h1>
+      <p>Dán token JWT để xem claim chi tiết, thời gian phát hành / hết hạn theo giờ Việt Nam và đếm ngược thời gian sống còn lại — mọi xử lý diễn ra ngay trên máy của bạn.</p>
+      <ul class="tags">
+        <li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Không gửi dữ liệu lên server</li>
+        <li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Giờ Việt Nam (GMT+7)</li>
+        <li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Sinh sẵn code mẫu JS &amp; Python</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <!-- Nhập & hành động -->
+    <section class="card">
+      <div class="toolbar">
+        <label for="tokenInput" class="field-label">
+          <svg class="i" aria-hidden="true" style="color:var(--gold-text)"><use href="#key"/></svg>
+          Nhập hoặc dán App Check Token (JWT)
+        </label>
+        <div class="group">
+          <button id="btnPaste" type="button" class="btn-ghost btn"><svg class="i" aria-hidden="true"><use href="#clipboard"/></svg>Dán từ khay nhớ</button>
+          <button id="btnSampleValid" type="button" class="btn-ghost gold btn"><svg class="i" aria-hidden="true"><use href="#vial"/></svg>Sample hợp lệ</button>
+          <button id="btnSampleExpired" type="button" class="btn-ghost btn"><svg class="i" aria-hidden="true"><use href="#clock"/></svg>Sample hết hạn</button>
+          <button id="btnClear" type="button" class="btn-ghost danger btn"><svg class="i" aria-hidden="true"><use href="#trash"/></svg>Xóa</button>
         </div>
-    </header>
+      </div>
 
-    <!-- Main Content Container -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        
-        <!-- Input & Actions Section -->
-        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl relative overflow-hidden">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-                <label for="tokenInput" class="text-sm font-semibold text-slate-200 flex items-center gap-2">
-                    <i class="fa-solid fa-key text-amber-500"></i>
-                    Nhập hoặc dán Firebase App Check Token (JWT)
-                </label>
-                
-                <div class="flex flex-wrap items-center gap-2">
-                    <button id="btnPaste" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5 active:scale-95">
-                        <i class="fa-regular fa-clipboard"></i> Dán từ khay nhớ
-                    </button>
-                    <button id="btnSampleValid" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-900/40 hover:bg-blue-800/50 text-blue-300 border border-blue-700/50 transition flex items-center gap-1.5 active:scale-95">
-                        <i class="fa-solid fa-vial"></i> Sample Token Hợp Lệ
-                    </button>
-                    <button id="btnSampleExpired" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-amber-900/40 hover:bg-amber-800/50 text-amber-300 border border-amber-700/50 transition flex items-center gap-1.5 active:scale-95">
-                        <i class="fa-solid fa-clock-rotate-left"></i> Sample Token Đã Hết Hạn
-                    </button>
-                    <button id="btnClear" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-red-950/40 hover:bg-red-900/50 text-red-300 border border-red-800/50 transition flex items-center gap-1.5 active:scale-95">
-                        <i class="fa-solid fa-trash-can"></i> Xóa
-                    </button>
-                </div>
-            </div>
+      <textarea id="tokenInput" rows="4" placeholder="Dán chuỗi token dạng eyJraWQiOiJBNzFLSHciLCJ0eXAiOiJKV1Qi..."></textarea>
 
-            <div class="relative">
-                <textarea id="tokenInput" rows="4" 
-                    placeholder="Dán chuỗi token dạng eyJraWQiOiJBNzFLSHciLCJ0eXAiOiJKV1Qi..." 
-                    class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs sm:text-sm font-mono text-slate-200 placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition resize-y"></textarea>
-            </div>
+      <div id="errorAlert" class="alert alert-danger" hidden>
+        <svg class="i" aria-hidden="true"><use href="#warn"/></svg>
+        <div id="errorMessage">Token không hợp lệ. Chuỗi phải bao gồm 3 phần được phân tách bằng dấu chấm (.) theo chuẩn JWT.</div>
+      </div>
 
-            <!-- Error Banner -->
-            <div id="errorAlert" class="hidden mt-4 p-3.5 rounded-xl bg-red-950/50 border border-red-800/60 text-red-300 text-xs sm:text-sm flex items-start gap-3">
-                <i class="fa-solid fa-triangle-exclamation text-red-400 text-base mt-0.5"></i>
-                <div class="flex-1" id="errorMessage">Token không hợp lệ. Chuỗi phải bao gồm 3 phần được phân tách bằng dấu chấm (.) theo chuẩn JWT.</div>
-            </div>
+      <div class="actions-row">
+        <button id="btnAnalyze" type="button" class="btn btn-solid"><svg class="i" aria-hidden="true"><use href="#search"/></svg>Phân tích token</button>
+      </div>
+    </section>
 
-            <div class="mt-4 flex justify-end">
-                <button id="btnAnalyze" type="button" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-600/25 transition active:scale-95 flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-magnifying-glass-chart"></i> Phân Tích Token
-                </button>
-            </div>
-        </section>
-
-        <!-- Empty State -->
-        <div id="emptyState" class="bg-slate-900/50 border border-dashed border-slate-800 rounded-2xl p-12 text-center text-slate-500">
-            <i class="fa-solid fa-shield-virus text-5xl mb-4 text-slate-700"></i>
-            <h3 class="text-lg font-medium text-slate-400 mb-1">Chưa có dữ liệu phân tích</h3>
-            <p class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">Vui lòng dán chuỗi token Firebase App Check của bạn vào ô trên để kiểm tra thời gian sống và xem các thông tin claims chi tiết.</p>
-        </div>
-
-        <!-- Dashboard Result (Hidden initially) -->
-        <div id="resultDashboard" class="hidden space-y-8">
-
-            <!-- Real-time Countdown & Progress Card -->
-            <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl relative">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                    
-                    <!-- Status & Countdown -->
-                    <div class="space-y-3 flex-1">
-                        <div class="flex items-center gap-3">
-                            <span id="statusBadge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
-                                <span class="w-2 h-2 rounded-full bg-current"></span>
-                                <span id="statusBadgeText">Hợp Lệ</span>
-                            </span>
-                            <span class="text-xs text-slate-400 font-mono" id="providerTag">Provider: N/A</span>
-                        </div>
-
-                        <div class="flex items-baseline gap-3 flex-wrap">
-                            <div class="text-3xl sm:text-4xl font-extrabold font-mono tracking-tight" id="countdownDisplay">
-                                --:--:--
-                            </div>
-                            <div class="text-xs sm:text-sm text-slate-400" id="timeSummaryText">
-                                Tính toán thời gian...
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Progress Bar & Specs -->
-                    <div class="w-full lg:w-80 space-y-2 bg-slate-950/60 p-4 rounded-xl border border-slate-800/80">
-                        <div class="flex justify-between text-xs font-semibold">
-                            <span class="text-slate-400">Thời gian sống (Lifespan)</span>
-                            <span id="progressPercent" class="text-blue-400 font-mono">0%</span>
-                        </div>
-                        <div class="w-full bg-slate-800 h-3 rounded-full overflow-hidden p-0.5">
-                            <div id="progressBar" class="h-full bg-blue-500 rounded-full transition-all duration-500" style="width: 0%"></div>
-                        </div>
-                        <div class="flex justify-between text-[11px] text-slate-500 font-mono">
-                            <span>Phát hành: <span id="iatShort">--:--</span></span>
-                            <span>Hết hạn: <span id="expShort">--:--</span></span>
-                        </div>
-                    </div>
-
-                </div>
-            </section>
-
-            <!-- Decoded Claims & Details -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                
-                <!-- Main Claims Table -->
-                <div class="lg:col-span-2 space-y-6">
-                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
-                        <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-800">
-                            <h2 class="text-base font-semibold text-slate-200 flex items-center gap-2">
-                                <i class="fa-solid fa-list-check text-blue-400"></i>
-                                Phân Tích Claims Chi Tiết (Payload)
-                            </h2>
-                            <button id="btnCopyPayload" class="text-xs text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 px-2.5 py-1 rounded-md border border-slate-700 transition flex items-center gap-1">
-                                <i class="fa-regular fa-copy"></i> Copy Payload
-                            </button>
-                        </div>
-
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left text-xs sm:text-sm">
-                                <thead>
-                                    <tr class="border-b border-slate-800 text-slate-400 text-xs uppercase font-mono">
-                                        <th class="py-2.5 px-3">Claim</th>
-                                        <th class="py-2.5 px-3">Tên đầy đủ</th>
-                                        <th class="py-2.5 px-3">Giá trị giải mã</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="claimsTableBody" class="divide-y divide-slate-800/50 font-mono">
-                                    <!-- Dynamic content -->
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    <!-- Additional Custom Claims -->
-                    <div id="customClaimsCard" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
-                        <h2 class="text-base font-semibold text-slate-200 pb-3 mb-3 border-b border-slate-800 flex items-center gap-2">
-                            <i class="fa-solid fa-tags text-emerald-400"></i>
-                            Các Attributes Khác (Custom Claims)
-                        </h2>
-                        <pre id="customClaimsJson" class="bg-slate-950 p-4 rounded-xl text-xs font-mono text-slate-300 overflow-x-auto border border-slate-800"></pre>
-                    </div>
-                </div>
-
-                <!-- Header Info & Fast Tools -->
-                <div class="space-y-6">
-                    <!-- Token Header Spec -->
-                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
-                        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-                            <h2 class="text-base font-semibold text-slate-200 flex items-center gap-2">
-                                <i class="fa-solid fa-heading text-purple-400"></i>
-                                Header Token
-                            </h2>
-                            <span class="text-[10px] font-mono bg-purple-950/60 text-purple-300 border border-purple-800/50 px-2 py-0.5 rounded">Metadata</span>
-                        </div>
-                        <pre id="headerJson" class="bg-slate-950 p-3.5 rounded-xl text-xs font-mono text-purple-300 overflow-x-auto border border-slate-800"></pre>
-                    </div>
-
-                    <!-- Quick Tools & Export -->
-                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-3">
-                        <h3 class="text-sm font-semibold text-slate-200 flex items-center gap-2">
-                            <i class="fa-solid fa-share-nodes text-amber-400"></i> Copy & Export
-                        </h3>
-                        <p class="text-xs text-slate-400">Trích xuất nhanh dữ liệu token đã giải mã dưới nhiều định dạng:</p>
-                        
-                        <div class="space-y-2 pt-2">
-                            <button id="btnCopyFullJson" class="w-full text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 py-2 px-3 rounded-lg border border-slate-700 transition flex items-center justify-between">
-                                <span><i class="fa-solid fa-code text-blue-400 me-1.5"></i> Export Full Parsed JSON</span>
-                                <i class="fa-regular fa-copy text-slate-400"></i>
-                            </button>
-                            <button id="btnCopyExpDate" class="w-full text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 py-2 px-3 rounded-lg border border-slate-700 transition flex items-center justify-between">
-                                <span><i class="fa-regular fa-clock text-emerald-400 me-1.5"></i> Copy Ngày Hết Hạn (GMT+7)</span>
-                                <i class="fa-regular fa-copy text-slate-400"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Code Snippet Generator Tabs -->
-            <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800 pb-3 gap-3">
-                    <div>
-                        <h2 class="text-base font-semibold text-slate-200 flex items-center gap-2">
-                            <i class="fa-solid fa-code text-cyan-400"></i>
-                            Code Snippet Generator
-                        </h2>
-                        <p class="text-xs text-slate-400">Mẫu mã nguồn tự động parse & kiểm tra hạn token trong ứng dụng của bạn</p>
-                    </div>
-
-                    <!-- Code Language Selector Tabs -->
-                    <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 self-start sm:self-auto">
-                        <button id="tabJs" class="tab-btn px-3 py-1 text-xs font-semibold rounded-lg bg-blue-600 text-white transition">JavaScript / Workers</button>
-                        <button id="tabPy" class="tab-btn px-3 py-1 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition">Python</button>
-                    </div>
-                </div>
-
-                <!-- Snippet Content Block -->
-                <div class="relative">
-                    <button id="btnCopyCode" class="absolute top-3 right-3 text-xs bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 px-2.5 py-1 rounded-md transition flex items-center gap-1">
-                        <i class="fa-regular fa-copy"></i> Copy Code
-                    </button>
-                    <pre id="codeSnippet" class="bg-slate-950 p-4 rounded-xl text-xs sm:text-sm font-mono text-slate-300 overflow-x-auto border border-slate-800 leading-relaxed"></pre>
-                </div>
-            </section>
-
-        </div>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-slate-800 py-6 bg-slate-900/40 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500 space-y-1">
-            <p>Firebase App Check Token Inspector & Inspector Tool &bull; Client-side Safe Decoding</p>
-            <p class="text-[11px] text-slate-600">Mọi dữ liệu token đều được xử lý 100% trên trình duyệt của bạn và không gửi lên bất kỳ máy chủ nào.</p>
-        </div>
-    </footer>
-
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-5 right-5 bg-slate-800 border border-slate-700 text-white px-4 py-2.5 rounded-xl shadow-2xl text-xs sm:text-sm flex items-center gap-2 transition-all duration-300 transform translate-y-20 opacity-0 z-50 pointer-events-none">
-        <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
-        <span id="toastText">Đã sao chép thành công!</span>
+    <!-- Trạng thái rỗng -->
+    <div id="emptyState" class="empty" style="margin-top:22px">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#shield"/></svg>
+      <h3>Chưa có dữ liệu phân tích</h3>
+      <p>Dán chuỗi token Firebase App Check của bạn vào ô phía trên để kiểm tra thời gian sống và xem các claim chi tiết.</p>
     </div>
 
-    <!-- Main Logic Script -->
-    <script>
-        // Sample Tokens for quick testing
-        const SAMPLE_TOKENS = {
-            // Future expiration sample token
-            valid: "eyJraWQiOiJBNzFLSHciLCJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxOjY0MTAyOTA3NjA4Mzppb3M6Y2M4ZWI0NjI5MGQ2OWIyMzRmYTYwNiIsImF1ZCI6WyJwcm9qZWN0cy82NDEwMjkwNzYwODMiLCJwcm9qZWN0cy9sb2NrZXQtNDI1MmEiXSwicHJvdmlkZXIiOiJkZXZpY2VfY2hlY2tfZGV2aWNlX2lkZW50aWZpY2F0aW9uIiwiaXNzIjoiaHR0cHM6Ly9maXJlYmFzZWFwcGNoZWNrLmdvb2dsZWFwaXMuY29tLzY0MTAyOTA3NjA4MyIsImV4cCI6MTc5NjQ3ODcxOCwiaWF0IjoxNzk2NDc1MTE4LCJqdGkiOiJhU2VUM3NhUVFKVWxPR2JoZHRFbExJa0lhYnNTX3RUWjhlQUF3RS1xN3dNIn0.SukY0oOYWug3iK5CYlUrjhaJEVHXl7yDoRYRruVSfTjj1cBbIr6aONkcVTcshXs69MQLzFYb9yHqmIqyLO5R30z9hpr5Ex9_B8PhPySwL5g64Oot3nfi2Y5bVNTBQhdsq_njeINNKvwlZlpfjzmp2a2IdjVfD0sJ8wJ6q4PfB1GlDx9CRS-_g1czitHBnd5ioa-lBXqY4AvICVf3dkBdQzqNzHp_l4NG1x-xHxYOe2esv_pcmTdOc1XWx-tz5rVJ5JSo5IVD6Xyjg76PehHcJlMsU0rof-loszn2piw5m846zsdsq_ugbPGxEaJ1DGwHRtBdeREaio6wxqtAUMO7zDFegFNdnFhSOMkp0UBw3DyQK1-6NypyXZctegK0-AeRxPgJ8zfjYQDCCI7kfy7gDrUA3TK0lsmMoDA484UFnjVqBnJSmcG6Qo7soKYshKwIdPHXrrRDZH63SLHTj7KCdb8DzGn2fjwNq3abeZcLpw1XnPwRSLFEYFg6a6HyZXbW",
-            // Past expired token
-            expired: "eyJhbGciOiJSUzI1NiIsImtpZCI6IjFlOWY0MzI5In0.eyJpc3MiOiJodHRwczovL2ZpcmViYXNlYXBwY2hlY2suZ29vZ2xlYXBpcy5jb20vMTIzNDU2Nzg5Iiwic3ViIjoiMTEyMjMzNDQ1NSIsImF1ZCI6WyJwcm9qZWN0cy8xMjM0NTY3ODkiXSwiaWF0IjoxNjEwMDAwMDAwLCJleHAiOjE2MTAwMDM2MDAsImp0aSI6ImV4YW1wbGUtanRpLWlkIiwicHJvdmlkZXIiOiJkZWJ1ZyJ9.signature_placeholder"
-        };
+    <!-- Kết quả -->
+    <div id="resultDashboard" hidden>
 
-        // State variables
-        let parsedTokenData = null;
-        let timerInterval = null;
-        let activeTab = 'js';
+      <section class="card" style="margin-top:22px">
+        <div class="status-grid">
+          <div>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+              <span id="statusBadge" class="badge ok"><span class="dot"></span><span id="statusBadgeText">Hợp lệ</span></span>
+              <span class="provider-tag" id="providerTag">Provider: N/A</span>
+            </div>
+            <div class="countdown-row">
+              <div class="countdown ok" id="countdownDisplay">--:--:--</div>
+              <div class="time-summary" id="timeSummaryText">Đang tính toán thời gian...</div>
+            </div>
+          </div>
 
-        // DOM Elements
-        const tokenInput = document.getElementById('tokenInput');
-        const btnAnalyze = document.getElementById('btnAnalyze');
-        const btnPaste = document.getElementById('btnPaste');
-        const btnClear = document.getElementById('btnClear');
-        const btnSampleValid = document.getElementById('btnSampleValid');
-        const btnSampleExpired = document.getElementById('btnSampleExpired');
-        const errorAlert = document.getElementById('errorAlert');
-        const errorMessage = document.getElementById('errorMessage');
-        const emptyState = document.getElementById('emptyState');
-        const resultDashboard = document.getElementById('resultDashboard');
-        
-        const statusBadge = document.getElementById('statusBadge');
-        const statusBadgeText = document.getElementById('statusBadgeText');
-        const providerTag = document.getElementById('providerTag');
-        const countdownDisplay = document.getElementById('countdownDisplay');
-        const timeSummaryText = document.getElementById('timeSummaryText');
-        const progressBar = document.getElementById('progressBar');
-        const progressPercent = document.getElementById('progressPercent');
-        const iatShort = document.getElementById('iatShort');
-        const expShort = document.getElementById('expShort');
-        const claimsTableBody = document.getElementById('claimsTableBody');
-        const headerJson = document.getElementById('headerJson');
-        const customClaimsCard = document.getElementById('customClaimsCard');
-        const customClaimsJson = document.getElementById('customClaimsJson');
+          <div class="progress-card">
+            <div class="progress-top">
+              <span>Thời gian sống (lifespan)</span>
+              <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-track"><div id="progressBar" class="progress-fill" style="width:0%"></div></div>
+            <div class="progress-bottom">
+              <span>Phát hành: <span id="iatShort">--:--</span></span>
+              <span>Hết hạn: <span id="expShort">--:--</span></span>
+            </div>
+          </div>
+        </div>
+      </section>
 
-        const tabJs = document.getElementById('tabJs');
-        const tabPy = document.getElementById('tabPy');
-        const codeSnippet = document.getElementById('codeSnippet');
-        const btnCopyCode = document.getElementById('btnCopyCode');
+      <div class="detail-grid" style="margin-top:22px">
 
-        // Initial setup
-        window.onload = () => {
-            // Auto analyze default sample on load
-            tokenInput.value = SAMPLE_TOKENS.valid;
-            parseAndDisplayToken();
-            setupEventListeners();
-        };
+        <div>
+          <div class="card">
+            <div class="card-head">
+              <h2><svg class="i" aria-hidden="true" style="color:var(--focus)"><use href="#list"/></svg>Phân tích claims chi tiết (Payload)</h2>
+              <button id="btnCopyPayload" class="btn-ghost btn"><svg class="i" aria-hidden="true"><use href="#clipboard"/></svg>Copy payload</button>
+            </div>
+            <div style="overflow-x:auto">
+              <table class="claims">
+                <thead><tr><th>Claim</th><th>Tên đầy đủ</th><th>Giá trị giải mã</th></tr></thead>
+                <tbody id="claimsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
 
-        function setupEventListeners() {
-            btnAnalyze.addEventListener('click', parseAndDisplayToken);
-            
-            tokenInput.addEventListener('input', () => {
-                if (tokenInput.value.trim() === '') {
-                    hideError();
-                    emptyState.classList.remove('hidden');
-                    resultDashboard.classList.add('hidden');
-                    if (timerInterval) clearInterval(timerInterval);
-                }
-            });
+          <div id="customClaimsCard" class="card" hidden>
+            <h2 style="margin-bottom:12px"><svg class="i" aria-hidden="true" style="color:var(--ok)"><use href="#tag"/></svg>Các attribute khác (custom claims)</h2>
+            <pre id="customClaimsJson" class="code-block light"></pre>
+          </div>
+        </div>
 
-            btnPaste.addEventListener('click', async () => {
-                try {
-                    const text = await navigator.clipboard.readText();
-                    tokenInput.value = text.trim();
-                    parseAndDisplayToken();
-                } catch (err) {
-                    showToast('Không thể đọc khay nhớ tạm!', true);
-                }
-            });
+        <div>
+          <div class="card">
+            <div class="card-head" style="margin-bottom:12px">
+              <h2><svg class="i" aria-hidden="true" style="color:var(--focus)"><use href="#code"/></svg>Header token</h2>
+              <span class="tag-chip">Metadata</span>
+            </div>
+            <pre id="headerJson" class="code-block light"></pre>
+          </div>
 
-            btnClear.addEventListener('click', () => {
-                tokenInput.value = '';
-                hideError();
-                emptyState.classList.remove('hidden');
-                resultDashboard.classList.add('hidden');
-                if (timerInterval) clearInterval(timerInterval);
-            });
+          <div class="card">
+            <h2 style="margin-bottom:6px"><svg class="i" aria-hidden="true" style="color:var(--gold-text)"><use href="#share"/></svg>Copy &amp; export</h2>
+            <p style="font-size:.85rem;color:var(--ink-2);margin-bottom:12px">Trích xuất nhanh dữ liệu token đã giải mã:</p>
+            <div class="tool-list">
+              <button id="btnCopyFullJson" class="tool-row"><span><svg class="i" aria-hidden="true" style="color:var(--focus)"><use href="#code"/></svg>Export full parsed JSON</span><svg class="i" aria-hidden="true"><use href="#clipboard"/></svg></button>
+              <button id="btnCopyExpDate" class="tool-row"><span><svg class="i" aria-hidden="true" style="color:var(--ok)"><use href="#clock"/></svg>Copy ngày hết hạn (GMT+7)</span><svg class="i" aria-hidden="true"><use href="#clipboard"/></svg></button>
+            </div>
+          </div>
+        </div>
 
-            btnSampleValid.addEventListener('click', () => {
-                tokenInput.value = SAMPLE_TOKENS.valid;
-                parseAndDisplayToken();
-            });
+      </div>
 
-            btnSampleExpired.addEventListener('click', () => {
-                // Dynamically adjust an expired token sample relative to current time for realistic expired demonstration
-                const now = Math.floor(Date.now() / 1000);
-                const pastIat = now - 7200; // 2 hours ago
-                const pastExp = now - 3600; // 1 hour ago
-                
-                const sampleHeader = { kid: "EXPIRED_KEY", typ: "JWT", alg: "RS256" };
-                const samplePayload = {
-                    sub: "1:641029076083:ios:cc8eb46290d69b234fa606",
-                    aud: ["projects/641029076083"],
-                    provider: "play_integrity",
-                    iss: "https://firebaseappcheck.googleapis.com/641029076083",
-                    exp: pastExp,
-                    iat: pastIat,
-                    jti: "expired-sample-id-123456"
-                };
+      <section class="card" style="margin-top:22px">
+        <div class="card-head" style="align-items:flex-start">
+          <div>
+            <h2><svg class="i" aria-hidden="true" style="color:var(--gold-text)"><use href="#code"/></svg>Code snippet generator</h2>
+            <p style="font-size:.85rem;color:var(--ink-2);margin-top:4px">Mẫu mã nguồn tự parse &amp; kiểm tra hạn token trong ứng dụng của bạn.</p>
+          </div>
+          <div class="tabs">
+            <button id="tabJs" class="tab-btn active">JavaScript / Workers</button>
+            <button id="tabPy" class="tab-btn">Python</button>
+          </div>
+        </div>
+        <div class="code-wrap">
+          <button id="btnCopyCode" class="btn-ghost btn code-copy"><svg class="i" aria-hidden="true"><use href="#clipboard"/></svg>Copy code</button>
+          <pre id="codeSnippet" class="code-block"></pre>
+        </div>
+      </section>
 
-                const base64UrlEncode = (obj) => btoa(JSON.stringify(obj)).replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
-                tokenInput.value = `${base64UrlEncode(sampleHeader)}.${base64UrlEncode(samplePayload)}.dummy_signature`;
-                parseAndDisplayToken();
-            });
+    </div>
 
-            // Tab switching for code snippets
-            tabJs.addEventListener('click', () => setSnippetLanguage('js'));
-            tabPy.addEventListener('click', () => setSnippetLanguage('py'));
+  </div>
+</main>
 
-            // Copy buttons
-            document.getElementById('btnCopyPayload').addEventListener('click', () => {
-                if (parsedTokenData) copyToClipboard(JSON.stringify(parsedTokenData.payload, null, 2), 'Đã copy Payload JSON!');
-            });
-            document.getElementById('btnCopyFullJson').addEventListener('click', () => {
-                if (parsedTokenData) copyToClipboard(JSON.stringify(parsedTokenData, null, 2), 'Đã copy toàn bộ Token JSON!');
-            });
-            document.getElementById('btnCopyExpDate').addEventListener('click', () => {
-                if (parsedTokenData && parsedTokenData.payload.exp) {
-                    const formatted = formatDateGMT7(parsedTokenData.payload.exp);
-                    copyToClipboard(formatted, `Đã copy thời gian hết hạn (${formatted})!`);
-                }
-            });
-            btnCopyCode.addEventListener('click', () => {
-                copyToClipboard(codeSnippet.textContent, 'Đã copy đoạn mã nguồn!');
-            });
-        }
+<footer class="cta">
+  <div class="wrap">
+    <div class="inner">
+      <div>
+        <h2 style="font:800 1.5rem var(--display);letter-spacing:-.02em">Cần thêm công cụ cho Locket Gold?</h2>
+        <p>Quay lại trang chủ để xem cửa hàng, kích hoạt bản quyền hoặc các tool tiện ích khác.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-gold" href="../tool/index.html">Xem tất cả tool</a>
+        <a class="btn btn-wline" style="border-color:#fff;color:#fff" href="https://zalo.me/0888385536" target="_blank" rel="noopener">Nhắn Zalo</a>
+      </div>
+    </div>
+    <div class="legal">
+      <b>Từ Quang Nam</b>
+      <span><a href="../login/index.html">Đăng nhập</a> · <a href="../cua-hang/index.html">Cửa hàng</a> · <a href="../kich-hoat/index.html">Kích hoạt</a> · <a href="../tool/index.html">Tool</a></span>
+      <span>© 2026 LocketGold</span>
+    </div>
+  </div>
+</footer>
 
-        // Base64URL decoder helper
-        function decodeBase64Url(str) {
-            try {
-                let base64 = str.replace(/-/g, '+').replace(/_/g, '/');
-                while (base64.length % 4) {
-                    base64 += '=';
-                }
-                const jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
-                    return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
-                }).join(''));
-                return JSON.parse(jsonPayload);
-            } catch (e) {
-                throw new Error('Không thể giải mã dữ liệu Base64URL.');
-            }
-        }
+<div id="toast" class="toast">
+  <svg id="toastIcon" class="i ok" aria-hidden="true"><use href="#circle-ok"/></svg>
+  <span id="toastText">Đã sao chép thành công!</span>
+</div>
 
-        // Parse JWT Token
-        function parseJWT(tokenStr) {
-            const parts = tokenStr.trim().split('.');
-            if (parts.length !== 3) {
-                throw new Error('Cấu trúc Token không hợp lệ. JWT chuẩn phải gồm 3 phần được phân tách bằng dấu chấm (.) [Header.Payload.Signature].');
-            }
+<script>
+// Sample tokens
+const SAMPLE_TOKENS = {
+  valid: "eyJraWQiOiJHbkFKZVEiLCJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxOjY0MTAyOTA3NjA4Mzppb3M6Y2M4ZWI0NjI5MGQ2OWIyMzRmYTYwNiIsImF1ZCI6WyJwcm9qZWN0cy82NDEwMjkwNzYwODMiLCJwcm9qZWN0cy9sb2NrZXQtNDI1MmEiXSwicHJvdmlkZXIiOiJkZXZpY2VfY2hlY2tfZGV2aWNlX2lkZW50aWZpY2F0aW9uIiwiaXNzIjoiaHR0cHM6Ly9maXJlYmFzZWFwcGNoZWNrLmdvb2dsZWFwaXMuY29tLzY0MTAyOTA3NjA4MyIsImV4cCI6MTc5NjQ4OTIyNywiaWF0IjoxNzk2NDg1NjI3LCJqdGkiOiJHYXRDR1BzbXo0WW9kQlZHbDRMMl9renNSSHVwVkcwQTV6QTlxTTBKY1VrIn0.Z7uXDkiUE-6zYpRfi7j7jEiorLQtsO-IuLyNR6d-B19FUoKfcaOxp-vMJRm_6AprzM8UL3syXPeTBb0oOlpt9fzuhccGX6Yb_ZAaJ_RQGmtDuBUgXiMkVK72gF_fwlnHMpeiRJ0LoKpFjeTddkmYKsBbN2myjkrK29pVMSG1AVpuNYM_G97Nts6JkhDRleHdXX4p09s3sYRuPxc_mAq7f7LbbNDFhLocic2dQoLYkYj7DVchdx8_nSe7sQqvwIs_XDLuG7x3Ib5xzSGDQ_GckX1vSJfUjSIEjm72IJsj4MF07GLSHES-yXi2_ZVc6NjYlUPxU9iv0mc5b012CngZMrkcPxoCRuAQf9npp39KKurDUhUo1o75svzeGI6l98ri51yd4ZuSmYnYR0TNyxTnqMRIEHh3S0cZzvk-pRnDwObmNMSGXy1_WxVMalvM4fqrBmhGqf5rqcbdlGnWQTNwS2-JWteBJi9eGiZJXqxkXjqd8tlvQVblCZCbfSwBIbU0",
+  expired: "eyJhbGciOiJSUzI1NiIsImtpZCI6IjFlOWY0MzI5In0.eyJpc3MiOiJodHRwczovL2ZpcmViYXNlYXBwY2hlY2suZ29vZ2xlYXBpcy5jb20vMTIzNDU2Nzg5Iiwic3ViIjoiMTEyMjMzNDQ1NSIsImF1ZCI6WyJwcm9qZWN0cy8xMjM0NTY3ODkiXSwiaWF0IjoxNjEwMDAwMDAwLCJleHAiOjE2MTAwMDM2MDAsImp0aSI6ImV4YW1wbGUtanRpLWlkIiwicHJvdmlkZXIiOiJkZWJ1ZyJ9.signature_placeholder"
+};
 
-            const header = decodeBase64Url(parts[0]);
-            const payload = decodeBase64Url(parts[1]);
+let parsedTokenData = null;
+let timerInterval = null;
+let activeTab = 'js';
 
-            return {
-                header,
-                payload,
-                signature: parts[2]
-            };
-        }
+const tokenInput = document.getElementById('tokenInput');
+const btnAnalyze = document.getElementById('btnAnalyze');
+const btnPaste = document.getElementById('btnPaste');
+const btnClear = document.getElementById('btnClear');
+const btnSampleValid = document.getElementById('btnSampleValid');
+const btnSampleExpired = document.getElementById('btnSampleExpired');
+const errorAlert = document.getElementById('errorAlert');
+const errorMessage = document.getElementById('errorMessage');
+const emptyState = document.getElementById('emptyState');
+const resultDashboard = document.getElementById('resultDashboard');
 
-        // Main action to parse and render token
-        function parseAndDisplayToken() {
-            const token = tokenInput.value.trim();
-            if (!token) {
-                showError('Vui lòng nhập hoặc dán một token Firebase App Check.');
-                return;
-            }
+const statusBadge = document.getElementById('statusBadge');
+const statusBadgeText = document.getElementById('statusBadgeText');
+const providerTag = document.getElementById('providerTag');
+const countdownDisplay = document.getElementById('countdownDisplay');
+const timeSummaryText = document.getElementById('timeSummaryText');
+const progressBar = document.getElementById('progressBar');
+const progressPercent = document.getElementById('progressPercent');
+const iatShort = document.getElementById('iatShort');
+const expShort = document.getElementById('expShort');
+const claimsTableBody = document.getElementById('claimsTableBody');
+const headerJson = document.getElementById('headerJson');
+const customClaimsCard = document.getElementById('customClaimsCard');
+const customClaimsJson = document.getElementById('customClaimsJson');
 
-            try {
-                parsedTokenData = parseJWT(token);
-                hideError();
-                
-                emptyState.classList.add('hidden');
-                resultDashboard.classList.remove('hidden');
+const tabJs = document.getElementById('tabJs');
+const tabPy = document.getElementById('tabPy');
+const codeSnippet = document.getElementById('codeSnippet');
+const btnCopyCode = document.getElementById('btnCopyCode');
 
-                renderHeaderAndClaims(parsedTokenData);
-                startCountdownTimer();
-                updateCodeSnippet();
+window.onload = () => {
+  setupEventListeners();
+};
 
-            } catch (err) {
-                showError(err.message || 'Lỗi khi giải mã token.');
-                resultDashboard.classList.add('hidden');
-                emptyState.classList.remove('hidden');
-                if (timerInterval) clearInterval(timerInterval);
-            }
-        }
+function setupEventListeners() {
+  btnAnalyze.addEventListener('click', parseAndDisplayToken);
 
-        // Format Epoch Seconds to GMT+7 String
-        function formatDateGMT7(epochSeconds) {
-            if (!epochSeconds) return 'N/A';
-            const date = new Date(epochSeconds * 1000);
-            return date.toLocaleString('vi-VN', {
-                timeZone: 'Asia/Ho_Chi_Minh',
-                year: 'numeric',
-                month: '2-digit',
-                day: '2-digit',
-                hour: '2-digit',
-                minute: '2-digit',
-                second: '2-digit',
-                hour12: false
-            }) + ' (GMT+7)';
-        }
+  tokenInput.addEventListener('input', () => {
+    if (tokenInput.value.trim() === '') {
+      hideError();
+      emptyState.hidden = false;
+      resultDashboard.hidden = true;
+      if (timerInterval) clearInterval(timerInterval);
+    }
+  });
 
-        function formatShortTimeGMT7(epochSeconds) {
-            if (!epochSeconds) return '--:--';
-            const date = new Date(epochSeconds * 1000);
-            return date.toLocaleTimeString('vi-VN', {
-                timeZone: 'Asia/Ho_Chi_Minh',
-                hour: '2-digit',
-                minute: '2-digit',
-                hour12: false
-            });
-        }
+  btnPaste.addEventListener('click', async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      tokenInput.value = text.trim();
+      parseAndDisplayToken();
+    } catch (err) {
+      showToast('Không thể đọc khay nhớ tạm!', true);
+    }
+  });
 
-        // Render Parsed Data into UI
-        function renderHeaderAndClaims(jwt) {
-            const { header, payload } = jwt;
+  btnClear.addEventListener('click', () => {
+    tokenInput.value = '';
+    hideError();
+    emptyState.hidden = false;
+    resultDashboard.hidden = true;
+    if (timerInterval) clearInterval(timerInterval);
+  });
 
-            // Render Header JSON
-            headerJson.textContent = JSON.stringify(header, null, 2);
+  btnSampleValid.addEventListener('click', () => {
+    tokenInput.value = SAMPLE_TOKENS.valid;
+    parseAndDisplayToken();
+  });
 
-            // App Check Known Claims Definition
-            const standardClaims = [
-                { key: 'sub', label: 'Subject (App ID)', val: payload.sub },
-                { key: 'provider', label: 'App Check Provider', val: payload.provider },
-                { key: 'iss', label: 'Issuer', val: payload.iss },
-                { key: 'aud', label: 'Audience', val: Array.isArray(payload.aud) ? payload.aud.join(', ') : payload.aud },
-                { key: 'iat', label: 'Issued At (Tạo lúc)', val: payload.iat ? `${payload.iat} → ${formatDateGMT7(payload.iat)}` : undefined },
-                { key: 'exp', label: 'Expiration Time (Hết hạn)', val: payload.exp ? `${payload.exp} → ${formatDateGMT7(payload.exp)}` : undefined },
-                { key: 'jti', label: 'JWT ID', val: payload.jti }
-            ];
+  btnSampleExpired.addEventListener('click', () => {
+    const now = Math.floor(Date.now() / 1000);
+    const pastIat = now - 7200;
+    const pastExp = now - 3600;
 
-            // Render Table
-            claimsTableBody.innerHTML = '';
-            standardClaims.forEach(claim => {
-                if (claim.val !== undefined) {
-                    const row = document.createElement('tr');
-                    row.className = 'hover:bg-slate-800/40 transition';
-                    
-                    let highlightClass = 'text-slate-300';
-                    if (claim.key === 'provider') highlightClass = 'text-amber-400 font-bold';
-                    if (claim.key === 'exp') highlightClass = 'text-blue-400';
+    const sampleHeader = { kid: "EXPIRED_KEY", typ: "JWT", alg: "RS256" };
+    const samplePayload = {
+      sub: "1:641029076083:ios:cc8eb46290d69b234fa606",
+      aud: ["projects/641029076083"],
+      provider: "play_integrity",
+      iss: "https://firebaseappcheck.googleapis.com/641029076083",
+      exp: pastExp,
+      iat: pastIat,
+      jti: "expired-sample-id-123456"
+    };
 
-                    row.innerHTML = `
-                        <td class="py-3 px-3 text-blue-400 font-semibold">${claim.key}</td>
-                        <td class="py-3 px-3 text-slate-400 text-xs">${claim.label}</td>
-                        <td class="py-3 px-3 ${highlightClass} break-all">${claim.val}</td>
-                    `;
-                    claimsTableBody.appendChild(row);
-                }
-            });
+    const base64UrlEncode = (obj) => btoa(JSON.stringify(obj)).replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
+    tokenInput.value = `${base64UrlEncode(sampleHeader)}.${base64UrlEncode(samplePayload)}.dummy_signature`;
+    parseAndDisplayToken();
+  });
 
-            // Check Provider Tag
-            providerTag.textContent = `Provider: ${payload.provider || 'Unspecified'}`;
+  tabJs.addEventListener('click', () => setSnippetLanguage('js'));
+  tabPy.addEventListener('click', () => setSnippetLanguage('py'));
 
-            // Handle Custom / Remaining Claims
-            const knownKeys = ['sub', 'provider', 'iss', 'aud', 'iat', 'exp', 'jti'];
-            const customClaims = {};
-            let hasCustom = false;
+  document.getElementById('btnCopyPayload').addEventListener('click', () => {
+    if (parsedTokenData) copyToClipboard(JSON.stringify(parsedTokenData.payload, null, 2), 'Đã copy payload JSON!');
+  });
+  document.getElementById('btnCopyFullJson').addEventListener('click', () => {
+    if (parsedTokenData) copyToClipboard(JSON.stringify(parsedTokenData, null, 2), 'Đã copy toàn bộ token JSON!');
+  });
+  document.getElementById('btnCopyExpDate').addEventListener('click', () => {
+    if (parsedTokenData && parsedTokenData.payload.exp) {
+      const formatted = formatDateGMT7(parsedTokenData.payload.exp);
+      copyToClipboard(formatted, `Đã copy thời gian hết hạn (${formatted})!`);
+    }
+  });
+  btnCopyCode.addEventListener('click', () => {
+    copyToClipboard(codeSnippet.textContent, 'Đã copy đoạn mã nguồn!');
+  });
+}
 
-            Object.keys(payload).forEach(k => {
-                if (!knownKeys.includes(k)) {
-                    customClaims[k] = payload[k];
-                    hasCustom = true;
-                }
-            });
+function decodeBase64Url(str) {
+  try {
+    let base64 = str.replace(/-/g, '+').replace(/_/g, '/');
+    while (base64.length % 4) base64 += '=';
+    const jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
+      return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+    }).join(''));
+    return JSON.parse(jsonPayload);
+  } catch (e) {
+    throw new Error('Không thể giải mã dữ liệu Base64URL.');
+  }
+}
 
-            if (hasCustom) {
-                customClaimsCard.classList.remove('hidden');
-                customClaimsJson.textContent = JSON.stringify(customClaims, null, 2);
-            } else {
-                customClaimsCard.classList.add('hidden');
-            }
+function parseJWT(tokenStr) {
+  const parts = tokenStr.trim().split('.');
+  if (parts.length !== 3) {
+    throw new Error('Cấu trúc token không hợp lệ. JWT chuẩn phải gồm 3 phần được phân tách bằng dấu chấm (.) [Header.Payload.Signature].');
+  }
+  const header = decodeBase64Url(parts[0]);
+  const payload = decodeBase64Url(parts[1]);
+  return { header, payload, signature: parts[2] };
+}
 
-            // Set short times in progress bar
-            iatShort.textContent = formatShortTimeGMT7(payload.iat);
-            expShort.textContent = formatShortTimeGMT7(payload.exp);
-        }
+function parseAndDisplayToken() {
+  const token = tokenInput.value.trim();
+  if (!token) {
+    showError('Vui lòng nhập hoặc dán một token Firebase App Check.');
+    return;
+  }
+  try {
+    parsedTokenData = parseJWT(token);
+    hideError();
+    emptyState.hidden = true;
+    resultDashboard.hidden = false;
+    renderHeaderAndClaims(parsedTokenData);
+    startCountdownTimer();
+    updateCodeSnippet();
+  } catch (err) {
+    showError(err.message || 'Lỗi khi giải mã token.');
+    resultDashboard.hidden = true;
+    emptyState.hidden = false;
+    if (timerInterval) clearInterval(timerInterval);
+  }
+}
 
-        // Live Countdown Calculation
-        function startCountdownTimer() {
-            if (timerInterval) clearInterval(timerInterval);
+function formatDateGMT7(epochSeconds) {
+  if (!epochSeconds) return 'N/A';
+  const date = new Date(epochSeconds * 1000);
+  return date.toLocaleString('vi-VN', {
+    timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+  }) + ' (GMT+7)';
+}
 
-            const updateTimer = () => {
-                if (!parsedTokenData || !parsedTokenData.payload || !parsedTokenData.payload.exp) {
-                    countdownDisplay.textContent = 'N/A';
-                    timeSummaryText.textContent = 'Không có thông tin thời gian (exp claim).';
-                    return;
-                }
+function formatShortTimeGMT7(epochSeconds) {
+  if (!epochSeconds) return '--:--';
+  const date = new Date(epochSeconds * 1000);
+  return date.toLocaleTimeString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', hour12: false });
+}
 
-                const expSec = parsedTokenData.payload.exp;
-                const iatSec = parsedTokenData.payload.iat || (expSec - 3600); // Default 1 hr if iat missing
-                const nowSec = Math.floor(Date.now() / 1000);
+function renderHeaderAndClaims(jwt) {
+  const { header, payload } = jwt;
+  headerJson.textContent = JSON.stringify(header, null, 2);
 
-                const totalDuration = expSec - iatSec;
-                const remainingSec = expSec - nowSec;
+  const standardClaims = [
+    { key: 'sub', label: 'Subject (App ID)', val: payload.sub },
+    { key: 'provider', label: 'App Check Provider', val: payload.provider },
+    { key: 'iss', label: 'Issuer', val: payload.iss },
+    { key: 'aud', label: 'Audience', val: Array.isArray(payload.aud) ? payload.aud.join(', ') : payload.aud },
+    { key: 'iat', label: 'Issued At (tạo lúc)', val: payload.iat ? `${payload.iat} → ${formatDateGMT7(payload.iat)}` : undefined },
+    { key: 'exp', label: 'Expiration time (hết hạn)', val: payload.exp ? `${payload.exp} → ${formatDateGMT7(payload.exp)}` : undefined },
+    { key: 'jti', label: 'JWT ID', val: payload.jti }
+  ];
 
-                // Percentage calculation
-                let percentRemaining = 0;
-                if (totalDuration > 0) {
-                    percentRemaining = Math.max(0, Math.min(100, (remainingSec / totalDuration) * 100));
-                }
+  claimsTableBody.innerHTML = '';
+  standardClaims.forEach(claim => {
+    if (claim.val !== undefined) {
+      const row = document.createElement('tr');
+      let vClass = 'v';
+      if (claim.key === 'exp') vClass = 'v exp';
+      row.innerHTML = `
+        <td class="k">${claim.key}</td>
+        <td class="l">${claim.label}</td>
+        <td class="${vClass}">${claim.val}</td>
+      `;
+      claimsTableBody.appendChild(row);
+    }
+  });
 
-                progressPercent.textContent = `${Math.round(percentRemaining)}%`;
-                progressBar.style.width = `${percentRemaining}%`;
+  providerTag.textContent = `Provider: ${payload.provider || 'Unspecified'}`;
 
-                // Badge & Display styling
-                if (remainingSec > 0) {
-                    // Valid Token
-                    const hrs = Math.floor(remainingSec / 3600);
-                    const mins = Math.floor((remainingSec % 3600) / 60);
-                    const secs = remainingSec % 60;
+  const knownKeys = ['sub', 'provider', 'iss', 'aud', 'iat', 'exp', 'jti'];
+  const customClaims = {};
+  let hasCustom = false;
+  Object.keys(payload).forEach(k => {
+    if (!knownKeys.includes(k)) { customClaims[k] = payload[k]; hasCustom = true; }
+  });
 
-                    const formattedTime = [
-                        hrs > 0 ? String(hrs).padStart(2, '0') : null,
-                        String(mins).padStart(2, '0'),
-                        String(secs).padStart(2, '0')
-                    ].filter(Boolean).join(':');
+  if (hasCustom) {
+    customClaimsCard.hidden = false;
+    customClaimsJson.textContent = JSON.stringify(customClaims, null, 2);
+  } else {
+    customClaimsCard.hidden = true;
+  }
 
-                    countdownDisplay.textContent = formattedTime;
+  iatShort.textContent = formatShortTimeGMT7(payload.iat);
+  expShort.textContent = formatShortTimeGMT7(payload.exp);
+}
 
-                    if (remainingSec <= 300) { // Warning if < 5 mins
-                        statusBadge.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 bg-amber-500/10 text-amber-400 border border-amber-500/20';
-                        statusBadgeText.textContent = 'SẮP HẾT HẠN';
-                        progressBar.className = 'h-full bg-amber-500 rounded-full transition-all duration-500';
-                        countdownDisplay.className = 'text-3xl sm:text-4xl font-extrabold font-mono tracking-tight text-amber-400';
-                    } else {
-                        statusBadge.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
-                        statusBadgeText.textContent = 'HỢP LỆ';
-                        progressBar.className = 'h-full bg-emerald-500 rounded-full transition-all duration-500';
-                        countdownDisplay.className = 'text-3xl sm:text-4xl font-extrabold font-mono tracking-tight text-emerald-400';
-                    }
+function startCountdownTimer() {
+  if (timerInterval) clearInterval(timerInterval);
 
-                    timeSummaryText.textContent = `Token còn hiệu lực trong ${hrs > 0 ? `${hrs} giờ ` : ''}${mins} phút ${secs} giây.`;
+  const updateTimer = () => {
+    if (!parsedTokenData || !parsedTokenData.payload || !parsedTokenData.payload.exp) {
+      countdownDisplay.textContent = 'N/A';
+      timeSummaryText.textContent = 'Không có thông tin thời gian (exp claim).';
+      return;
+    }
 
-                } else {
-                    // Expired Token
-                    const agoSec = Math.abs(remainingSec);
-                    const agoHrs = Math.floor(agoSec / 3600);
-                    const agoMins = Math.floor((agoSec % 3600) / 60);
+    const expSec = parsedTokenData.payload.exp;
+    const iatSec = parsedTokenData.payload.iat || (expSec - 3600);
+    const nowSec = Math.floor(Date.now() / 1000);
+    const totalDuration = expSec - iatSec;
+    const remainingSec = expSec - nowSec;
 
-                    countdownDisplay.textContent = 'ĐÃ HẾT HẠN';
-                    countdownDisplay.className = 'text-3xl sm:text-4xl font-extrabold font-mono tracking-tight text-red-500';
+    let percentRemaining = 0;
+    if (totalDuration > 0) percentRemaining = Math.max(0, Math.min(100, (remainingSec / totalDuration) * 100));
 
-                    statusBadge.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 bg-red-500/10 text-red-400 border border-red-500/20';
-                    statusBadgeText.textContent = 'HẾT HẠN';
+    progressPercent.textContent = `${Math.round(percentRemaining)}%`;
+    progressBar.style.width = `${percentRemaining}%`;
 
-                    progressBar.className = 'h-full bg-red-600 rounded-full transition-all duration-500';
-                    progressBar.style.width = '0%';
-                    progressPercent.textContent = '0%';
+    if (remainingSec > 0) {
+      const hrs = Math.floor(remainingSec / 3600);
+      const mins = Math.floor((remainingSec % 3600) / 60);
+      const secs = remainingSec % 60;
+      const formattedTime = [
+        hrs > 0 ? String(hrs).padStart(2, '0') : null,
+        String(mins).padStart(2, '0'),
+        String(secs).padStart(2, '0')
+      ].filter(Boolean).join(':');
+      countdownDisplay.textContent = formattedTime;
 
-                    let agoText = `${agoMins} phút trước`;
-                    if (agoHrs > 0) agoText = `${agoHrs} giờ ${agoMins} phút trước`;
-                    timeSummaryText.textContent = `Token đã hết hạn từ ${agoText}.`;
-                }
-            };
+      if (remainingSec <= 300) {
+        statusBadge.className = 'badge warn';
+        statusBadgeText.textContent = 'Sắp hết hạn';
+        progressBar.className = 'progress-fill warn';
+        countdownDisplay.className = 'countdown warn';
+      } else {
+        statusBadge.className = 'badge ok';
+        statusBadgeText.textContent = 'Hợp lệ';
+        progressBar.className = 'progress-fill';
+        countdownDisplay.className = 'countdown ok';
+      }
+      timeSummaryText.textContent = `Token còn hiệu lực trong ${hrs > 0 ? `${hrs} giờ ` : ''}${mins} phút ${secs} giây.`;
+    } else {
+      const agoSec = Math.abs(remainingSec);
+      const agoHrs = Math.floor(agoSec / 3600);
+      const agoMins = Math.floor((agoSec % 3600) / 60);
 
-            updateTimer();
-            timerInterval = setInterval(updateTimer, 1000);
-        }
+      countdownDisplay.textContent = 'ĐÃ HẾT HẠN';
+      countdownDisplay.className = 'countdown danger';
+      statusBadge.className = 'badge danger';
+      statusBadgeText.textContent = 'Hết hạn';
+      progressBar.className = 'progress-fill danger';
+      progressBar.style.width = '0%';
+      progressPercent.textContent = '0%';
 
-        // Code Generator Snippets
-        function setSnippetLanguage(lang) {
-            activeTab = lang;
-            if (lang === 'js') {
-                tabJs.className = 'tab-btn px-3 py-1 text-xs font-semibold rounded-lg bg-blue-600 text-white transition';
-                tabPy.className = 'tab-btn px-3 py-1 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition';
-            } else {
-                tabPy.className = 'tab-btn px-3 py-1 text-xs font-semibold rounded-lg bg-blue-600 text-white transition';
-                tabJs.className = 'tab-btn px-3 py-1 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition';
-            }
-            updateCodeSnippet();
-        }
+      let agoText = `${agoMins} phút trước`;
+      if (agoHrs > 0) agoText = `${agoHrs} giờ ${agoMins} phút trước`;
+      timeSummaryText.textContent = `Token đã hết hạn từ ${agoText}.`;
+    }
+  };
 
-        function updateCodeSnippet() {
-            if (activeTab === 'js') {
-                codeSnippet.textContent = `// Hàm kiểm tra và giải mã Firebase App Check JWT trong JavaScript / Cloudflare Workers
+  updateTimer();
+  timerInterval = setInterval(updateTimer, 1000);
+}
+
+function setSnippetLanguage(lang) {
+  activeTab = lang;
+  tabJs.classList.toggle('active', lang === 'js');
+  tabPy.classList.toggle('active', lang === 'py');
+  updateCodeSnippet();
+}
+
+function updateCodeSnippet() {
+  if (activeTab === 'js') {
+    codeSnippet.textContent = `// Hàm kiểm tra và giải mã Firebase App Check JWT trong JavaScript / Cloudflare Workers
 function isAppCheckTokenValid(appCheckToken) {
   try {
     const parts = appCheckToken.split('.');
     if (parts.length !== 3) return { valid: false, reason: 'Invalid JWT structure' };
 
-    // Base64URL Decode
     const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
     const payload = JSON.parse(atob(base64));
 
@@ -716,30 +721,27 @@ function isAppCheckTokenValid(appCheckToken) {
 // Ví dụ sử dụng:
 const res = isAppCheckTokenValid("${tokenInput.value.slice(0, 30)}...");
 console.log(res);`;
-            } else {
-                codeSnippet.textContent = `# Hàm kiểm tra Firebase App Check Token bằng Python
+  } else {
+    codeSnippet.textContent = `# Hàm kiểm tra Firebase App Check Token bằng Python
 import json
 import base64
 import time
-from datetime import datetime
-import timezone
 
 def inspect_app_check_token(token_str: str) -> dict:
     try:
         parts = token_str.strip().split('.')
         if len(parts) != 3:
             return {"valid": False, "error": "Invalid JWT token structure"}
-        
-        # Thêm padding Base64 nếu thiếu
+
         payload_b64 = parts[1].replace('-', '+').replace('_', '/')
         payload_b64 += '=' * (-len(payload_b64) % 4)
-        
+
         payload = json.loads(base64.b64decode(payload_b64).decode('utf-8'))
-        
+
         now = int(time.time())
         exp = payload.get('exp', 0)
         remaining_sec = exp - now
-        
+
         return {
             "valid": remaining_sec > 0,
             "seconds_remaining": remaining_sec,
@@ -753,57 +755,43 @@ def inspect_app_check_token(token_str: str) -> dict:
 # Sử dụng:
 # result = inspect_app_check_token("YOUR_APP_CHECK_TOKEN")
 # print(result)`;
-            }
-        }
+  }
+}
 
-        // Helper UI Feedback
-        function showError(msg) {
-            errorMessage.textContent = msg;
-            errorAlert.classList.remove('hidden');
-        }
+function showError(msg) {
+  errorMessage.textContent = msg;
+  errorAlert.hidden = false;
+}
+function hideError() { errorAlert.hidden = true; }
 
-        function hideError() {
-            errorAlert.classList.add('hidden');
-        }
+function copyToClipboard(text, successMsg) {
+  const textArea = document.createElement("textarea");
+  textArea.value = text;
+  textArea.style.position = "fixed";
+  textArea.style.opacity = "0";
+  document.body.appendChild(textArea);
+  textArea.focus();
+  textArea.select();
+  try {
+    document.execCommand('copy');
+    showToast(successMsg || 'Đã sao chép vào khay nhớ tạm!');
+  } catch (err) {
+    showToast('Không thể sao chép!', true);
+  }
+  document.body.removeChild(textArea);
+}
 
-        function copyToClipboard(text, successMsg) {
-            // Using execCommand as fallback for iframe environments
-            const textArea = document.createElement("textarea");
-            textArea.value = text;
-            textArea.style.position = "fixed";
-            textArea.style.opacity = "0";
-            document.body.appendChild(textArea);
-            textArea.focus();
-            textArea.select();
-            try {
-                document.execCommand('copy');
-                showToast(successMsg || 'Đã sao chép vào khay nhớ tạm!');
-            } catch (err) {
-                showToast('Không thể sao chép!', true);
-            }
-            document.body.removeChild(textArea);
-        }
-
-        function showToast(message, isError = false) {
-            const toast = document.getElementById('toast');
-            const toastText = document.getElementById('toastText');
-            const toastIcon = document.getElementById('toastIcon');
-
-            toastText.textContent = message;
-            if (isError) {
-                toastIcon.className = 'fa-solid fa-circle-xmark text-red-400 text-base';
-            } else {
-                toastIcon.className = 'fa-solid fa-circle-check text-emerald-400 text-base';
-            }
-
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            toast.classList.add('translate-y-0', 'opacity-100');
-
-            setTimeout(() => {
-                toast.classList.remove('translate-y-0', 'opacity-100');
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 3000);
-        }
-    </script>
+function showToast(message, isError = false) {
+  const toast = document.getElementById('toast');
+  const toastText = document.getElementById('toastText');
+  const toastIcon = document.getElementById('toastIcon');
+  toastText.textContent = message;
+  toastIcon.innerHTML = isError ? '<use href="#circle-x"/>' : '<use href="#circle-ok"/>';
+  toastIcon.setAttribute('class', isError ? 'i bad' : 'i ok');
+  toast.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+}
+</script>
 </body>
 </html>
