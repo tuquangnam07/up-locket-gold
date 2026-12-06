@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FFC21A">
-<meta name="description" content="Locket Gold — Công cụ giải mã & kiểm tra thời gian sống của Firebase App Check Token (JWT), chạy hoàn toàn trên trình duyệt.">
+<meta name="description" content="Locket Gold — Kiểm tra Firebase App Check Token (JWT), tính phí 500đ/token qua credits, hỗ trợ batch.">
 <title>Kiểm tra App Check Token 💛 — Locket Gold</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💛%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,6 +16,7 @@
   --gold:#FFC21A;--gold-text:#8A5A00;--ink:#101426;--ink-2:#3A4058;
   --mist:#EEF1F8;--paper:#fff;--line:#D9DEEC;--focus:#4B3FF0;
   --ok:#137A52;--ok-bg:#E3F5EC;--warn:#8A5A00;--warn-bg:#FFF3D6;--danger:#B42318;--danger-bg:#FBE7E5;
+  --premium:#7C3AED;--premium-dark:#5B21B6;--premium-bg:#F1EAFE;
   --display:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;
   --body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -39,7 +40,7 @@ a{color:inherit}
 .bar strong{color:var(--gold);font-weight:700}
 .bar a{color:var(--gold);text-decoration:underline;text-underline-offset:3px;font-weight:600}
 
-/* Header nhỏ dạng hero vàng */
+/* Header */
 .hero{background:var(--gold);border-radius:0 0 var(--curve) var(--curve)}
 .nav{display:flex;align-items:center;justify-content:space-between;padding-block:20px;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font:800 1.2rem var(--display);letter-spacing:-.02em;text-decoration:none}
@@ -49,6 +50,26 @@ a{color:inherit}
 .nav-links a:not(.btn){text-decoration:none;display:none}
 .nav-links a:not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
 @media(min-width:760px){.nav-links a:not(.btn){display:inline}}
+
+/* Khối user (khi đã đăng nhập) */
+.user-box{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 6px;border:1px solid rgba(16,20,38,.18);border-radius:18px;background:rgba(255,255,255,.65);max-width:380px}
+.user-avatar{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,var(--gold),#9B6BFA);border:2px solid rgba(124,58,237,.5);color:var(--ink);font:800 .95rem var(--display)}
+.user-avatar img{width:100%;height:100%;object-fit:cover}
+.user-avatar img[hidden]{display:none}
+.user-info{min-width:0;display:grid;gap:2px}
+.user-name-row{display:flex;align-items:center;gap:6px;min-width:0}
+.user-name{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 .85rem var(--display)}
+.user-role{flex:none;padding:2px 7px;border-radius:999px;background:var(--premium-bg);color:var(--premium-dark);font-size:.62rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.user-email{max-width:190px;overflow:hidden;color:var(--ink-2);font-size:.72rem;text-overflow:ellipsis;white-space:nowrap}
+.user-credits{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:#0F1730;color:var(--gold);font:700 .72rem var(--mono);white-space:nowrap}
+.user-credits svg{width:12px;height:12px}
+.logout{min-height:34px;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 10px;border:1px solid rgba(16,20,38,.22);border-radius:999px;background:var(--paper);color:var(--ink);font:700 .75rem var(--body);cursor:pointer;transition:background .2s,border-color .2s}
+.logout:hover{border-color:var(--premium);background:var(--premium-bg)}
+.logout:disabled{opacity:.6;cursor:wait}
+.login-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:var(--ink);color:#fff;font:700 .85rem var(--body);text-decoration:none}
+.login-btn:hover{background:#242a4a}
+@media(max-width:540px){.user-email{display:none}.user-name{max-width:110px}}
+
 .page-head{padding-block:12px clamp(28px,6vw,52px)}
 .eyebrow{display:inline-block;padding:4px 12px;border-radius:99px;background:var(--ink);color:var(--gold);font:700 .78rem var(--body);letter-spacing:.4px;text-transform:uppercase;margin-bottom:14px}
 .page-head h1{font:800 clamp(1.9rem,5vw,2.9rem)/1.08 var(--display);letter-spacing:-.03em;text-wrap:balance;max-width:26ch}
@@ -65,6 +86,8 @@ a{color:inherit}
 .btn-line:hover{background:var(--ink);color:#fff}
 .btn-gold{background:var(--gold);color:var(--ink)}
 .btn-gold:hover{background:#ffd152}
+.btn-premium{background:var(--premium);border-color:var(--premium);color:#fff}
+.btn-premium:hover{background:var(--premium-dark);border-color:var(--premium-dark)}
 .btn-ghost{border-color:var(--line);background:var(--paper);color:var(--ink-2);min-height:38px;padding:0 14px;font-size:.82rem}
 .btn-ghost:hover{border-color:var(--ink);color:var(--ink)}
 .btn-ghost.danger{color:var(--danger)}
@@ -73,12 +96,21 @@ a{color:inherit}
 .btn-ghost.gold:hover{border-color:var(--gold-text)}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
 
-/* Section chung */
 main{padding-block:clamp(28px,6vw,52px) 80px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,26px);box-shadow:0 1px 0 rgba(16,20,38,.02)}
 .card + .card{margin-top:22px}
 .card h2{font:800 1.05rem var(--display);letter-spacing:-.01em;display:flex;align-items:center;gap:9px;color:var(--ink)}
 .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+
+/* Banner credits */
+.credit-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 24px;border-radius:20px;background:linear-gradient(120deg,#101426 0%,#242a4a 60%,#3a2a6a 100%);color:#fff;border:1px solid #242a4a;position:relative;overflow:hidden}
+.credit-banner::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,194,26,.35),transparent 70%);pointer-events:none}
+.credit-banner .cb-label{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#C5CBE0;font-weight:700}
+.credit-banner .cb-value{display:flex;align-items:baseline;gap:8px;margin-top:4px}
+.credit-banner .cb-value strong{font:800 clamp(1.6rem,4vw,2.2rem) var(--display);color:var(--gold)}
+.credit-banner .cb-value span{color:#C5CBE0;font-size:.88rem}
+.credit-banner .cb-meta{font-size:.82rem;color:#9EA6C4;margin-top:4px}
+.credit-banner .cb-actions{display:flex;gap:10px;flex-wrap:wrap;z-index:1}
 
 /* Ô nhập token */
 .field-label{font-weight:700;font-size:.92rem;display:flex;align-items:center;gap:8px;color:var(--ink)}
@@ -87,73 +119,59 @@ textarea#tokenInput:focus-visible{background:var(--paper);border-color:var(--foc
 .toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
 .toolbar .group{display:flex;flex-wrap:wrap;gap:8px}
 
-/* Thông báo lỗi */
+/* Batch options */
+.batch-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:14px;padding:14px 16px;border:1px dashed var(--line);border-radius:16px;background:#FAFBFE}
+.batch-row .left{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--ink-2)}
+.batch-row .left b{color:var(--ink)}
+.cost-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--warn-bg);color:var(--warn);font:700 .82rem var(--mono)}
+.cost-pill strong{font-weight:800}
+
+/* Alert */
 .alert{margin-top:16px;padding:14px 16px;border-radius:16px;display:flex;align-items:flex-start;gap:10px;font-size:.88rem}
 .alert-danger{background:var(--danger-bg);color:var(--danger);border:1px solid #F3C6C1}
+.alert-warn{background:var(--warn-bg);color:var(--warn);border:1px solid #F1DBA6}
 .alert svg{margin-top:2px}
 
-.actions-row{margin-top:16px;display:flex;justify-content:flex-end}
+.actions-row{margin-top:16px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
 
-/* Trạng thái rỗng */
+/* Empty */
 .empty{border:2px dashed var(--line);border-radius:24px;padding:54px 24px;text-align:center;color:var(--ink-2)}
 .empty svg{width:46px;height:46px;color:var(--line);margin-bottom:14px}
 .empty h3{font:700 1.05rem var(--display);color:var(--ink-2);margin-bottom:6px}
 .empty p{max-width:46ch;margin-inline:auto;font-size:.88rem;color:#7A81A0}
 
-/* Trạng thái & đếm ngược */
-.status-grid{display:grid;gap:20px;align-items:center}
-@media(min-width:900px){.status-grid{grid-template-columns:1.2fr .8fr}}
+/* Batch result cards */
+.batch-summary{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.sum-item{flex:1;min-width:140px;padding:14px 16px;border-radius:16px;background:var(--mist);border:1px solid var(--line)}
+.sum-item .k{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+.sum-item .v{font:800 1.4rem var(--display);margin-top:4px}
+.sum-item.ok .v{color:var(--ok)}
+.sum-item.warn .v{color:var(--warn)}
+.sum-item.danger .v{color:var(--danger)}
+
+.result-list{display:flex;flex-direction:column;gap:14px}
+.result-item{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--paper);transition:border-color .2s,box-shadow .2s}
+.result-item:hover{border-color:#B6BDD6;box-shadow:0 6px 24px -16px rgba(16,20,38,.25)}
+.result-item .ri-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.result-item .ri-title{font:700 .9rem var(--mono);color:var(--ink-2);word-break:break-all}
+.result-item .ri-meta{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:10px;font-size:.82rem;color:var(--ink-2)}
+.result-item .ri-meta b{color:var(--ink)}
+.result-item .ri-payload{margin-top:12px;background:var(--mist);border-radius:12px;padding:12px;font:400 .75rem/1.6 var(--mono);color:var(--ink-2);max-height:200px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+.result-item .ri-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+
+/* Badges */
 .badge{display:inline-flex;align-items:center;gap:7px;padding:5px 14px;border-radius:99px;font:700 .72rem var(--body);text-transform:uppercase;letter-spacing:.4px}
 .badge .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
 .badge.ok{background:var(--ok-bg);color:var(--ok)}
 .badge.warn{background:var(--warn-bg);color:var(--warn)}
 .badge.danger{background:var(--danger-bg);color:var(--danger)}
-.provider-tag{font:600 .78rem var(--mono);color:var(--ink-2)}
-.countdown-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:12px}
-.countdown{font:800 clamp(1.8rem,4vw,2.4rem) var(--mono);letter-spacing:-.01em;color:var(--ink)}
-.countdown.ok{color:var(--ok)}
-.countdown.warn{color:var(--warn)}
-.countdown.danger{color:var(--danger)}
-.time-summary{font-size:.88rem;color:var(--ink-2)}
+.badge.pending{background:#E3E7F2;color:var(--ink-2)}
 
-.progress-card{background:var(--mist);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
-.progress-top{display:flex;justify-content:space-between;font-size:.78rem;font-weight:700;color:var(--ink-2)}
-.progress-top span:last-child{font:700 .8rem var(--mono);color:var(--ink)}
+/* Progress */
 .progress-track{margin-top:8px;background:#E3E7F2;height:10px;border-radius:99px;overflow:hidden;padding:2px}
 .progress-fill{height:100%;border-radius:99px;background:var(--ok);transition:width .4s ease,background .3s ease}
 .progress-fill.warn{background:var(--warn)}
 .progress-fill.danger{background:var(--danger)}
-.progress-bottom{display:flex;justify-content:space-between;margin-top:8px;font:600 .72rem var(--mono);color:#7A81A0}
-
-/* Grid chi tiết */
-.detail-grid{display:grid;gap:22px;margin-top:0}
-@media(min-width:980px){.detail-grid{grid-template-columns:1.6fr 1fr}}
-
-table.claims{width:100%;border-collapse:collapse;font-size:.85rem}
-table.claims th{text-align:left;padding:8px 10px;font:700 .68rem var(--mono);text-transform:uppercase;letter-spacing:.3px;color:var(--ink-2);border-bottom:1px solid var(--line)}
-table.claims td{padding:11px 10px;border-bottom:1px solid var(--mist);font-family:var(--mono);font-size:.82rem;vertical-align:top;word-break:break-all}
-table.claims tr:hover td{background:var(--mist)}
-table.claims td.k{color:var(--focus);font-weight:700;white-space:nowrap}
-table.claims td.l{color:var(--ink-2);font-family:var(--body);white-space:nowrap}
-table.claims td.v{color:var(--ink)}
-table.claims td.v.exp{color:var(--gold-text);font-weight:600}
-
-pre.code-block{background:var(--ink);color:#DCE1F5;border-radius:16px;padding:16px;font:400 .78rem/1.6 var(--mono);overflow-x:auto;border:1px solid var(--ink)}
-pre.code-block.light{background:var(--mist);color:var(--ink-2);border:1px solid var(--line)}
-
-.tag-chip{font:700 .66rem var(--mono);background:#ECE8FF;color:var(--focus);border:1px solid #D7CFFF;padding:2px 9px;border-radius:99px}
-
-.tool-list{display:flex;flex-direction:column;gap:8px;margin-top:4px}
-.tool-row{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--mist);border:1px solid var(--line);color:var(--ink);font:600 .82rem var(--body);padding:10px 13px;border-radius:12px;cursor:pointer;transition:border-color .2s,background .2s}
-.tool-row:hover{border-color:var(--ink);background:var(--paper)}
-.tool-row span{display:flex;align-items:center;gap:9px}
-
-/* Tabs code snippet */
-.tabs{display:inline-flex;gap:4px;background:var(--mist);padding:4px;border-radius:12px;border:1px solid var(--line)}
-.tab-btn{border:0;background:transparent;padding:7px 14px;border-radius:9px;font:700 .78rem var(--body);color:var(--ink-2);cursor:pointer;transition:background .2s,color .2s}
-.tab-btn.active{background:var(--ink);color:var(--gold)}
-.code-wrap{position:relative;margin-top:14px}
-.code-copy{position:absolute;top:12px;right:12px}
 
 /* Footer */
 .cta{background:var(--ink);color:#fff;border-radius:var(--curve) var(--curve) 0 0;margin-top:52px}
@@ -170,7 +188,14 @@ pre.code-block.light{background:var(--mist);color:var(--ink-2);border:1px solid 
 .toast svg.ok{color:#58E6A8}
 .toast svg.bad{color:#FF8A80}
 
-@media(max-width:440px){.btn{padding:0 18px}}
+/* Auth overlay */
+.auth-overlay{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:24px;background:rgba(16,20,38,.72)}
+.auth-card{width:min(100%,440px);padding:clamp(26px,6vw,40px);border-radius:24px;background:var(--paper);text-align:center;box-shadow:0 24px 70px rgba(16,20,38,.35)}
+.auth-card h2{font:800 1.6rem var(--display);letter-spacing:-.02em}
+.auth-card p{margin:12px 0 22px;color:var(--ink-2);font-size:.95rem}
+.auth-card .btn{width:100%}
+
+@media(max-width:440px){.btn{padding:0 18px}.credit-banner{padding:16px 18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -180,7 +205,6 @@ pre.code-block.light{background:var(--mist);color:var(--ink-2);border:1px solid 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
   <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-  <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3z"/></symbol>
   <symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m10.85 12.15 7.15-7.15M15 5l3 3M18 8l2-2"/></symbol>
@@ -196,10 +220,21 @@ pre.code-block.light{background:var(--mist);color:var(--ink-2);border:1px solid 
   <symbol id="share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></symbol>
   <symbol id="circle-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
   <symbol id="circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+  <symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h3.5a2 2 0 0 1 0 4H9.5M9.5 13.5H14"/></symbol>
+  <symbol id="logout" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3M12 3h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-6"/></symbol>
 </svg>
 
 <div class="bar">
-  <strong>Locket Gold</strong> — Công cụ kiểm tra App Check Token chạy 100% trên trình duyệt, không gửi dữ liệu lên máy chủ nào. <a href="https://zalo.me/0888385536" target="_blank" rel="noopener">Cần hỗ trợ? Nhắn Zalo →</a>
+  <strong>Locket Gold</strong> — Kiểm tra App Check Token · <b style="color:#FFC21A">500đ/token</b> · Chạy 100% trên trình duyệt. <a href="https://zalo.me/0888385536" target="_blank" rel="noopener">Hỗ trợ Zalo →</a>
+</div>
+
+<!-- Overlay khi chưa đăng nhập -->
+<div id="authOverlay" class="auth-overlay" hidden>
+  <div class="auth-card">
+    <h2>Cần đăng nhập</h2>
+    <p>Bạn cần đăng nhập tài khoản Locket Gold để sử dụng công cụ tính phí theo credits.</p>
+    <a class="btn btn-premium" href="../../login/index.html">Đăng nhập ngay</a>
+  </div>
 </div>
 
 <header class="hero">
@@ -209,22 +244,22 @@ pre.code-block.light{background:var(--mist);color:var(--ink-2);border:1px solid 
         <span class="brand-mark"><svg class="h" viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg></span>
         Locket Gold
       </a>
-      <div class="nav-links">
-        <a href="../../../../index.html#dich-vu">Dịch vụ</a>
-        <a href="../../../../cua-hang/index.html">Cửa hàng</a>
-        <a href="../../../../kich-hoat/index.html">Kích hoạt</a>
-        <a class="btn btn-solid btn-sm" href="../../../../index.html">Trang chủ</a>
+      <div id="authArea">
+        <!-- Sẽ được JS render -->
+        <a class="login-btn" id="loginBtn" href="../../login/index.html">
+          <svg class="i" aria-hidden="true"><use href="#key"/></svg>Đăng nhập
+        </a>
       </div>
     </nav>
 
     <div class="page-head">
-      <span class="eyebrow">Tool &amp; tiện ích</span>
+      <span class="eyebrow">Tool &amp; tiện ích · 500đ/token</span>
       <h1>Giải mã &amp; kiểm tra Firebase App Check Token</h1>
-      <p>Dán token JWT để xem claim chi tiết, thời gian phát hành / hết hạn theo giờ Việt Nam và đếm ngược thời gian sống còn lại — mọi xử lý diễn ra ngay trên máy của bạn.</p>
+      <p>Dán một hoặc nhiều token JWT (mỗi dòng 1 token) để xem claim chi tiết, thời gian sống và đếm ngược. Mỗi token tính phí <b>500đ</b>, tự động trừ từ credits tài khoản của bạn.</p>
       <ul class="tags">
-        <li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Không gửi dữ liệu lên server</li>
-        <li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Giờ Việt Nam (GMT+7)</li>
-        <li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Sinh sẵn code mẫu JS &amp; Python</li>
+        <li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Không gửi token lên server</li>
+        <li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Batch nhiều token cùng lúc</li>
+        <li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Trừ credits minh bạch</li>
       </ul>
     </div>
   </div>
@@ -233,130 +268,102 @@ pre.code-block.light{background:var(--mist);color:var(--ink-2);border:1px solid 
 <main>
   <div class="wrap">
 
-    <!-- Nhập & hành động -->
-    <section class="card">
+    <!-- Banner credits -->
+    <section id="creditBanner" class="credit-banner" hidden>
+      <div>
+        <div class="cb-label">Số dư credits</div>
+        <div class="cb-value">
+          <strong id="creditValue">0</strong>
+          <span>credits</span>
+        </div>
+        <div class="cb-meta" id="creditMeta">Mỗi token = 500đ</div>
+      </div>
+      <div class="cb-actions">
+        <a class="btn btn-gold" href="../../../../cua-hang/index.html">
+          <svg class="i" aria-hidden="true"><use href="#coin"/></svg>Nạp thêm credits
+        </a>
+      </div>
+    </section>
+
+    <!-- Nhập token -->
+    <section class="card" style="margin-top:22px">
       <div class="toolbar">
         <label for="tokenInput" class="field-label">
           <svg class="i" aria-hidden="true" style="color:var(--gold-text)"><use href="#key"/></svg>
-          Nhập hoặc dán App Check Token (JWT)
+          Nhập token JWT — mỗi dòng một token
         </label>
         <div class="group">
-          <button id="btnPaste" type="button" class="btn-ghost btn"><svg class="i" aria-hidden="true"><use href="#clipboard"/></svg>Dán từ khay nhớ</button>
+          <button id="btnPaste" type="button" class="btn-ghost btn"><svg class="i" aria-hidden="true"><use href="#clipboard"/></svg>Dán</button>
           <button id="btnSampleValid" type="button" class="btn-ghost gold btn"><svg class="i" aria-hidden="true"><use href="#vial"/></svg>Sample hợp lệ</button>
           <button id="btnSampleExpired" type="button" class="btn-ghost btn"><svg class="i" aria-hidden="true"><use href="#clock"/></svg>Sample hết hạn</button>
           <button id="btnClear" type="button" class="btn-ghost danger btn"><svg class="i" aria-hidden="true"><use href="#trash"/></svg>Xóa</button>
         </div>
       </div>
 
-      <textarea id="tokenInput" rows="4" placeholder="Dán chuỗi token dạng eyJraWQiOiJBNzFLSHciLCJ0eXAiOiJKV1Qi..."></textarea>
+      <textarea id="tokenInput" rows="6" placeholder="eyJraWQiOiJBNzFLSHciLCJ0eXAiOiJKV1Qi...&#10;eyJraWQiOiJCMzJMWUciLCJ0eXAiOiJKV1Qi...&#10;(mỗi dòng là một token)"></textarea>
+
+      <div class="batch-row">
+        <div class="left">
+          <svg class="i" aria-hidden="true" style="color:var(--premium)"><use href="#list"/></svg>
+          <span>Đã nhận: <b id="tokenCount">0</b> token hợp lệ về cấu trúc</span>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <span class="cost-pill"><svg class="i" aria-hidden="true" style="width:14px;height:14px"><use href="#coin"/></svg>Chi phí: <strong id="costPreview">0đ</strong></span>
+        </div>
+      </div>
 
       <div id="errorAlert" class="alert alert-danger" hidden>
         <svg class="i" aria-hidden="true"><use href="#warn"/></svg>
-        <div id="errorMessage">Token không hợp lệ. Chuỗi phải bao gồm 3 phần được phân tách bằng dấu chấm (.) theo chuẩn JWT.</div>
+        <div id="errorMessage"></div>
+      </div>
+
+      <div id="creditWarn" class="alert alert-warn" hidden>
+        <svg class="i" aria-hidden="true"><use href="#warn"/></svg>
+        <div id="creditWarnMessage">Số dư credits không đủ cho số token này. Vui lòng nạp thêm.</div>
       </div>
 
       <div class="actions-row">
-        <button id="btnAnalyze" type="button" class="btn btn-solid"><svg class="i" aria-hidden="true"><use href="#search"/></svg>Phân tích token</button>
+        <button id="btnAnalyze" type="button" class="btn btn-solid" disabled>
+          <svg class="i" aria-hidden="true"><use href="#search"/></svg>
+          <span id="btnAnalyzeLabel">Phân tích &amp; trừ credits</span>
+        </button>
       </div>
     </section>
 
-    <!-- Trạng thái rỗng -->
+    <!-- Empty -->
     <div id="emptyState" class="empty" style="margin-top:22px">
       <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#shield"/></svg>
       <h3>Chưa có dữ liệu phân tích</h3>
-      <p>Dán chuỗi token Firebase App Check của bạn vào ô phía trên để kiểm tra thời gian sống và xem các claim chi tiết.</p>
+      <p>Dán token Firebase App Check của bạn vào ô phía trên, kiểm tra chi phí rồi bấm "Phân tích".</p>
     </div>
 
-    <!-- Kết quả -->
-    <div id="resultDashboard" hidden>
-
-      <section class="card" style="margin-top:22px">
-        <div class="status-grid">
-          <div>
-            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-              <span id="statusBadge" class="badge ok"><span class="dot"></span><span id="statusBadgeText">Hợp lệ</span></span>
-              <span class="provider-tag" id="providerTag">Provider: N/A</span>
-            </div>
-            <div class="countdown-row">
-              <div class="countdown ok" id="countdownDisplay">--:--:--</div>
-              <div class="time-summary" id="timeSummaryText">Đang tính toán thời gian...</div>
-            </div>
+    <!-- Kết quả batch -->
+    <div id="resultSection" hidden style="margin-top:22px">
+      <div class="card">
+        <div class="card-head">
+          <h2><svg class="i" aria-hidden="true" style="color:var(--ok)"><use href="#circle-ok"/></svg>Kết quả phân tích</h2>
+          <button id="btnCopyAll" class="btn-ghost btn"><svg class="i" aria-hidden="true"><use href="#clipboard"/></svg>Copy tất cả JSON</button>
+        </div>
+        <div class="batch-summary">
+          <div class="sum-item ok">
+            <div class="k">Hợp lệ</div>
+            <div class="v" id="sumOk">0</div>
           </div>
-
-          <div class="progress-card">
-            <div class="progress-top">
-              <span>Thời gian sống (lifespan)</span>
-              <span id="progressPercent">0%</span>
-            </div>
-            <div class="progress-track"><div id="progressBar" class="progress-fill" style="width:0%"></div></div>
-            <div class="progress-bottom">
-              <span>Phát hành: <span id="iatShort">--:--</span></span>
-              <span>Hết hạn: <span id="expShort">--:--</span></span>
-            </div>
+          <div class="sum-item warn">
+            <div class="k">Sắp hết hạn</div>
+            <div class="v" id="sumWarn">0</div>
+          </div>
+          <div class="sum-item danger">
+            <div class="k">Hết hạn / Lỗi</div>
+            <div class="v" id="sumDanger">0</div>
+          </div>
+          <div class="sum-item">
+            <div class="k">Tổng chi phí</div>
+            <div class="v" id="sumCost">0đ</div>
           </div>
         </div>
-      </section>
-
-      <div class="detail-grid" style="margin-top:22px">
-
-        <div>
-          <div class="card">
-            <div class="card-head">
-              <h2><svg class="i" aria-hidden="true" style="color:var(--focus)"><use href="#list"/></svg>Phân tích claims chi tiết (Payload)</h2>
-              <button id="btnCopyPayload" class="btn-ghost btn"><svg class="i" aria-hidden="true"><use href="#clipboard"/></svg>Copy payload</button>
-            </div>
-            <div style="overflow-x:auto">
-              <table class="claims">
-                <thead><tr><th>Claim</th><th>Tên đầy đủ</th><th>Giá trị giải mã</th></tr></thead>
-                <tbody id="claimsTableBody"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <div id="customClaimsCard" class="card" hidden>
-            <h2 style="margin-bottom:12px"><svg class="i" aria-hidden="true" style="color:var(--ok)"><use href="#tag"/></svg>Các attribute khác (custom claims)</h2>
-            <pre id="customClaimsJson" class="code-block light"></pre>
-          </div>
-        </div>
-
-        <div>
-          <div class="card">
-            <div class="card-head" style="margin-bottom:12px">
-              <h2><svg class="i" aria-hidden="true" style="color:var(--focus)"><use href="#code"/></svg>Header token</h2>
-              <span class="tag-chip">Metadata</span>
-            </div>
-            <pre id="headerJson" class="code-block light"></pre>
-          </div>
-
-          <div class="card">
-            <h2 style="margin-bottom:6px"><svg class="i" aria-hidden="true" style="color:var(--gold-text)"><use href="#share"/></svg>Copy &amp; export</h2>
-            <p style="font-size:.85rem;color:var(--ink-2);margin-bottom:12px">Trích xuất nhanh dữ liệu token đã giải mã:</p>
-            <div class="tool-list">
-              <button id="btnCopyFullJson" class="tool-row"><span><svg class="i" aria-hidden="true" style="color:var(--focus)"><use href="#code"/></svg>Export full parsed JSON</span><svg class="i" aria-hidden="true"><use href="#clipboard"/></svg></button>
-              <button id="btnCopyExpDate" class="tool-row"><span><svg class="i" aria-hidden="true" style="color:var(--ok)"><use href="#clock"/></svg>Copy ngày hết hạn (GMT+7)</span><svg class="i" aria-hidden="true"><use href="#clipboard"/></svg></button>
-            </div>
-          </div>
-        </div>
-
+        <div class="result-list" id="resultList"></div>
       </div>
-
-      <section class="card" style="margin-top:22px">
-        <div class="card-head" style="align-items:flex-start">
-          <div>
-            <h2><svg class="i" aria-hidden="true" style="color:var(--gold-text)"><use href="#code"/></svg>Code snippet generator</h2>
-            <p style="font-size:.85rem;color:var(--ink-2);margin-top:4px">Mẫu mã nguồn tự parse &amp; kiểm tra hạn token trong ứng dụng của bạn.</p>
-          </div>
-          <div class="tabs">
-            <button id="tabJs" class="tab-btn active">JavaScript / Workers</button>
-            <button id="tabPy" class="tab-btn">Python</button>
-          </div>
-        </div>
-        <div class="code-wrap">
-          <button id="btnCopyCode" class="btn-ghost btn code-copy"><svg class="i" aria-hidden="true"><use href="#clipboard"/></svg>Copy code</button>
-          <pre id="codeSnippet" class="code-block"></pre>
-        </div>
-      </section>
-
     </div>
 
   </div>
@@ -371,7 +378,7 @@ pre.code-block.light{background:var(--mist);color:var(--ink-2);border:1px solid 
       </div>
       <div style="display:flex;gap:12px;flex-wrap:wrap">
         <a class="btn btn-gold" href="../../../index.html">Xem tất cả tool</a>
-        <a class="btn btn-wline" style="border-color:#fff;color:#fff" href="https://zalo.me/0888385536" target="_blank" rel="noopener">Nhắn Zalo</a>
+        <a class="btn" style="border-color:#fff;color:#fff" href="https://zalo.me/0888385536" target="_blank" rel="noopener">Nhắn Zalo</a>
       </div>
     </div>
     <div class="legal">
@@ -388,410 +395,467 @@ pre.code-block.light{background:var(--mist);color:var(--ink-2);border:1px solid 
 </div>
 
 <script>
-// Sample tokens
-const SAMPLE_TOKENS = {
-  valid: "eyJraWQiOiJHbkFKZVEiLCJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxOjY0MTAyOTA3NjA4Mzppb3M6Y2M4ZWI0NjI5MGQ2OWIyMzRmYTYwNiIsImF1ZCI6WyJwcm9qZWN0cy82NDEwMjkwNzYwODMiLCJwcm9qZWN0cy9sb2NrZXQtNDI1MmEiXSwicHJvdmlkZXIiOiJkZXZpY2VfY2hlY2tfZGV2aWNlX2lkZW50aWZpY2F0aW9uIiwiaXNzIjoiaHR0cHM6Ly9maXJlYmFzZWFwcGNoZWNrLmdvb2dsZWFwaXMuY29tLzY0MTAyOTA3NjA4MyIsImV4cCI6MTc5NjQ4OTIyNywiaWF0IjoxNzk2NDg1NjI3LCJqdGkiOiJHYXRDR1BzbXo0WW9kQlZHbDRMMl9renNSSHVwVkcwQTV6QTlxTTBKY1VrIn0.Z7uXDkiUE-6zYpRfi7j7jEiorLQtsO-IuLyNR6d-B19FUoKfcaOxp-vMJRm_6AprzM8UL3syXPeTBb0oOlpt9fzuhccGX6Yb_ZAaJ_RQGmtDuBUgXiMkVK72gF_fwlnHMpeiRJ0LoKpFjeTddkmYKsBbN2myjkrK29pVMSG1AVpuNYM_G97Nts6JkhDRleHdXX4p09s3sYRuPxc_mAq7f7LbbNDFhLocic2dQoLYkYj7DVchdx8_nSe7sQqvwIs_XDLuG7x3Ib5xzSGDQ_GckX1vSJfUjSIEjm72IJsj4MF07GLSHES-yXi2_ZVc6NjYlUPxU9iv0mc5b012CngZMrkcPxoCRuAQf9npp39KKurDUhUo1o75svzeGI6l98ri51yd4ZuSmYnYR0TNyxTnqMRIEHh3S0cZzvk-pRnDwObmNMSGXy1_WxVMalvM4fqrBmhGqf5rqcbdlGnWQTNwS2-JWteBJi9eGiZJXqxkXjqd8tlvQVblCZCbfSwBIbU0",
-  expired: "eyJhbGciOiJSUzI1NiIsImtpZCI6IjFlOWY0MzI5In0.eyJpc3MiOiJodHRwczovL2ZpcmViYXNlYXBwY2hlY2suZ29vZ2xlYXBpcy5jb20vMTIzNDU2Nzg5Iiwic3ViIjoiMTEyMjMzNDQ1NSIsImF1ZCI6WyJwcm9qZWN0cy8xMjM0NTY3ODkiXSwiaWF0IjoxNjEwMDAwMDAwLCJleHAiOjE2MTAwMDM2MDAsImp0aSI6ImV4YW1wbGUtanRpLWlkIiwicHJvdmlkZXIiOiJkZWJ1ZyJ9.signature_placeholder"
+/* =========================================================
+   1) CẤU HÌNH & HẰNG SỐ
+   ========================================================= */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCrrHvwoCn_TNkFa8HjC3XdRtpMqHl-k4w",
+  authDomain: "locket-gold-tuquangnam.firebaseapp.com",
+  projectId: "locket-gold-tuquangnam",
+  storageBucket: "locket-gold-tuquangnam.firebasestorage.app",
+  messagingSenderId: "577811797475",
+  appId: "1:577811797475:web:e05032ffdaf0e9ef737cd6",
+  measurementId: "G-PHMRVB5DJ6"
 };
+const COST_PER_TOKEN = 500;        // VNĐ / token
+const MAX_BATCH = 50;              // giới hạn 1 lần check
+const PARALLEL_LIMIT = 5;          // số token xử lý song song (UI)
+const LOGIN_URL = "../../login/index.html";
 
-let parsedTokenData = null;
-let timerInterval = null;
-let activeTab = 'js';
+/* =========================================================
+   2) UTIL
+   ========================================================= */
+const $ = id => document.getElementById(id);
+const normVND = n => new Intl.NumberFormat('vi-VN').format(n) + 'đ';
 
-const tokenInput = document.getElementById('tokenInput');
-const btnAnalyze = document.getElementById('btnAnalyze');
-const btnPaste = document.getElementById('btnPaste');
-const btnClear = document.getElementById('btnClear');
-const btnSampleValid = document.getElementById('btnSampleValid');
-const btnSampleExpired = document.getElementById('btnSampleExpired');
-const errorAlert = document.getElementById('errorAlert');
-const errorMessage = document.getElementById('errorMessage');
-const emptyState = document.getElementById('emptyState');
-const resultDashboard = document.getElementById('resultDashboard');
-
-const statusBadge = document.getElementById('statusBadge');
-const statusBadgeText = document.getElementById('statusBadgeText');
-const providerTag = document.getElementById('providerTag');
-const countdownDisplay = document.getElementById('countdownDisplay');
-const timeSummaryText = document.getElementById('timeSummaryText');
-const progressBar = document.getElementById('progressBar');
-const progressPercent = document.getElementById('progressPercent');
-const iatShort = document.getElementById('iatShort');
-const expShort = document.getElementById('expShort');
-const claimsTableBody = document.getElementById('claimsTableBody');
-const headerJson = document.getElementById('headerJson');
-const customClaimsCard = document.getElementById('customClaimsCard');
-const customClaimsJson = document.getElementById('customClaimsJson');
-
-const tabJs = document.getElementById('tabJs');
-const tabPy = document.getElementById('tabPy');
-const codeSnippet = document.getElementById('codeSnippet');
-const btnCopyCode = document.getElementById('btnCopyCode');
-
-window.onload = () => {
-  setupEventListeners();
-};
-
-function setupEventListeners() {
-  btnAnalyze.addEventListener('click', parseAndDisplayToken);
-
-  tokenInput.addEventListener('input', () => {
-    if (tokenInput.value.trim() === '') {
-      hideError();
-      emptyState.hidden = false;
-      resultDashboard.hidden = true;
-      if (timerInterval) clearInterval(timerInterval);
-    }
-  });
-
-  btnPaste.addEventListener('click', async () => {
-    try {
-      const text = await navigator.clipboard.readText();
-      tokenInput.value = text.trim();
-      parseAndDisplayToken();
-    } catch (err) {
-      showToast('Không thể đọc khay nhớ tạm!', true);
-    }
-  });
-
-  btnClear.addEventListener('click', () => {
-    tokenInput.value = '';
-    hideError();
-    emptyState.hidden = false;
-    resultDashboard.hidden = true;
-    if (timerInterval) clearInterval(timerInterval);
-  });
-
-  btnSampleValid.addEventListener('click', () => {
-    tokenInput.value = SAMPLE_TOKENS.valid;
-    parseAndDisplayToken();
-  });
-
-  btnSampleExpired.addEventListener('click', () => {
-    const now = Math.floor(Date.now() / 1000);
-    const pastIat = now - 7200;
-    const pastExp = now - 3600;
-
-    const sampleHeader = { kid: "EXPIRED_KEY", typ: "JWT", alg: "RS256" };
-    const samplePayload = {
-      sub: "1:641029076083:ios:cc8eb46290d69b234fa606",
-      aud: ["projects/641029076083"],
-      provider: "play_integrity",
-      iss: "https://firebaseappcheck.googleapis.com/641029076083",
-      exp: pastExp,
-      iat: pastIat,
-      jti: "expired-sample-id-123456"
-    };
-
-    const base64UrlEncode = (obj) => btoa(JSON.stringify(obj)).replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
-    tokenInput.value = `${base64UrlEncode(sampleHeader)}.${base64UrlEncode(samplePayload)}.dummy_signature`;
-    parseAndDisplayToken();
-  });
-
-  tabJs.addEventListener('click', () => setSnippetLanguage('js'));
-  tabPy.addEventListener('click', () => setSnippetLanguage('py'));
-
-  document.getElementById('btnCopyPayload').addEventListener('click', () => {
-    if (parsedTokenData) copyToClipboard(JSON.stringify(parsedTokenData.payload, null, 2), 'Đã copy payload JSON!');
-  });
-  document.getElementById('btnCopyFullJson').addEventListener('click', () => {
-    if (parsedTokenData) copyToClipboard(JSON.stringify(parsedTokenData, null, 2), 'Đã copy toàn bộ token JSON!');
-  });
-  document.getElementById('btnCopyExpDate').addEventListener('click', () => {
-    if (parsedTokenData && parsedTokenData.payload.exp) {
-      const formatted = formatDateGMT7(parsedTokenData.payload.exp);
-      copyToClipboard(formatted, `Đã copy thời gian hết hạn (${formatted})!`);
-    }
-  });
-  btnCopyCode.addEventListener('click', () => {
-    copyToClipboard(codeSnippet.textContent, 'Đã copy đoạn mã nguồn!');
-  });
+function formatDateGMT7(epochSeconds){
+  if(!epochSeconds) return 'N/A';
+  const d = new Date(epochSeconds*1000);
+  return d.toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}) + ' (GMT+7)';
 }
-
-function decodeBase64Url(str) {
-  try {
-    let base64 = str.replace(/-/g, '+').replace(/_/g, '/');
-    while (base64.length % 4) base64 += '=';
-    const jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
-      return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
-    }).join(''));
-    return JSON.parse(jsonPayload);
-  } catch (e) {
-    throw new Error('Không thể giải mã dữ liệu Base64URL.');
-  }
+function formatShortTimeGMT7(epochSeconds){
+  if(!epochSeconds) return '--:--';
+  return new Date(epochSeconds*1000).toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',hour12:false});
 }
-
-function parseJWT(tokenStr) {
+function decodeBase64Url(str){
+  let base64 = str.replace(/-/g,'+').replace(/_/g,'/');
+  while(base64.length % 4) base64 += '=';
+  const bin = atob(base64);
+  // decode UTF-8 an toàn
+  const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+  const text = new TextDecoder('utf-8').decode(bytes);
+  return JSON.parse(text);
+}
+function parseJWT(tokenStr){
   const parts = tokenStr.trim().split('.');
-  if (parts.length !== 3) {
-    throw new Error('Cấu trúc token không hợp lệ. JWT chuẩn phải gồm 3 phần được phân tách bằng dấu chấm (.) [Header.Payload.Signature].');
-  }
-  const header = decodeBase64Url(parts[0]);
-  const payload = decodeBase64Url(parts[1]);
-  return { header, payload, signature: parts[2] };
+  if(parts.length !== 3) throw new Error('Cấu trúc token không hợp lệ (cần 3 phần Header.Payload.Signature).');
+  return { header: decodeBase64Url(parts[0]), payload: decodeBase64Url(parts[1]), signature: parts[2] };
 }
 
-function parseAndDisplayToken() {
-  const token = tokenInput.value.trim();
-  if (!token) {
-    showError('Vui lòng nhập hoặc dán một token Firebase App Check.');
+/* =========================================================
+   3) TOAST
+   ========================================================= */
+let toastTimer;
+function showToast(message, isError=false){
+  const toast = $('toast'), text = $('toastText'), icon = $('toastIcon');
+  text.textContent = message;
+  icon.innerHTML = isError ? '<use href="#circle-x"/>' : '<use href="#circle-ok"/>';
+  icon.setAttribute('class', isError ? 'i bad' : 'i ok');
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>toast.classList.remove('show'), 3200);
+}
+
+/* =========================================================
+   4) SAMPLE TOKENS
+   ========================================================= */
+const SAMPLE_TOKENS = {
+  valid: "eyJraWQiOiJHbkFKZVEiLCJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxOjY0MTAyOTA3NjA4Mzppb3M6Y2M4ZWI0NjI5MGQ2OWIyMzRmYTYwNiIsImF1ZCI6WyJwcm9qZWN0cy82NDEwMjkwNzYwODMiLCJwcm9qZWN0cy9sb2NrZXQtNDI1MmEiXSwicHJvdmlkZXIiOiJkZXZpY2VfY2hlY2tfZGV2aWNlX2lkZW50aWZpY2F0aW9uIiwiaXNzIjoiaHR0cHM6Ly9maXJlYmFzZWFwcGNoZWNrLmdvb2dsZWFwaXMuY29tLzY0MTAyOTA3NjA4MyIsImV4cCI6MTc5NjQ4OTIyNywiaWF0IjoxNzk2NDg1NjI3LCJqdGkiOiJHYXRDR1BzbXo0WW9kQlZHbDRMMl9renNSSHVwVkcwQTV6QTlxTTBKY1VrIn0.Z7uXDkiUE-6zYpRfi7j7jEiorLQtsO-IuLyNR6d-B19FUoKfcaOxp-vMJRm_6AprzM8UL3syXPeTBb0oOlpt9fzuhccGX6Yb_ZAaJ_RQGmtDuBUgXiMkVK72gF_fwlnHMpeiRJ0LoKpFjeTddkmYKsBbN2myjkrK29pVMSG1AVpuNYM_G97Nts6JkhDRleHdXX4p09s3sYRuPxc_mAq7f7LbbNDFhLocic2dQoLYkYj7DVchdx8_nSe7sQqvwIs_XDLuG7x3Ib5xzSGDQ_GckX1vSJfUjSIEjm72IJsj4MF07GLSHES-yXi2_ZVc6NjYlUPxU9iv0mc5b012CngZMrkcPxoCRuAQf9npp39KKurDUhUo1o75svzeGI6l98ri51yd4ZuSmYnYR0TNyxTnqMRIEHh3S0cZzvk-pRnDwObmNMSGXy1_WxVMalvM4fqrBmhGqf5rqcbdlGnWQTNwS2-JWteBJi9eGiZJXqxkXjqd8tlvQVblCZCbfSwBIbU0"
+};
+function makeExpiredSample(){
+  const now = Math.floor(Date.now()/1000);
+  const enc = o => btoa(JSON.stringify(o)).replace(/=/g,'').replace(/\+/g,'-').replace(/\//g,'_');
+  return enc({kid:"EXPIRED_KEY",typ:"JWT",alg:"RS256"}) + '.' +
+         enc({sub:"1:641029076083:ios:cc8eb46290d69b234fa606",aud:["projects/641029076083"],provider:"play_integrity",iss:"https://firebaseappcheck.googleapis.com/641029076083",exp:now-3600,iat:now-7200,jti:"expired-sample-id-123456"}) + '.dummy_signature';
+}
+
+/* =========================================================
+   5) FIREBASE (Auth + Firestore) — nạp động (dynamic import)
+   ========================================================= */
+let fbAuth, fbDb, fbUser = null, memberUnsub = null, currentMember = null;
+let fbReady = false;
+const fbReadyPromise = (async () => {
+  const [{ initializeApp }, { getAuth, onAuthStateChanged, signOut }, { getFirestore, doc, onSnapshot, runTransaction, serverTimestamp }] = await Promise.all([
+    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"),
+    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js")
+  ]);
+  const app = initializeApp(FIREBASE_CONFIG);
+  fbAuth = getAuth(app);
+  fbDb = getFirestore(app);
+  window.__fb = { doc, onSnapshot, runTransaction, serverTimestamp, signOut };
+  fbReady = true;
+  return { onAuthStateChanged, signOut };
+})();
+
+/* =========================================================
+   6) UI: AUTH AREA
+   ========================================================= */
+function renderLoggedOut(){
+  $('authArea').innerHTML = `
+    <a class="login-btn" href="${LOGIN_URL}">
+      <svg class="i" aria-hidden="true"><use href="#key"/></svg>Đăng nhập
+    </a>`;
+  $('creditBanner').hidden = true;
+  $('authOverlay').hidden = false;
+}
+function renderLoggedIn(member){
+  const name = member.hoTen || member.email || 'Thành viên';
+  const initial = Array.from(name)[0]?.toLocaleUpperCase('vi-VN') || 'U';
+  const photo = member.photoURL || '';
+  const role = member.role || 'member';
+  const credits = Number(member.credits || 0);
+
+  $('authArea').innerHTML = `
+    <div class="user-box">
+      <div class="user-avatar" id="userAvatar">
+        ${photo ? `<img src="${photo}" alt="" onerror="this.hidden=true;this.nextElementSibling.hidden=false">` : ''}
+        <span ${photo ? 'hidden' : ''}>${initial}</span>
+      </div>
+      <div class="user-info">
+        <div class="user-name-row">
+          <span class="user-name" title="${name}">${name}</span>
+          <span class="user-role">${role}</span>
+        </div>
+        <span class="user-email" title="${member.email||''}">${member.email||''}</span>
+      </div>
+      <span class="user-credits"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#coin"/></svg><span id="userCreditsInline">${credits.toLocaleString('vi-VN')}</span></span>
+      <button class="logout" id="logoutBtn" type="button">
+        <svg class="i" aria-hidden="true"><use href="#logout"/></svg>
+      </button>
+    </div>`;
+
+  $('logoutBtn').addEventListener('click', async () => {
+    $('logoutBtn').disabled = true;
+    try { await window.__fb.signOut(fbAuth); window.location.replace(LOGIN_URL); }
+    catch(e){ $('logoutBtn').disabled = false; showToast('Không thể đăng xuất', true); }
+  });
+
+  $('creditBanner').hidden = false;
+  $('authOverlay').hidden = true;
+  updateCreditUI(credits);
+}
+
+function updateCreditUI(credits){
+  $('creditValue').textContent = credits.toLocaleString('vi-VN');
+  $('creditMeta').textContent = `Mỗi token = ${normVND(COST_PER_TOKEN)} · Cập nhật realtime từ Firestore`;
+  const inline = $('userCreditsInline');
+  if(inline) inline.textContent = credits.toLocaleString('vi-VN');
+  refreshCostPreview();
+}
+
+/* =========================================================
+   7) TOKEN INPUT + COST PREVIEW
+   ========================================================= */
+const tokenInput = $('tokenInput');
+const btnAnalyze = $('btnAnalyze');
+
+function parseInputTokens(){
+  return tokenInput.value
+    .split(/\r?\n/)
+    .map(s => s.trim())
+    .filter(Boolean);
+}
+
+function updateTokenCount(){
+  const tokens = parseInputTokens();
+  const structureOk = tokens.filter(t => t.split('.').length === 3).length;
+  $('tokenCount').textContent = structureOk;
+  refreshCostPreview();
+}
+
+function refreshCostPreview(){
+  const tokens = parseInputTokens();
+  const count = tokens.length;
+  const cost = count * COST_PER_TOKEN;
+  $('costPreview').textContent = normVND(cost);
+
+  const credits = Number(currentMember?.credits || 0);
+  const notEnough = count > 0 && credits < cost;
+  $('creditWarn').hidden = !notEnough;
+  if(notEnough){
+    $('creditWarnMessage').textContent = `Bạn cần ${normVND(cost)} nhưng chỉ có ${normVND(credits)}. Thiếu ${normVND(cost - credits)}.`;
+  }
+
+  const canRun = fbUser && count > 0 && count <= MAX_BATCH && !notEnough;
+  btnAnalyze.disabled = !canRun;
+  $('btnAnalyzeLabel').textContent = count > 0
+    ? `Phân tích ${count} token · ${normVND(cost)}`
+    : 'Phân tích & trừ credits';
+
+  if(count > MAX_BATCH){
+    showError(`Tối đa ${MAX_BATCH} token mỗi lần. Bạn đã nhập ${count}.`);
+  } else {
+    hideError();
+  }
+}
+
+tokenInput.addEventListener('input', updateTokenCount);
+
+/* =========================================================
+   8) ERROR / WARN
+   ========================================================= */
+function showError(msg){ $('errorMessage').textContent = msg; $('errorAlert').hidden = false; }
+function hideError(){ $('errorAlert').hidden = true; }
+
+/* =========================================================
+   9) TRỪ CREDITS + PHÂN TÍCH
+   ========================================================= */
+async function chargeCredits(uid, amount){
+  const { doc, runTransaction } = window.__fb;
+  const ref = doc(fbDb, 'members', uid);
+  return runTransaction(fbDb, async (tx) => {
+    const snap = await tx.get(ref);
+    if(!snap.exists()) throw new Error('Không tìm thấy hồ sơ thành viên.');
+    const data = snap.data();
+    const credits = Number(data.credits || 0);
+    if(credits < amount) throw new Error(`Không đủ credits (có ${credits}, cần ${amount}).`);
+    tx.update(ref, { credits: credits - amount, updatedAt: window.__fb.serverTimestamp() });
+    return credits - amount;
+  });
+}
+
+async function analyzeOne(tokenStr){
+  const jwt = parseJWT(tokenStr);
+  const p = jwt.payload;
+  const exp = Number(p.exp || 0);
+  const iat = Number(p.iat || (exp ? exp - 3600 : 0));
+  const now = Math.floor(Date.now()/1000);
+  const remaining = exp - now;
+  const total = Math.max(1, exp - iat);
+  const percent = Math.max(0, Math.min(100, (remaining/total)*100));
+  let state = 'ok';
+  if(remaining <= 0) state = 'danger';
+  else if(remaining <= 300) state = 'warn';
+  return { jwt, exp, iat, remaining, percent, state };
+}
+
+async function runBatch(tokens){
+  const uid = fbUser.uid;
+  const totalCost = tokens.length * COST_PER_TOKEN;
+
+  btnAnalyze.disabled = true;
+  $('btnAnalyzeLabel').textContent = 'Đang trừ credits...';
+  let newCredits;
+  try {
+    newCredits = await chargeCredits(uid, totalCost);
+    showToast(`Đã trừ ${normVND(totalCost)} · còn ${normVND(newCredits)}`);
+    updateCreditUI(newCredits);
+  } catch(err){
+    showToast(err.message || 'Không thể trừ credits', true);
+    showError(err.message || 'Không thể trừ credits');
+    refreshCostPreview();
     return;
   }
-  try {
-    parsedTokenData = parseJWT(token);
-    hideError();
-    emptyState.hidden = true;
-    resultDashboard.hidden = false;
-    renderHeaderAndClaims(parsedTokenData);
-    startCountdownTimer();
-    updateCodeSnippet();
-  } catch (err) {
-    showError(err.message || 'Lỗi khi giải mã token.');
-    resultDashboard.hidden = true;
-    emptyState.hidden = false;
-    if (timerInterval) clearInterval(timerInterval);
-  }
-}
 
-function formatDateGMT7(epochSeconds) {
-  if (!epochSeconds) return 'N/A';
-  const date = new Date(epochSeconds * 1000);
-  return date.toLocaleString('vi-VN', {
-    timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit',
-    hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
-  }) + ' (GMT+7)';
-}
-
-function formatShortTimeGMT7(epochSeconds) {
-  if (!epochSeconds) return '--:--';
-  const date = new Date(epochSeconds * 1000);
-  return date.toLocaleTimeString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', hour12: false });
-}
-
-function renderHeaderAndClaims(jwt) {
-  const { header, payload } = jwt;
-  headerJson.textContent = JSON.stringify(header, null, 2);
-
-  const standardClaims = [
-    { key: 'sub', label: 'Subject (App ID)', val: payload.sub },
-    { key: 'provider', label: 'App Check Provider', val: payload.provider },
-    { key: 'iss', label: 'Issuer', val: payload.iss },
-    { key: 'aud', label: 'Audience', val: Array.isArray(payload.aud) ? payload.aud.join(', ') : payload.aud },
-    { key: 'iat', label: 'Issued At (tạo lúc)', val: payload.iat ? `${payload.iat} → ${formatDateGMT7(payload.iat)}` : undefined },
-    { key: 'exp', label: 'Expiration time (hết hạn)', val: payload.exp ? `${payload.exp} → ${formatDateGMT7(payload.exp)}` : undefined },
-    { key: 'jti', label: 'JWT ID', val: payload.jti }
-  ];
-
-  claimsTableBody.innerHTML = '';
-  standardClaims.forEach(claim => {
-    if (claim.val !== undefined) {
-      const row = document.createElement('tr');
-      let vClass = 'v';
-      if (claim.key === 'exp') vClass = 'v exp';
-      row.innerHTML = `
-        <td class="k">${claim.key}</td>
-        <td class="l">${claim.label}</td>
-        <td class="${vClass}">${claim.val}</td>
-      `;
-      claimsTableBody.appendChild(row);
+  // Phân tích song song có giới hạn
+  $('btnAnalyzeLabel').textContent = 'Đang phân tích...';
+  const results = new Array(tokens.length);
+  let index = 0;
+  async function worker(){
+    while(true){
+      const i = index++;
+      if(i >= tokens.length) return;
+      try {
+        results[i] = { ok:true, token:tokens[i], ...(await analyzeOne(tokens[i])) };
+      } catch(e){
+        results[i] = { ok:false, token:tokens[i], error: e.message };
+      }
     }
-  });
-
-  providerTag.textContent = `Provider: ${payload.provider || 'Unspecified'}`;
-
-  const knownKeys = ['sub', 'provider', 'iss', 'aud', 'iat', 'exp', 'jti'];
-  const customClaims = {};
-  let hasCustom = false;
-  Object.keys(payload).forEach(k => {
-    if (!knownKeys.includes(k)) { customClaims[k] = payload[k]; hasCustom = true; }
-  });
-
-  if (hasCustom) {
-    customClaimsCard.hidden = false;
-    customClaimsJson.textContent = JSON.stringify(customClaims, null, 2);
-  } else {
-    customClaimsCard.hidden = true;
   }
+  await Promise.all(Array.from({length:Math.min(PARALLEL_LIMIT, tokens.length)}, worker));
 
-  iatShort.textContent = formatShortTimeGMT7(payload.iat);
-  expShort.textContent = formatShortTimeGMT7(payload.exp);
+  renderResults(results, totalCost);
+  btnAnalyze.disabled = false;
+  refreshCostPreview();
+  $('emptyState').hidden = true;
+  $('resultSection').hidden = false;
+  $('resultSection').scrollIntoView({behavior:'smooth', block:'start'});
 }
 
-function startCountdownTimer() {
-  if (timerInterval) clearInterval(timerInterval);
+/* =========================================================
+   10) RENDER KẾT QUẢ
+   ========================================================= */
+let lastResults = [];
 
-  const updateTimer = () => {
-    if (!parsedTokenData || !parsedTokenData.payload || !parsedTokenData.payload.exp) {
-      countdownDisplay.textContent = 'N/A';
-      timeSummaryText.textContent = 'Không có thông tin thời gian (exp claim).';
+function statusBadge(state, remaining, isError=false){
+  if(isError) return `<span class="badge danger"><span class="dot"></span>Lỗi</span>`;
+  if(state==='danger') return `<span class="badge danger"><span class="dot"></span>Hết hạn</span>`;
+  if(state==='warn')   return `<span class="badge warn"><span class="dot"></span>Sắp hết hạn</span>`;
+  return `<span class="badge ok"><span class="dot"></span>Hợp lệ</span>`;
+}
+
+function shortToken(t){
+  if(t.length <= 24) return t;
+  return t.slice(0,12) + '…' + t.slice(-10);
+}
+
+function renderResults(results, totalCost){
+  lastResults = results;
+  let ok=0, warn=0, danger=0;
+  results.forEach(r => {
+    if(!r.ok || r.state==='danger') danger++;
+    else if(r.state==='warn') warn++;
+    else ok++;
+  });
+  $('sumOk').textContent = ok;
+  $('sumWarn').textContent = warn;
+  $('sumDanger').textContent = danger;
+  $('sumCost').textContent = normVND(totalCost);
+
+  const list = $('resultList');
+  list.innerHTML = '';
+  results.forEach((r, idx) => {
+    const el = document.createElement('div');
+    el.className = 'result-item';
+    const headLabel = `#${idx+1} · ${shortToken(r.token)}`;
+    if(!r.ok){
+      el.innerHTML = `
+        <div class="ri-head">
+          <div class="ri-title">${headLabel}</div>
+          ${statusBadge(null,0,true)}
+        </div>
+        <div class="ri-meta"><span style="color:var(--danger)">${r.error}</span></div>`;
+    } else {
+      const p = r.jwt.payload;
+      const stateLabel = r.state;
+      const remainingText = r.remaining > 0
+        ? `${Math.floor(r.remaining/3600)}h ${Math.floor((r.remaining%3600)/60)}m ${r.remaining%60}s`
+        : `Đã hết hạn ${Math.floor(Math.abs(r.remaining)/60)} phút trước`;
+      el.innerHTML = `
+        <div class="ri-head">
+          <div class="ri-title">${headLabel}</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            ${statusBadge(stateLabel, r.remaining)}
+            <span class="tag-chip">${p.provider || 'n/a'}</span>
+          </div>
+        </div>
+        <div class="progress-track" style="margin-top:12px"><div class="progress-fill ${stateLabel==='warn'?'warn':stateLabel==='danger'?'danger':''}" style="width:${r.percent}%"></div></div>
+        <div class="ri-meta">
+          <span>Phát hành: <b>${formatDateGMT7(r.iat)}</b></span>
+          <span>Hết hạn: <b>${formatDateGMT7(r.exp)}</b></span>
+          <span>${remainingText}</span>
+        </div>
+        <div class="ri-meta">
+          <span>sub: <b>${p.sub||'n/a'}</b></span>
+          <span>aud: <b>${Array.isArray(p.aud)?p.aud.join(', '):(p.aud||'n/a')}</b></span>
+          <span>jti: <b>${p.jti||'n/a'}</b></span>
+        </div>
+        <div class="ri-payload">${escapeHTML(JSON.stringify(p,null,2))}</div>
+        <div class="ri-actions">
+          <button class="btn-ghost btn" data-copy-payload="${idx}"><svg class="i" aria-hidden="true"><use href="#clipboard"/></svg>Copy payload</button>
+          <button class="btn-ghost btn" data-copy-full="${idx}"><svg class="i" aria-hidden="true"><use href="#clipboard"/></svg>Copy full JSON</button>
+        </div>`;
+    }
+    list.appendChild(el);
+  });
+
+  list.querySelectorAll('[data-copy-payload]').forEach(b => {
+    b.addEventListener('click', () => {
+      const r = lastResults[Number(b.dataset.copyPayload)];
+      if(r?.ok) copyToClipboard(JSON.stringify(r.jwt.payload,null,2), 'Đã copy payload');
+    });
+  });
+  list.querySelectorAll('[data-copy-full]').forEach(b => {
+    b.addEventListener('click', () => {
+      const r = lastResults[Number(b.dataset.copyFull)];
+      if(r?.ok) copyToClipboard(JSON.stringify({header:r.jwt.header,payload:r.jwt.payload},null,2), 'Đã copy full JSON');
+    });
+  });
+}
+
+function escapeHTML(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* =========================================================
+   11) COPY
+   ========================================================= */
+function copyToClipboard(text, successMsg){
+  navigator.clipboard?.writeText(text).then(
+    () => showToast(successMsg || 'Đã sao chép'),
+    () => fallbackCopy(text, successMsg)
+  ) || fallbackCopy(text, successMsg);
+}
+function fallbackCopy(text, successMsg){
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try { document.execCommand('copy'); showToast(successMsg || 'Đã sao chép'); }
+  catch { showToast('Không thể sao chép', true); }
+  document.body.removeChild(ta);
+}
+
+/* =========================================================
+   12) EVENT BINDINGS
+   ========================================================= */
+$('btnPaste').addEventListener('click', async () => {
+  try {
+    const text = await navigator.clipboard.readText();
+    tokenInput.value = (tokenInput.value ? tokenInput.value + '\n' : '') + text.trim();
+    updateTokenCount();
+  } catch { showToast('Không thể đọc clipboard', true); }
+});
+$('btnClear').addEventListener('click', () => {
+  tokenInput.value = ''; updateTokenCount();
+  $('emptyState').hidden = false;
+  $('resultSection').hidden = true;
+});
+$('btnSampleValid').addEventListener('click', () => {
+  tokenInput.value = SAMPLE_TOKENS.valid; updateTokenCount();
+});
+$('btnSampleExpired').addEventListener('click', () => {
+  const t = makeExpiredSample();
+  tokenInput.value = (tokenInput.value ? tokenInput.value + '\n' : '') + t;
+  updateTokenCount();
+});
+btnAnalyze.addEventListener('click', () => {
+  if(!fbUser){ showToast('Vui lòng đăng nhập', true); return; }
+  const tokens = parseInputTokens();
+  if(tokens.length === 0) return showToast('Chưa có token', true);
+  if(tokens.length > MAX_BATCH) return showToast(`Tối đa ${MAX_BATCH} token`, true);
+  runBatch(tokens);
+});
+$('btnCopyAll').addEventListener('click', () => {
+  const out = lastResults.map(r => r.ok ? { token: shortToken(r.token), header:r.jwt.header, payload:r.jwt.payload, remaining: r.remaining } : { token: shortToken(r.token), error: r.error });
+  copyToClipboard(JSON.stringify(out,null,2), 'Đã copy tất cả kết quả');
+});
+
+/* =========================================================
+   13) BOOTSTRAP: AUTH + FIRESTORE REALTIME
+   ========================================================= */
+(async () => {
+  const { onAuthStateChanged } = await fbReadyPromise;
+
+  onAuthStateChanged(fbAuth, user => {
+    fbUser = user;
+    if(memberUnsub){ memberUnsub(); memberUnsub = null; }
+    if(!user){
+      currentMember = null;
+      renderLoggedOut();
+      refreshCostPreview();
       return;
     }
-
-    const expSec = parsedTokenData.payload.exp;
-    const iatSec = parsedTokenData.payload.iat || (expSec - 3600);
-    const nowSec = Math.floor(Date.now() / 1000);
-    const totalDuration = expSec - iatSec;
-    const remainingSec = expSec - nowSec;
-
-    let percentRemaining = 0;
-    if (totalDuration > 0) percentRemaining = Math.max(0, Math.min(100, (remainingSec / totalDuration) * 100));
-
-    progressPercent.textContent = `${Math.round(percentRemaining)}%`;
-    progressBar.style.width = `${percentRemaining}%`;
-
-    if (remainingSec > 0) {
-      const hrs = Math.floor(remainingSec / 3600);
-      const mins = Math.floor((remainingSec % 3600) / 60);
-      const secs = remainingSec % 60;
-      const formattedTime = [
-        hrs > 0 ? String(hrs).padStart(2, '0') : null,
-        String(mins).padStart(2, '0'),
-        String(secs).padStart(2, '0')
-      ].filter(Boolean).join(':');
-      countdownDisplay.textContent = formattedTime;
-
-      if (remainingSec <= 300) {
-        statusBadge.className = 'badge warn';
-        statusBadgeText.textContent = 'Sắp hết hạn';
-        progressBar.className = 'progress-fill warn';
-        countdownDisplay.className = 'countdown warn';
+    // realtime member doc
+    const { doc, onSnapshot } = window.__fb;
+    const ref = doc(fbDb, 'members', user.uid);
+    memberUnsub = onSnapshot(ref, snap => {
+      if(!snap.exists()){
+        currentMember = { uid:user.uid, email:user.email, hoTen:user.displayName, credits:0, role:'member' };
       } else {
-        statusBadge.className = 'badge ok';
-        statusBadgeText.textContent = 'Hợp lệ';
-        progressBar.className = 'progress-fill';
-        countdownDisplay.className = 'countdown ok';
+        currentMember = { uid:user.uid, ...snap.data() };
       }
-      timeSummaryText.textContent = `Token còn hiệu lực trong ${hrs > 0 ? `${hrs} giờ ` : ''}${mins} phút ${secs} giây.`;
-    } else {
-      const agoSec = Math.abs(remainingSec);
-      const agoHrs = Math.floor(agoSec / 3600);
-      const agoMins = Math.floor((agoSec % 3600) / 60);
-
-      countdownDisplay.textContent = 'ĐÃ HẾT HẠN';
-      countdownDisplay.className = 'countdown danger';
-      statusBadge.className = 'badge danger';
-      statusBadgeText.textContent = 'Hết hạn';
-      progressBar.className = 'progress-fill danger';
-      progressBar.style.width = '0%';
-      progressPercent.textContent = '0%';
-
-      let agoText = `${agoMins} phút trước`;
-      if (agoHrs > 0) agoText = `${agoHrs} giờ ${agoMins} phút trước`;
-      timeSummaryText.textContent = `Token đã hết hạn từ ${agoText}.`;
-    }
-  };
-
-  updateTimer();
-  timerInterval = setInterval(updateTimer, 1000);
-}
-
-function setSnippetLanguage(lang) {
-  activeTab = lang;
-  tabJs.classList.toggle('active', lang === 'js');
-  tabPy.classList.toggle('active', lang === 'py');
-  updateCodeSnippet();
-}
-
-function updateCodeSnippet() {
-  if (activeTab === 'js') {
-    codeSnippet.textContent = `// Hàm kiểm tra và giải mã Firebase App Check JWT trong JavaScript / Cloudflare Workers
-function isAppCheckTokenValid(appCheckToken) {
-  try {
-    const parts = appCheckToken.split('.');
-    if (parts.length !== 3) return { valid: false, reason: 'Invalid JWT structure' };
-
-    const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
-    const payload = JSON.parse(atob(base64));
-
-    const now = Math.floor(Date.now() / 1000);
-    const secondsRemaining = payload.exp - now;
-
-    return {
-      valid: secondsRemaining > 0,
-      secondsRemaining: secondsRemaining,
-      expirationTimeGMT7: new Date(payload.exp * 1000).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }),
-      provider: payload.provider,
-      appId: payload.sub
-    };
-  } catch (err) {
-    return { valid: false, reason: err.message };
-  }
-}
-
-// Ví dụ sử dụng:
-const res = isAppCheckTokenValid("${tokenInput.value.slice(0, 30)}...");
-console.log(res);`;
-  } else {
-    codeSnippet.textContent = `# Hàm kiểm tra Firebase App Check Token bằng Python
-import json
-import base64
-import time
-
-def inspect_app_check_token(token_str: str) -> dict:
-    try:
-        parts = token_str.strip().split('.')
-        if len(parts) != 3:
-            return {"valid": False, "error": "Invalid JWT token structure"}
-
-        payload_b64 = parts[1].replace('-', '+').replace('_', '/')
-        payload_b64 += '=' * (-len(payload_b64) % 4)
-
-        payload = json.loads(base64.b64decode(payload_b64).decode('utf-8'))
-
-        now = int(time.time())
-        exp = payload.get('exp', 0)
-        remaining_sec = exp - now
-
-        return {
-            "valid": remaining_sec > 0,
-            "seconds_remaining": remaining_sec,
-            "provider": payload.get("provider"),
-            "app_id": payload.get("sub"),
-            "exp_timestamp": exp
-        }
-    except Exception as e:
-        return {"valid": False, "error": str(e)}
-
-# Sử dụng:
-# result = inspect_app_check_token("YOUR_APP_CHECK_TOKEN")
-# print(result)`;
-  }
-}
-
-function showError(msg) {
-  errorMessage.textContent = msg;
-  errorAlert.hidden = false;
-}
-function hideError() { errorAlert.hidden = true; }
-
-function copyToClipboard(text, successMsg) {
-  const textArea = document.createElement("textarea");
-  textArea.value = text;
-  textArea.style.position = "fixed";
-  textArea.style.opacity = "0";
-  document.body.appendChild(textArea);
-  textArea.focus();
-  textArea.select();
-  try {
-    document.execCommand('copy');
-    showToast(successMsg || 'Đã sao chép vào khay nhớ tạm!');
-  } catch (err) {
-    showToast('Không thể sao chép!', true);
-  }
-  document.body.removeChild(textArea);
-}
-
-function showToast(message, isError = false) {
-  const toast = document.getElementById('toast');
-  const toastText = document.getElementById('toastText');
-  const toastIcon = document.getElementById('toastIcon');
-  toastText.textContent = message;
-  toastIcon.innerHTML = isError ? '<use href="#circle-x"/>' : '<use href="#circle-ok"/>';
-  toastIcon.setAttribute('class', isError ? 'i bad' : 'i ok');
-  toast.classList.add('show');
-  clearTimeout(window.__toastTimer);
-  window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
-}
+      renderLoggedIn(currentMember);
+      refreshCostPreview();
+    }, err => {
+      console.error('member snapshot error:', err);
+      showToast('Không đọc được dữ liệu thành viên', true);
+    });
+  }, err => {
+    console.error('auth state error:', err);
+    renderLoggedOut();
+  });
+})();
 </script>
 </body>
 </html>

@@ -71,7 +71,7 @@ input:not([type=checkbox]):focus{outline:none;border-color:var(--premium);box-sh
 .toggle-pw{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-width:56px;height:38px;border:0;border-radius:9px;background:none;color:var(--premium-dark);font:700 .82rem var(--body);cursor:pointer}
 .toggle-pw:hover{background:var(--mist)}
 .forgot-row{display:flex;justify-content:flex-end;margin:-5px 0 14px}
-.text-link{color:var(--premium-dark);font-size:.85rem;font-weight:700;text-decoration:none}
+.text-link{color:var(--premium-dark);font-size:.85rem;font-weight:700;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;font-family:var(--body)}
 .text-link:hover{text-decoration:underline;text-underline-offset:3px}
 .btn{width:100%;min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;background:var(--gold);color:var(--ink);font:700 .97rem var(--body);text-decoration:none;cursor:pointer;transition:background .2s,transform .15s,border-color .2s}
 .btn:hover:not(:disabled){background:#ffd152}
@@ -79,11 +79,6 @@ input:not([type=checkbox]):focus{outline:none;border-color:var(--premium);box-sh
 .btn:disabled{background:var(--mist);border-color:var(--line);color:#6F7690;cursor:wait}
 .btn-primary{border-color:var(--premium);background:var(--premium);color:#fff}
 .btn-primary:hover:not(:disabled){border-color:var(--premium-dark);background:var(--premium-dark)}
-.btn-google{margin-top:14px;background:var(--paper);border-color:var(--line);color:var(--ink)}
-.btn-google:hover:not(:disabled){background:#F8F9FC;border-color:#B6BDD6}
-.google-mark{width:18px;height:18px;display:block}
-.divider{display:flex;align-items:center;gap:12px;margin:17px 0 3px;color:#7A8199;font-size:.78rem}
-.divider::before,.divider::after{content:"";height:1px;flex:1;background:var(--line)}
 .agree{display:flex;align-items:flex-start;gap:10px;margin:2px 0 16px;color:var(--ink-2);font-size:.82rem;line-height:1.5}
 .agree input{flex:none;width:17px;height:17px;margin-top:2px;accent-color:var(--premium)}
 .agree a{color:var(--premium-dark);font-weight:600;text-decoration:underline;text-underline-offset:2px}
@@ -105,6 +100,62 @@ input:not([type=checkbox]):focus{outline:none;border-color:var(--premium);box-sh
 .policy h2{font-size:1.35rem}
 .policy p{margin:12px 0;color:var(--ink-2);font-size:.92rem}
 .policy .btn{margin-top:8px}
+
+/* ===== RESET PASSWORD DIALOG ===== */
+.reset-dialog{
+  width:min(100% - 32px,440px);
+  max-height:min(85dvh,640px);
+  margin:auto;
+  padding:0;
+  border:0;
+  border-radius:26px;
+  background:var(--paper);
+  color:var(--ink);
+  box-shadow:0 28px 80px rgba(16,20,38,.35);
+  overflow:hidden;
+}
+.reset-dialog::backdrop{background:rgba(16,20,38,.62);backdrop-filter:blur(6px)}
+.reset-hero{
+  position:relative;
+  padding:26px 24px 20px;
+  background:
+    radial-gradient(120px 90px at 88% 0%,rgba(255,194,26,.35),transparent 70%),
+    linear-gradient(135deg,#7C3AED,#5B21B6);
+  color:#fff;
+  text-align:center;
+}
+.reset-hero .reset-icon{
+  width:56px;height:56px;margin:0 auto 12px;
+  display:grid;place-items:center;
+  border-radius:18px;
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.32);
+  backdrop-filter:blur(2px);
+}
+.reset-hero .reset-icon svg{width:26px;height:26px;color:#fff}
+.reset-hero h2{font:800 1.35rem var(--display);letter-spacing:-.02em}
+.reset-hero p{margin-top:6px;font-size:.9rem;color:rgba(255,255,255,.85);line-height:1.5}
+.reset-body{padding:22px 24px 24px}
+.reset-body .field{margin-bottom:14px}
+.reset-body input{width:100%;height:50px;padding:0 15px;border:2px solid var(--line);border-radius:13px;background:var(--paper);color:var(--ink);font:500 .97rem var(--body);transition:border-color .2s,box-shadow .2s}
+.reset-body input::placeholder{color:#8A91A8}
+.reset-body input:hover{border-color:#B6BDD6}
+.reset-body input:focus{outline:none;border-color:var(--premium);box-shadow:0 0 0 3px rgba(124,58,237,.12)}
+.reset-actions{display:flex;gap:10px;margin-top:18px}
+.reset-actions .btn{flex:1}
+.btn-ghost{background:var(--paper);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover:not(:disabled){background:#F8F9FC;border-color:#B6BDD6}
+.reset-hint{margin-top:14px;font-size:.8rem;color:#7A8199;text-align:center;line-height:1.5}
+.reset-close{
+  position:absolute;top:12px;right:12px;
+  width:34px;height:34px;border:0;border-radius:10px;
+  background:rgba(255,255,255,.18);color:#fff;
+  display:grid;place-items:center;cursor:pointer;
+  transition:background .2s;
+}
+.reset-close:hover{background:rgba(255,255,255,.3)}
+.reset-close svg{width:18px;height:18px}
+
 @media(max-width:480px){.brandside{gap:18px;padding:16px 18px 26px}.lead{font-size:.97rem}.formside{padding:24px 16px 20px}.panel{padding:24px 18px}.heading h2{font-size:1.5rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -114,6 +165,8 @@ input:not([type=checkbox]):focus{outline:none;border-color:var(--premium);box-sh
   <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
   <symbol id="left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
   <symbol id="spark" viewBox="0 0 24 24"><path d="M12 2v6M12 16v6M2 12h6M16 12h6M5 5l4 4M15 15l4 4M19 5l-4 4M9 15l-4 4"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
 </svg>
 
 <div class="page">
@@ -171,11 +224,6 @@ input:not([type=checkbox]):focus{outline:none;border-color:var(--premium);box-sh
           </div>
           <div class="forgot-row"><button class="text-link" id="forgotPassword" type="button">Quên mật khẩu?</button></div>
           <button class="btn btn-primary" id="loginSubmit" type="submit">Đăng nhập</button>
-          <div class="divider">hoặc</div>
-          <button class="btn btn-google" type="button" data-google>
-            <svg class="google-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.98 46.98 31.8 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.55 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.45-4.88 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-            Đăng nhập bằng Google
-          </button>
         </form>
 
         <form class="form" id="registerPanel" role="tabpanel" aria-labelledby="registerTab" autocomplete="on" hidden>
@@ -206,11 +254,6 @@ input:not([type=checkbox]):focus{outline:none;border-color:var(--premium);box-sh
             <span>Tôi đồng ý với <a href="#termsDialog" data-policy="termsDialog">Điều khoản</a> và <a href="#privacyDialog" data-policy="privacyDialog">Chính sách bảo mật</a>.</span>
           </label>
           <button class="btn btn-primary" id="registerSubmit" type="submit">Tạo tài khoản</button>
-          <div class="divider">hoặc</div>
-          <button class="btn btn-google" type="button" data-google>
-            <svg class="google-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.98 46.98 31.8 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.55 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.45-4.88 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-            Đăng ký bằng Google
-          </button>
         </form>
       </section>
 
@@ -222,6 +265,29 @@ input:not([type=checkbox]):focus{outline:none;border-color:var(--premium);box-sh
 
 <div class="toast" id="toast" role="alert" aria-live="assertive"></div>
 
+<!-- Reset password dialog -->
+<dialog class="reset-dialog" id="resetDialog" aria-labelledby="resetTitle">
+  <div class="reset-hero">
+    <button class="reset-close" type="button" data-reset-close aria-label="Đóng">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#close"/></svg>
+    </button>
+    <div class="reset-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#lock"/></svg></div>
+    <h2 id="resetTitle">Đặt lại mật khẩu</h2>
+    <p>Nhập email đã đăng ký, chúng tôi sẽ gửi liên kết đặt lại mật khẩu cho bạn.</p>
+  </div>
+  <div class="reset-body">
+    <div class="field">
+      <label for="resetEmail">Email</label>
+      <input id="resetEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+    </div>
+    <div class="reset-actions">
+      <button class="btn btn-ghost" type="button" data-reset-close>Hủy</button>
+      <button class="btn btn-primary" id="resetSubmit" type="button">Gửi liên kết</button>
+    </div>
+    <p class="reset-hint">Nếu không thấy email, hãy kiểm tra hộp thư spam hoặc thử lại sau ít phút.</p>
+  </div>
+</dialog>
+
 <div class="policy">
   <dialog id="termsDialog" aria-labelledby="termsTitle">
     <h2 id="termsTitle">Điều khoản sử dụng</h2>
@@ -230,7 +296,7 @@ input:not([type=checkbox]):focus{outline:none;border-color:var(--premium);box-sh
   </dialog>
   <dialog id="privacyDialog" aria-labelledby="privacyTitle">
     <h2 id="privacyTitle">Chính sách bảo mật</h2>
-    <p>Firebase Authentication xử lý email, thông tin hồ sơ và thông tin xác thực cần thiết để đăng nhập. Mật khẩu được Firebase quản lý; ứng dụng không đọc hoặc lưu mật khẩu dưới dạng văn bản.</p>
+    <p>Firebase Authentication xử lý email, thông tin hồ sơ và thông tin xác thực cần thiết để đăng nhập. Mật khẩu được Firebase quản lý; ứng dụng không đọc hoặc lưu mật khẩu dưới dạng văn bản. Thông tin tài khoản (họ tên, email, credits, thời gian tạo) được lưu trong Firestore collection <code>members</code> để phục vụ quản lý công cụ Premium.</p>
     <button class="btn btn-primary" type="button" data-close>Đã hiểu</button>
   </dialog>
 </div>
@@ -239,9 +305,11 @@ input:not([type=checkbox]):focus{outline:none;border-color:var(--premium);box-sh
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-  GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail, updateProfile,
-  onAuthStateChanged
+  sendPasswordResetEmail, updateProfile, onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore, doc, setDoc, getDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCrrHvwoCn_TNkFa8HjC3XdRtpMqHl-k4w",
@@ -253,8 +321,9 @@ const firebaseConfig = {
   measurementId: "G-PHMRVB5DJ6"
 };
 
-const auth = getAuth(initializeApp(firebaseConfig));
-const googleProvider = new GoogleAuthProvider();
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 const $ = id => document.getElementById(id);
 const toast = $("toast");
 let toastTimer;
@@ -276,10 +345,10 @@ function errorMessage(error) {
     "auth/user-disabled": "Tài khoản đã bị vô hiệu hóa. Vui lòng liên hệ hỗ trợ.",
     "auth/weak-password": "Mật khẩu cần có ít nhất 6 ký tự.",
     "auth/too-many-requests": "Bạn đã thử quá nhiều lần. Vui lòng chờ rồi thử lại.",
-    "auth/popup-closed-by-user": "Cửa sổ đăng nhập Google đã bị đóng.",
-    "auth/popup-blocked": "Trình duyệt đã chặn cửa sổ Google. Hãy cho phép popup rồi thử lại.",
     "auth/network-request-failed": "Không thể kết nối. Kiểm tra mạng rồi thử lại.",
-    "auth/operation-not-allowed": "Phương thức đăng nhập này chưa được bật trong Firebase."
+    "auth/operation-not-allowed": "Phương thức đăng nhập này chưa được bật trong Firebase.",
+    "auth/missing-email": "Vui lòng nhập email.",
+    "permission-denied": "Không có quyền ghi dữ liệu. Kiểm tra Firestore Rules."
   };
   return messages[error.code] || "Có lỗi xảy ra. Vui lòng thử lại sau.";
 }
@@ -289,8 +358,47 @@ function setBusy(button, busy, label) {
   button.textContent = busy ? "Đang xử lý..." : label;
 }
 
-onAuthStateChanged(auth, user => {
-  if (user && !registering) window.location.replace("../index.html");
+/* ============================================================
+   Ghi / cập nhật document thành viên vào Firestore: /members/{uid}
+   ============================================================ */
+async function syncMemberDocument(user, extra = {}) {
+  if (!user) return;
+  const ref = doc(db, "members", user.uid);
+  const snap = await getDoc(ref);
+
+  if (!snap.exists()) {
+    await setDoc(ref, {
+      uid: user.uid,
+      hoTen: user.displayName || extra.hoTen || "",
+      email: (user.email || "").toLowerCase(),
+      credits: 0,
+      role: "member",
+      status: "active",
+      provider: "password",
+      photoURL: user.photoURL || "",
+      emailVerified: user.emailVerified === true,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+      lastLoginAt: serverTimestamp()
+    });
+  } else {
+    await setDoc(ref, {
+      hoTen: user.displayName || snap.data().hoTen || "",
+      email: (user.email || snap.data().email || "").toLowerCase(),
+      photoURL: user.photoURL || snap.data().photoURL || "",
+      emailVerified: user.emailVerified === true,
+      lastLoginAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+  }
+}
+
+onAuthStateChanged(auth, async user => {
+  if (user && !registering) {
+    try { await syncMemberDocument(user); }
+    catch (e) { console.error("Member sync failed:", e); }
+    window.location.replace("../index.html");
+  }
 }, error => {
   console.error("Unable to read Firebase auth state:", error);
   showMessage("Không thể kiểm tra phiên đăng nhập. Vui lòng tải lại trang.");
@@ -327,7 +435,12 @@ $("loginPanel").addEventListener("submit", async event => {
   const button = $("loginSubmit");
   setBusy(button, true, "Đăng nhập");
   try {
-    await signInWithEmailAndPassword(auth, $("loginEmail").value.trim().toLowerCase(), $("loginPassword").value);
+    const cred = await signInWithEmailAndPassword(
+      auth,
+      $("loginEmail").value.trim().toLowerCase(),
+      $("loginPassword").value
+    );
+    await syncMemberDocument(cred.user);
     showMessage("Đăng nhập thành công. Đang chuyển tới Tool Premium...", "ok");
     window.location.replace("../index.html");
   } catch (error) {
@@ -350,12 +463,17 @@ $("registerPanel").addEventListener("submit", async event => {
   setBusy(button, true, "Tạo tài khoản");
   registering = true;
   try {
+    const hoTen = $("displayName").value.trim();
     const credential = await createUserWithEmailAndPassword(
       auth,
       $("registerEmail").value.trim().toLowerCase(),
       password
     );
-    await updateProfile(credential.user, { displayName: $("displayName").value.trim() });
+    await updateProfile(credential.user, { displayName: hoTen });
+
+    // Ghi document thành viên vào Firestore /members/{uid}
+    await syncMemberDocument(credential.user, { hoTen });
+
     showMessage("Tài khoản đã được tạo. Đang chuyển tới Tool Premium...", "ok");
     window.location.replace("../index.html");
   } catch (error) {
@@ -363,6 +481,7 @@ $("registerPanel").addEventListener("submit", async event => {
     console.error("Premium account creation failed:", error.code, error.message);
     showMessage(errorMessage(error));
     if (auth.currentUser) {
+      // Auth đã tạo xong nhưng Firestore lỗi → vẫn chuyển trang, đồng bộ sau
       setTimeout(() => window.location.replace("../index.html"), 1500);
       return;
     }
@@ -370,36 +489,47 @@ $("registerPanel").addEventListener("submit", async event => {
   }
 });
 
-document.querySelectorAll("[data-google]").forEach(button => {
-  button.addEventListener("click", async () => {
-    button.disabled = true;
-    try {
-      await signInWithPopup(auth, googleProvider);
-      window.location.replace("../index.html");
-    } catch (error) {
-      console.error("Google sign-in failed:", error.code, error.message);
-      showMessage(errorMessage(error));
-      button.disabled = false;
-    }
-  });
+/* ===== Reset password dialog ===== */
+const resetDialog = $("resetDialog");
+
+function openResetDialog() {
+  const currentEmail = $("loginEmail").value.trim().toLowerCase();
+  $("resetEmail").value = currentEmail || "";
+  resetDialog.showModal();
+  setTimeout(() => $("resetEmail").focus(), 60);
+}
+
+$("forgotPassword").addEventListener("click", openResetDialog);
+
+document.querySelectorAll("[data-reset-close]").forEach(btn => {
+  btn.addEventListener("click", () => resetDialog.close());
 });
 
-$("forgotPassword").addEventListener("click", async () => {
-  const email = $("loginEmail").value.trim().toLowerCase();
+resetDialog.addEventListener("click", event => {
+  if (event.target === resetDialog) resetDialog.close();
+});
+
+$("resetSubmit").addEventListener("click", async () => {
+  const email = $("resetEmail").value.trim().toLowerCase();
   if (!email) {
-    showMessage("Nhập email của bạn trước khi yêu cầu đặt lại mật khẩu.");
-    $("loginEmail").focus();
+    $("resetEmail").focus();
     return;
   }
+  const button = $("resetSubmit");
+  setBusy(button, true, "Gửi liên kết");
   try {
     await sendPasswordResetEmail(auth, email);
     showMessage("Nếu email có tài khoản, hướng dẫn đặt lại mật khẩu sẽ được gửi tới hộp thư.", "ok");
+    resetDialog.close();
   } catch (error) {
     console.error("Password reset request failed:", error.code, error.message);
     showMessage(errorMessage(error));
+  } finally {
+    setBusy(button, false, "Gửi liên kết");
   }
 });
 
+/* ===== Policy dialogs ===== */
 document.querySelectorAll("[data-policy]").forEach(link => {
   link.addEventListener("click", event => {
     event.preventDefault();

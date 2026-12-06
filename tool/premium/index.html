@@ -9,14 +9,16 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💛%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0}
 :root{
-  --gold:#FFC21A;--ink:#101426;--ink-2:#3A4058;--mist:#EEF1F8;--paper:#fff;
+  --gold:#FFC21A;--gold-text:#8A5A00;--ink:#101426;--ink-2:#3A4058;--mist:#EEF1F8;--paper:#fff;
   --line:#D9DEEC;--focus:#4B3FF0;--ok:#137A52;--ok-bg:#E7F8F0;
+  --premium:#7C3AED;--premium-dark:#5B21B6;--premium-bg:#F1EAFE;
   --display:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;
   --body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   --curve:clamp(28px,6vw,56px);--shadow-sm:0 2px 10px rgba(16,20,38,.05);
   --shadow:0 18px 50px -18px rgba(16,20,38,.18);--ease:cubic-bezier(.22,1,.36,1)
 }
@@ -27,49 +29,60 @@ a{color:inherit}
 .wrap{width:min(100% - 40px,1120px);margin-inline:auto}
 .i{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .h{fill:currentColor;stroke:none}
+[hidden]{display:none!important}
+
+/* Thanh thông báo */
 .bar{background:var(--ink);color:#fff;font-size:.875rem;text-align:center;padding:10px 16px}
 .bar strong{color:var(--gold);font-weight:700}
 .bar a{color:var(--gold);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+
+/* Hero */
 .hero{background:var(--gold);border-radius:0 0 var(--curve) var(--curve);padding-bottom:clamp(36px,6vw,52px)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px 22px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:18px 22px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font:800 1.2rem var(--display);letter-spacing:-.02em;text-decoration:none}
 .brand-mark{width:34px;height:34px;border-radius:11px;background:var(--ink);color:var(--gold);display:grid;place-items:center}
 .brand-mark svg{width:18px;height:18px}
-.nav-links{display:flex;align-items:center;gap:20px;font-weight:600;font-size:.95rem}
-.nav-links a:not(.btn){text-decoration:none;display:none}
-.nav-links a:not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
-@media(min-width:760px){.nav-links a:not(.btn){display:inline}}
-.profile{display:flex;align-items:center;gap:8px;max-width:380px;padding:6px;border:1px solid rgba(16,20,38,.16);border-radius:18px;background:rgba(255,255,255,.55)}
+
+/* Profile box */
+.profile{display:flex;align-items:center;gap:10px;max-width:420px;padding:6px 8px 6px 6px;border:1px solid rgba(16,20,38,.16);border-radius:18px;background:rgba(255,255,255,.6);margin-left:auto}
 .profile-avatar{width:44px;height:44px;flex:none;display:grid;place-items:center;overflow:hidden;border:2px solid rgba(124,58,237,.45);border-radius:50%;background:linear-gradient(135deg,var(--gold),#9B6BFA);color:var(--ink);font:800 1rem var(--display)}
 .profile-avatar img{width:100%;height:100%;object-fit:cover}
 .profile-avatar img[hidden]{display:none}
-.profile-info{min-width:0;display:grid;gap:1px}
+.profile-info{min-width:0;display:grid;gap:2px}
 .profile-name-row{display:flex;align-items:center;gap:7px;min-width:0}
-.profile-name{max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 .88rem var(--display)}
-.profile-badge{flex:none;padding:2px 7px;border-radius:999px;background:#F1EAFE;color:#5B21B6;font-size:.63rem;font-weight:800;letter-spacing:.04em}
-.profile-email{max-width:185px;overflow:hidden;color:var(--ink-2);font-size:.73rem;text-overflow:ellipsis;white-space:nowrap}
+.profile-name{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 .88rem var(--display)}
+.profile-badge{flex:none;padding:2px 7px;border-radius:999px;background:var(--premium-bg);color:var(--premium-dark);font-size:.62rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.profile-email{max-width:180px;overflow:hidden;color:var(--ink-2);font-size:.72rem;text-overflow:ellipsis;white-space:nowrap}
+.profile-credits{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:#0F1730;color:var(--gold);font:700 .72rem var(--mono);white-space:nowrap}
+.profile-credits svg{width:13px;height:13px}
 .logout{min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 10px;border:1px solid rgba(16,20,38,.22);border-radius:999px;background:var(--paper);color:var(--ink);font:700 .78rem var(--body);cursor:pointer;transition:background .2s,border-color .2s}
-.logout:hover{border-color:var(--premium,#7C3AED);background:#F1EAFE}
+.logout:hover{border-color:var(--premium);background:var(--premium-bg)}
 .logout:disabled{opacity:.6;cursor:wait}
 .profile-error{margin:0 0 12px;color:#8F1D13;font-size:.85rem;font-weight:600}
-.back{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:.95rem;text-decoration:none;white-space:nowrap}
-.back:hover{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:1023px){.nav{flex-wrap:wrap}.nav-links{display:none}.profile{margin-left:auto}.back{order:3;flex-basis:100%}}
-@media(max-width:479px){.profile-info{display:none}.profile{padding:4px}.profile-avatar{width:38px;height:38px}.logout{padding:0 9px}}
+@media(max-width:640px){.profile-info{display:none}.profile{padding:4px}.profile-avatar{width:38px;height:38px}.logout{padding:0 9px}.logout span{display:none}}
+
+/* Hero head */
 .hero-head{max-width:60ch}
 h1{font:800 clamp(2.2rem,6vw,3.6rem)/1.04 var(--display);letter-spacing:-.035em;text-wrap:balance}
 .lead{margin-top:14px;max-width:52ch;font-size:1.0625rem}
+
+/* Nút */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:2px solid var(--ink);font:700 .975rem var(--body);text-decoration:none;cursor:pointer;transition:background .2s,color .2s,transform .15s,border-color .2s;background:none}
 .btn:active{transform:scale(.98)}
 .btn-solid{background:var(--ink);color:#fff}
 .btn-solid:hover{background:#242a4a}
 .btn-gold{background:var(--gold);color:var(--ink)}
 .btn-gold:hover{background:#ffd152}
+.btn-wline{background:transparent;border-color:#fff;color:#fff}
+.btn-wline:hover{background:#fff;color:var(--ink)}
 .btn-sm{min-height:40px;padding:0 18px;font-size:.9rem}
+
 main{padding-block:clamp(28px,5vw,48px) 56px}
 .head{max-width:60ch;margin-bottom:24px}
 h2{font:800 clamp(1.6rem,3.6vw,2.2rem)/1.1 var(--display);letter-spacing:-.025em;text-wrap:balance}
 .head p{margin-top:12px;color:var(--ink-2);font-size:.975rem}
+
+/* Toolbar */
 .toolbar{display:flex;flex-direction:column;gap:14px;margin-bottom:24px}
 @media(min-width:760px){.toolbar{flex-direction:row;align-items:center;justify-content:space-between}}
 .search{position:relative;flex:1;max-width:420px}
@@ -83,22 +96,28 @@ h2{font:800 clamp(1.6rem,3.6vw,2.2rem)/1.1 var(--display);letter-spacing:-.025em
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .count{font-size:.875rem;color:var(--ink-2);margin-bottom:16px}
 .count b{color:var(--ink)}
+
+/* Grid tool */
 .tools{display:grid;gap:20px;grid-template-columns:1fr}
 @media(min-width:620px){.tools{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:980px){.tools{grid-template-columns:repeat(3,1fr)}}
-.tool{position:relative;display:flex;flex-direction:column;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:24px 22px;box-shadow:var(--shadow-sm);text-decoration:none;color:inherit;transition:transform .2s,border-color .2s,box-shadow .25s}
+.tool{position:relative;display:flex;flex-direction:column;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:24px 22px;box-shadow:var(--shadow-sm);text-decoration:none;color:inherit;transition:transform .2s,border-color .2s,box-shadow .25s;overflow:hidden}
+a.tool::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--gold),#FFD152,var(--premium));opacity:0;transition:opacity .25s}
+a.tool:hover::before{opacity:1}
 a.tool:hover{transform:translateY(-3px);border-color:var(--ink);box-shadow:var(--shadow)}
 .tool-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.tool-ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--mist);color:var(--ink);transition:background .2s}
+.tool-ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--mist);color:var(--ink);transition:background .2s,color .2s}
 a.tool:hover .tool-ico{background:var(--gold)}
 .tool-ico svg{width:24px;height:24px}
-.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;font:700 .75rem var(--body)}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;font:700 .72rem var(--body)}
 .badge.live{background:var(--ok-bg);color:var(--ok)}
 .badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
 .tool h3{font:800 1.2rem var(--display);letter-spacing:-.01em;line-height:1.25}
 .tool p{font-size:.9rem;color:var(--ink-2);flex:1}
 .tool-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px dashed var(--line);font-size:.85rem}
 .tool-tag{color:var(--ink-2);font-weight:600}
+.tool-meta{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:var(--premium-bg);color:var(--premium-dark);font:700 .72rem var(--mono);white-space:nowrap}
+.tool-meta svg{width:12px;height:12px}
 .tool-go{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink)}
 .tool-go svg{transition:transform .2s}
 a.tool:hover .tool-go svg{transform:translateX(4px)}
@@ -107,23 +126,25 @@ a.tool:hover .tool-go svg{transform:translateX(4px)}
 .empty h3{font:800 1.15rem var(--display)}
 .empty p{margin-top:8px;color:var(--ink-2);font-size:.95rem}
 .empty .btn{margin-top:18px}
+
+/* Footer */
 .footer-cta{background:var(--ink);color:#fff;border-radius:var(--curve) var(--curve) 0 0;margin-top:clamp(40px,7vw,72px)}
 .footer-cta .inner{display:grid;gap:28px;align-items:center;padding-block:56px 40px}
 @media(min-width:760px){.footer-cta .inner{grid-template-columns:1fr auto}}
 .footer-cta h2{font:800 clamp(1.6rem,4vw,2.2rem)/1.1 var(--display);letter-spacing:-.025em}
 .footer-cta p{margin-top:10px;color:#C5CBE0;max-width:46ch;font-size:.95rem}
 .footer-cta .actions{display:flex;flex-wrap:wrap;gap:12px}
-.footer-cta .btn-wline{background:transparent;border-color:#fff;color:#fff}
-.footer-cta .btn-wline:hover{background:#fff;color:var(--ink)}
 .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-block:22px 28px;border-top:1px solid rgba(255,255,255,.14);font-size:.82rem;color:#9EA6C4}
 .legal b{color:#fff;font-weight:700}
 .legal a{color:#C5CBE0;text-decoration:none}
 .legal a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
-.auth-overlay[hidden],#premiumApp[hidden]{display:none}
+
+/* Auth overlay */
 .auth-overlay{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:24px;background:rgba(16,20,38,.72)}
 .auth-card{width:min(100%,480px);padding:clamp(28px,6vw,44px);border-radius:24px;background:var(--paper);text-align:center;box-shadow:var(--shadow)}
 .auth-card h1{font-size:clamp(1.8rem,5vw,2.5rem)}
 .auth-card p{margin:14px 0 24px;color:var(--ink-2)}
+
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 .tools.enter .tool{animation:fadeUp .4s var(--ease) both}
 @media(max-width:440px){.btn{padding:0 18px}.tool{padding:20px 16px}}
@@ -131,11 +152,13 @@ a.tool:hover .tool-go svg{transform:translateX(4px)}
 </style>
 </head>
 <body>
+
+<!-- Overlay chưa đăng nhập -->
 <div class="auth-overlay" id="loginOverlay" role="dialog" aria-modal="true" aria-labelledby="authTitle" hidden>
   <div class="auth-card">
     <h1 id="authTitle">Cần đăng nhập</h1>
-    <p>Đăng nhập tài khoản của bạn để sử dụng các tool Premium.</p>
-    <a class="btn btn-solid" href="./login/index.html">Đăng nhập</a>
+    <p>Đăng nhập tài khoản Locket Gold để sử dụng các tool Premium.</p>
+    <a class="btn btn-solid" href="./login/index.html">Đăng nhập ngay</a>
   </div>
 </div>
 
@@ -148,10 +171,12 @@ a.tool:hover .tool-go svg{transform:translateX(4px)}
     <symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m10.85 12.15 7.15-7.15M15 5l3 3M18 8l2-2"/></symbol>
     <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></symbol>
     <symbol id="shield" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></symbol>
+    <symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h3.5a2 2 0 0 1 0 4H9.5M9.5 13.5H14"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
   </svg>
 
   <div class="bar">
-    <strong>Locket Gold</strong> — Tool Premium dành cho thành viên đã đăng nhập. <a href="../../cua-hang/index.html">Ghé cửa hàng</a>
+    <strong>Locket Gold</strong> — Tool Premium dành cho thành viên đã đăng nhập. <a href="../../cua-hang/index.html">Nạp credits →</a>
   </div>
   <header class="hero">
     <div class="wrap">
@@ -160,11 +185,6 @@ a.tool:hover .tool-go svg{transform:translateX(4px)}
           <span class="brand-mark"><svg class="h" viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg></span>
           Locket Gold
         </a>
-        <div class="nav-links">
-          <a href="../index.html">Tool</a>
-          <a href="../free/index.html">Free</a>
-          <a href="../../cua-hang/index.html">Cửa hàng</a>
-        </div>
         <div class="profile" id="userProfile">
           <div class="profile-avatar" id="profileAvatar">
             <img id="profilePhoto" alt="" hidden>
@@ -177,16 +197,19 @@ a.tool:hover .tool-go svg{transform:translateX(4px)}
             </div>
             <span class="profile-email" id="profileEmail"></span>
           </div>
-          <button class="logout" id="logoutBtn" type="button">
+          <span class="profile-credits" title="Số dư credits">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#coin"/></svg>
+            <span id="profileCredits">0</span>
+          </span>
+          <button class="logout" id="logoutBtn" type="button" aria-label="Đăng xuất">
             <svg class="i" aria-hidden="true"><use href="#logout"/></svg><span>Đăng xuất</span>
           </button>
         </div>
-        <a class="back" href="../index.html"><svg class="i" aria-hidden="true"><use href="#left"/></svg>Về tool hub</a>
       </nav>
       <p class="profile-error" id="profileError" role="alert" hidden></p>
       <div class="hero-head">
         <h1>Tool Premium 💛 — Nâng cao</h1>
-        <p class="lead">Các công cụ nâng cao dành cho thành viên Locket Gold. Đăng nhập để mở danh sách và chọn tool bạn cần.</p>
+        <p class="lead">Các công cụ nâng cao dành cho thành viên Locket Gold. Mỗi lượt dùng được tính phí từ credits trong tài khoản của bạn.</p>
       </div>
     </div>
   </header>
@@ -194,12 +217,12 @@ a.tool:hover .tool-go svg{transform:translateX(4px)}
   <main class="wrap">
     <div class="head">
       <h2>Chọn tool Premium</h2>
-      <p>Các công cụ Premium hoạt động độc lập. Hãy chọn công cụ phù hợp với nhu cầu của bạn.</p>
+      <p>Các công cụ Premium hoạt động độc lập và trừ credits theo lượt dùng. Chọn công cụ phù hợp với nhu cầu của bạn.</p>
     </div>
     <div class="toolbar">
       <div class="search">
         <label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Tìm tool</label>
-        <svg class="i" aria-hidden="true"><use href="#key"/></svg>
+        <svg class="i" aria-hidden="true"><use href="#search"/></svg>
         <input type="search" id="q" placeholder="Tìm tool Premium…" autocomplete="off" spellcheck="false">
       </div>
       <div class="chips" id="chips" role="group" aria-label="Lọc theo nhóm"></div>
@@ -217,12 +240,12 @@ a.tool:hover .tool-go svg{transform:translateX(4px)}
     <div class="wrap">
       <div class="inner">
         <div>
-          <h2>Cần hỗ trợ?</h2>
-          <p>Quay lại trang công cụ hoặc ghé cửa hàng để xem các dịch vụ Locket Gold.</p>
+          <h2>Cần thêm credits?</h2>
+          <p>Nạp thêm credits để tiếp tục sử dụng các tool Premium, hoặc liên hệ hỗ trợ nếu cần trợ giúp.</p>
         </div>
         <div class="actions">
-          <a class="btn btn-gold" href="../free/index.html">Tool miễn phí</a>
-          <a class="btn btn-wline" href="../../cua-hang/index.html">Cửa hàng</a>
+          <a class="btn btn-gold" href="../../cua-hang/index.html">Nạp credits</a>
+          <a class="btn btn-wline" href="https://zalo.me/0888385536" target="_blank" rel="noopener">Nhắn Zalo</a>
         </div>
       </div>
       <div class="legal">
@@ -230,9 +253,7 @@ a.tool:hover .tool-go svg{transform:translateX(4px)}
         <span>
           <a href="../../index.html">Trang chủ</a> ·
           <a href="../../cua-hang/index.html">Cửa hàng</a> ·
-          <a href="./login/index.html">Đăng nhập</a> ·
-          <a href="../index.html">Tool</a> ·
-          <a href="../free/index.html">Free</a>
+          <a href="./login/index.html">Đăng nhập</a>
         </span>
         <span>© 2026 LocketGold</span>
       </div>
@@ -241,24 +262,27 @@ a.tool:hover .tool-go svg{transform:translateX(4px)}
 </div>
 
 <script>
+/* =========================================================
+   DANH SÁCH TOOL + METADATA GIÁ
+   ========================================================= */
 const TOOLS = [
   {
     folder: 'zLocketForge-Web/check-token-appcheck',
     name: 'Kiểm tra App Check Token',
-    desc: 'Kiểm tra và phân tích App Check Token.',
-    icon: 'shield', tag: 'Kiểm tra'
+    desc: 'Giải mã JWT, xem claim chi tiết, đếm ngược thời gian sống. Hỗ trợ batch nhiều token.',
+    icon: 'shield', tag: 'Kiểm tra', price: '500đ / token'
   },
   {
     folder: 'zLocketForge-Web/get_token_appcheck',
     name: 'Lấy App Check Token',
     desc: 'Công cụ lấy App Check Token cho các tác vụ nâng cao.',
-    icon: 'key', tag: 'Token'
+    icon: 'key', tag: 'Token', price: 'Theo lượt'
   },
   {
     folder: 'zLocketForge-Web/reg_account_locket',
     name: 'Đăng ký tài khoản Locket',
-    desc: 'Công cụ đăng ký tài khoản Locket.',
-    icon: 'user', tag: 'Tài khoản'
+    desc: 'Công cụ đăng ký tài khoản Locket tự động.',
+    icon: 'user', tag: 'Tài khoản', price: 'Theo lượt'
   }
 ];
 
@@ -271,14 +295,17 @@ const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u03
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function cardHTML(t){
-  return `<a class="tool" href="./${t.folder}/index.html">
+  return `<a class="tool" href="./${esc(t.folder)}/index.html">
     <div class="tool-top">
       <div class="tool-ico"><svg class="h" viewBox="0 0 24 24" aria-hidden="true"><use href="#${esc(t.icon)}"/></svg></div>
       <span class="badge live">Sẵn sàng</span>
     </div>
     <h3>${esc(t.name)}</h3>
     <p>${esc(t.desc)}</p>
-    <div class="tool-foot"><span class="tool-tag">${esc(t.tag)}</span><span class="tool-go">Mở tool <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></span></div>
+    <div class="tool-foot">
+      <span class="tool-meta"><svg class="i" aria-hidden="true"><use href="#coin"/></svg>${esc(t.price)}</span>
+      <span class="tool-go">Mở tool <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></span>
+    </div>
   </a>`;
 }
 
@@ -314,9 +341,11 @@ $('reset').addEventListener('click', () => {
 renderChips();
 render();
 </script>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCrrHvwoCn_TNkFa8HjC3XdRtpMqHl-k4w",
@@ -328,14 +357,20 @@ const firebaseConfig = {
   measurementId: "G-PHMRVB5DJ6"
 };
 
-const auth = getAuth(initializeApp(firebaseConfig));
-const app = document.getElementById('premiumApp');
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const premiumApp = document.getElementById('premiumApp');
 const loginOverlay = document.getElementById('loginOverlay');
 const profilePhoto = document.getElementById('profilePhoto');
 const profileInitial = document.getElementById('profileInitial');
 const profileError = document.getElementById('profileError');
+const profileCreditsEl = document.getElementById('profileCredits');
 
-function renderProfile(user) {
+let memberUnsub = null;
+
+function renderProfile(user){
   const displayName = user.displayName?.trim() || 'Thành viên Premium';
   const initialsSource = user.displayName?.trim() || user.email || 'P';
   document.getElementById('profileName').textContent = displayName;
@@ -343,16 +378,17 @@ function renderProfile(user) {
   profileInitial.textContent = Array.from(initialsSource)[0].toLocaleUpperCase('vi-VN');
   profilePhoto.hidden = !user.photoURL;
   profileInitial.hidden = Boolean(user.photoURL);
-  if (user.photoURL) {
+  if(user.photoURL){
     profilePhoto.src = user.photoURL;
-    profilePhoto.onerror = () => {
-      profilePhoto.hidden = true;
-      profileInitial.hidden = false;
-    };
+    profilePhoto.onerror = () => { profilePhoto.hidden = true; profileInitial.hidden = false; };
   } else {
     profilePhoto.removeAttribute('src');
     profilePhoto.onerror = null;
   }
+}
+
+function renderCredits(credits){
+  profileCreditsEl.textContent = Number(credits || 0).toLocaleString('vi-VN');
 }
 
 document.getElementById('logoutBtn').addEventListener('click', async event => {
@@ -360,9 +396,10 @@ document.getElementById('logoutBtn').addEventListener('click', async event => {
   button.disabled = true;
   profileError.hidden = true;
   try {
+    if(memberUnsub){ memberUnsub(); memberUnsub = null; }
     await signOut(auth);
     window.location.replace('./login/index.html');
-  } catch (error) {
+  } catch(error){
     console.error('Unable to sign out Firebase user:', error);
     profileError.textContent = 'Không thể đăng xuất lúc này. Vui lòng thử lại.';
     profileError.hidden = false;
@@ -371,16 +408,31 @@ document.getElementById('logoutBtn').addEventListener('click', async event => {
 });
 
 onAuthStateChanged(auth, user => {
-  if (!user) {
+  if(!user){
+    if(memberUnsub){ memberUnsub(); memberUnsub = null; }
     window.location.replace('./login/index.html');
     return;
   }
   renderProfile(user);
-  app.hidden = false;
+  premiumApp.hidden = false;
   loginOverlay.hidden = true;
+
+  // Realtime credits từ /members/{uid}
+  if(memberUnsub) memberUnsub();
+  const ref = doc(db, 'members', user.uid);
+  memberUnsub = onSnapshot(ref, snap => {
+    if(snap.exists()){
+      renderCredits(snap.data().credits);
+    } else {
+      renderCredits(0);
+    }
+  }, err => {
+    console.error('members snapshot error:', err);
+    renderCredits(0);
+  });
 }, error => {
   console.error('Unable to verify Firebase authentication state:', error);
-  app.hidden = true;
+  premiumApp.hidden = true;
   loginOverlay.hidden = false;
 });
 </script>

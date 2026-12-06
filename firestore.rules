@@ -154,6 +154,59 @@ service cloud.firestore {
       allow read, create, delete: if isAdmin();
       allow update: if false;
     }
+
+        // ============================================================
+    // MEMBERS (user thường tự đăng ký)
+    // ============================================================
+    match /members/{uid} {
+
+      // Đọc: chính mình hoặc admin
+      allow get: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+
+      // Liệt kê: chỉ admin
+      allow list: if isAdmin();
+
+      // Tạo: CHÍNH user tự tạo document của mình ngay sau khi đăng ký.
+      allow create: if isSignedIn()
+        && request.auth.uid == uid
+        && request.resource.data.uid == uid
+        && request.resource.data.role == 'member'
+        && request.resource.data.status == 'active'
+        && request.resource.data.credits == 0
+        && request.resource.data.email is string
+        && request.resource.data.hoTen is string;
+
+      // Cập nhật:
+      // 1) Admin: toàn quyền (cộng/trừ credits, khóa, ...)
+      // 2) Member:
+      //    a) Chỉ sửa hồ sơ của chính mình, KHÔNG đụng credits/role/status
+      //       (các field an toàn: hoTen, photoURL, emailVerified, lastLoginAt, updatedAt)
+      //    b) HOẶC chỉ trừ credits (credits mới <= credits cũ, >= 0),
+      //       không đụng field nào khác ngoài credits + updatedAt.
+      allow update: if isAdmin()
+        || (
+             isSignedIn()
+             && request.auth.uid == uid
+             && (
+                  // (a) Sửa hồ sơ — không đụng credits/role/status
+                  request.resource.data.diff(resource.data).affectedKeys()
+                    .hasOnly(['hoTen', 'photoURL', 'emailVerified', 'lastLoginAt', 'updatedAt'])
+                  ||
+                  // (b) Trừ credits — chỉ giảm, không âm, chỉ đụng credits + updatedAt
+                  (
+                    request.resource.data.diff(resource.data).affectedKeys()
+                      .hasOnly(['credits', 'updatedAt'])
+                    && request.resource.data.credits is int
+                    && request.resource.data.credits >= 0
+                    && request.resource.data.credits <= resource.data.get('credits', 0)
+                  )
+             )
+           );
+
+      // Xóa: chỉ admin
+      allow delete: if isAdmin();
+    }
+
     // ============================================================
     // MẶC ĐỊNH: CHẶN MỌI COLLECTION KHÁC
     // ============================================================
