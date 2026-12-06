@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFC21A">
+<meta name="description" content="Đăng nhập hoặc tạo tài khoản để sử dụng các công cụ Locket Gold Premium.">
+<title>Tài khoản Premium — Locket Gold</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💛%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0}
+:root{
+  --gold:#FFC21A;--gold-text:#8A5A00;--ink:#101426;--ink-2:#3A4058;
+  --mist:#EEF1F8;--paper:#fff;--line:#D9DEEC;--focus:#4B3FF0;
+  --premium:#7C3AED;--premium-dark:#5B21B6;--ok:#137A52;--ok-soft:#E3F5EC;
+  --display:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;
+  --body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --curve:clamp(28px,6vw,56px)
+}
+html{-webkit-text-size-adjust:100%}
+body{font:400 1rem/1.65 var(--body);color:var(--ink);background:var(--mist);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;min-height:100dvh}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.i{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.h{fill:currentColor;stroke:none}
+.page{min-height:100dvh;display:grid;grid-template-rows:auto 1fr}
+@media(min-width:900px){.page{grid-template-columns:1fr 1fr;grid-template-rows:none}}
+.brandside{display:flex;flex-direction:column;gap:24px;padding:20px 20px 36px;background:var(--gold);border-radius:0 0 var(--curve) var(--curve)}
+@media(min-width:900px){.brandside{justify-content:space-between;padding:36px 48px 56px;border-radius:0 var(--curve) var(--curve) 0;overflow:hidden}}
+.brand{display:flex;align-items:center;gap:10px;width:fit-content;font:800 1.2rem var(--display);letter-spacing:-.02em;text-decoration:none}
+.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--ink);color:var(--gold);display:grid;place-items:center}
+.brand-mark svg{width:18px;height:18px}
+h1{font:800 clamp(2rem,5vw,3.4rem)/1.04 var(--display);letter-spacing:-.035em;text-wrap:balance}
+.lead{margin-top:12px;max-width:40ch;font-size:1.0625rem}
+.premium-label{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:7px 12px;border:1px solid rgba(16,20,38,.22);border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.premium-label svg{width:16px;height:16px;color:var(--premium-dark)}
+.stage{--s:clamp(190px,22vw,270px);position:relative;display:none;width:calc(var(--s)*1.3);height:calc(var(--s)*1.3);margin-inline:auto}
+@media(min-width:900px){.stage{display:block}}
+.stage::before{content:"";position:absolute;inset:-14%;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 34px,rgba(16,20,38,.07) 34px 36px)}
+.w{position:absolute;inset:0;margin:auto;width:var(--s);height:var(--s);border-radius:calc(var(--s)*.3)}
+.w-b1{background:rgba(255,255,255,.55);transform:rotate(-10deg) translate(-14%,6%)}
+.w-b2{background:rgba(16,20,38,.14);transform:rotate(8deg) translate(12%,-4%)}
+.w-f{padding:7px;background:conic-gradient(from 200deg,#fff,#FFE08A 25%,#D98A00 55%,#FFE08A 80%,#fff);box-shadow:0 26px 50px -14px rgba(16,20,38,.5);animation:settle .9s cubic-bezier(.2,.9,.25,1.1) both}
+.w-in{width:100%;height:100%;border-radius:calc(var(--s)*.3 - 7px);background:radial-gradient(circle at 50% 38%,#232a52,var(--ink) 72%);display:grid;place-content:center;justify-items:center;gap:10px;color:#fff}
+.w-in svg{width:36%;color:var(--gold);filter:drop-shadow(0 8px 22px rgba(255,194,26,.55))}
+.w-in span{font:700 1rem var(--display)}
+@keyframes settle{from{transform:rotate(-14deg) scale(.82);opacity:0}to{transform:none;opacity:1}}
+.formside{display:grid;place-items:center;padding:32px 20px 24px}
+.card{width:100%;max-width:460px}
+.panel{padding:26px 22px;background:var(--paper);border:1px solid var(--line);border-radius:28px;box-shadow:0 18px 50px -30px rgba(16,20,38,.24)}
+@media(min-width:640px){.panel{padding:34px 32px}}
+.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+h2{font:800 1.7rem var(--display);letter-spacing:-.025em}
+.sub{margin:4px 0 22px;font-size:.95rem;color:var(--ink-2)}
+.badge{flex:none;padding:5px 10px;border-radius:999px;background:#F1EAFE;color:var(--premium-dark);font-size:.75rem;font-weight:700}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:22px;padding:5px;border-radius:14px;background:var(--mist)}
+.tab{min-height:42px;border:0;border-radius:10px;background:transparent;color:var(--ink-2);font:700 .9rem var(--body);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.tab[aria-selected="true"]{background:var(--paper);color:var(--ink);box-shadow:0 2px 8px rgba(16,20,38,.08)}
+.form[hidden]{display:none}
+.field{margin-bottom:15px}
+label{display:block;margin-bottom:7px;font-size:.9rem;font-weight:600}
+.control{position:relative}
+input:not([type=checkbox]){width:100%;height:50px;padding:0 15px;border:2px solid var(--line);border-radius:13px;background:var(--paper);color:var(--ink);font:500 .97rem var(--body);transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+input:not([type=checkbox])::placeholder{color:#8A91A8}
+input:not([type=checkbox]):hover{border-color:#B6BDD6}
+input:not([type=checkbox]):focus{outline:none;border-color:var(--premium);box-shadow:0 0 0 3px rgba(124,58,237,.12)}
+.password-input{padding-right:72px!important}
+.toggle-pw{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-width:56px;height:38px;border:0;border-radius:9px;background:none;color:var(--premium-dark);font:700 .82rem var(--body);cursor:pointer}
+.toggle-pw:hover{background:var(--mist)}
+.forgot-row{display:flex;justify-content:flex-end;margin:-5px 0 14px}
+.text-link{color:var(--premium-dark);font-size:.85rem;font-weight:700;text-decoration:none}
+.text-link:hover{text-decoration:underline;text-underline-offset:3px}
+.btn{width:100%;min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;background:var(--gold);color:var(--ink);font:700 .97rem var(--body);text-decoration:none;cursor:pointer;transition:background .2s,transform .15s,border-color .2s}
+.btn:hover:not(:disabled){background:#ffd152}
+.btn:active:not(:disabled){transform:scale(.99)}
+.btn:disabled{background:var(--mist);border-color:var(--line);color:#6F7690;cursor:wait}
+.btn-primary{border-color:var(--premium);background:var(--premium);color:#fff}
+.btn-primary:hover:not(:disabled){border-color:var(--premium-dark);background:var(--premium-dark)}
+.btn-google{margin-top:14px;background:var(--paper);border-color:var(--line);color:var(--ink)}
+.btn-google:hover:not(:disabled){background:#F8F9FC;border-color:#B6BDD6}
+.google-mark{width:18px;height:18px;display:block}
+.divider{display:flex;align-items:center;gap:12px;margin:17px 0 3px;color:#7A8199;font-size:.78rem}
+.divider::before,.divider::after{content:"";height:1px;flex:1;background:var(--line)}
+.agree{display:flex;align-items:flex-start;gap:10px;margin:2px 0 16px;color:var(--ink-2);font-size:.82rem;line-height:1.5}
+.agree input{flex:none;width:17px;height:17px;margin-top:2px;accent-color:var(--premium)}
+.agree a{color:var(--premium-dark);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.msg{display:none;margin:0 0 16px;padding:12px 14px;border:1px solid transparent;border-radius:14px;font-size:.88rem;font-weight:600}
+.msg.show{display:block}
+.msg.err{border-color:#F5C8C4;background:#FDECEA;color:#8F1D13}
+.msg.ok{border-color:#B7E6CE;background:var(--ok-soft);color:var(--ok)}
+.back{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:20px;color:var(--ink-2);font-size:.9rem;font-weight:600;text-decoration:none}
+.back:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.foot{margin-top:16px;text-align:center;font-size:.82rem;color:var(--ink-2)}
+.foot a{color:inherit;text-decoration:none}
+.foot a:hover{color:var(--premium-dark);text-decoration:underline;text-underline-offset:3px}
+.toast{position:fixed;right:20px;bottom:20px;z-index:20;width:min(420px,calc(100% - 40px));padding:14px 16px;border:1px solid #F5C8C4;border-radius:16px;background:#fff;color:#8F1D13;box-shadow:0 16px 40px rgba(16,20,38,.18);font-size:.9rem;font-weight:600;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast.ok{border-color:#B7E6CE;background:var(--ok-soft);color:var(--ok)}
+.policy{width:min(100%,460px);margin:18px auto 0}
+.policy dialog{width:min(100% - 32px,520px);max-height:min(80dvh,600px);margin:auto;padding:26px;border:1px solid var(--line);border-radius:22px;background:var(--paper);color:var(--ink);box-shadow:0 22px 70px rgba(16,20,38,.3)}
+.policy dialog::backdrop{background:rgba(16,20,38,.62);backdrop-filter:blur(4px)}
+.policy h2{font-size:1.35rem}
+.policy p{margin:12px 0;color:var(--ink-2);font-size:.92rem}
+.policy .btn{margin-top:8px}
+@media(max-width:480px){.brandside{gap:18px;padding:16px 18px 26px}.lead{font-size:.97rem}.formside{padding:24px 16px 20px}.panel{padding:24px 18px}.heading h2{font-size:1.5rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 2v6M12 16v6M2 12h6M16 12h6M5 5l4 4M15 15l4 4M19 5l-4 4M9 15l-4 4"/></symbol>
+</svg>
+
+<div class="page">
+  <header class="brandside">
+    <a class="brand" href="../../index.html">
+      <span class="brand-mark"><svg class="h" viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg></span>
+      Locket Gold
+    </a>
+    <div class="stage" aria-hidden="true">
+      <div class="w w-b2"></div>
+      <div class="w w-b1"></div>
+      <div class="w w-f">
+        <div class="w-in">
+          <svg class="h" viewBox="0 0 24 24"><use href="#heart"/></svg>
+          <span>Locket Gold</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <span class="premium-label"><svg class="i" aria-hidden="true"><use href="#spark"/></svg>Premium tools</span>
+      <h1>Tài khoản của bạn, mở rộng trải nghiệm.</h1>
+      <p class="lead">Đăng nhập hoặc tạo tài khoản để tiếp tục tới bộ công cụ Locket Gold Premium.</p>
+    </div>
+  </header>
+
+  <main class="formside">
+    <div class="card">
+      <section class="panel" aria-labelledby="formTitle">
+        <div class="heading">
+          <div>
+            <h2 id="formTitle">Chào mừng bạn</h2>
+            <p class="sub" id="formSubtitle">Đăng nhập tài khoản Premium của bạn</p>
+          </div>
+          <span class="badge">PREMIUM</span>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Chọn đăng nhập hoặc đăng ký">
+          <button class="tab" id="loginTab" type="button" role="tab" aria-selected="true" aria-controls="loginPanel">Đăng nhập</button>
+          <button class="tab" id="registerTab" type="button" role="tab" aria-selected="false" aria-controls="registerPanel">Đăng ký</button>
+        </div>
+
+        <div class="msg" id="formMessage" role="status" aria-live="polite"></div>
+
+        <form class="form" id="loginPanel" role="tabpanel" aria-labelledby="loginTab" autocomplete="on">
+          <div class="field">
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="loginPassword">Mật khẩu</label>
+            <div class="control">
+              <input class="password-input" id="loginPassword" name="password" type="password" required autocomplete="current-password" placeholder="Nhập mật khẩu">
+              <button class="toggle-pw" type="button" data-toggle="loginPassword" aria-pressed="false">Hiện</button>
+            </div>
+          </div>
+          <div class="forgot-row"><button class="text-link" id="forgotPassword" type="button">Quên mật khẩu?</button></div>
+          <button class="btn btn-primary" id="loginSubmit" type="submit">Đăng nhập</button>
+          <div class="divider">hoặc</div>
+          <button class="btn btn-google" type="button" data-google>
+            <svg class="google-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.98 46.98 31.8 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.55 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.45-4.88 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            Đăng nhập bằng Google
+          </button>
+        </form>
+
+        <form class="form" id="registerPanel" role="tabpanel" aria-labelledby="registerTab" autocomplete="on" hidden>
+          <div class="field">
+            <label for="displayName">Họ tên</label>
+            <input id="displayName" name="name" type="text" required autocomplete="name" maxlength="80" placeholder="Tên của bạn">
+          </div>
+          <div class="field">
+            <label for="registerEmail">Email</label>
+            <input id="registerEmail" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="registerPassword">Mật khẩu</label>
+            <div class="control">
+              <input class="password-input" id="registerPassword" name="new-password" type="password" required minlength="6" autocomplete="new-password" placeholder="Ít nhất 6 ký tự">
+              <button class="toggle-pw" type="button" data-toggle="registerPassword" aria-pressed="false">Hiện</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="confirmPassword">Xác nhận mật khẩu</label>
+            <div class="control">
+              <input class="password-input" id="confirmPassword" name="confirm-password" type="password" required minlength="6" autocomplete="new-password" placeholder="Nhập lại mật khẩu">
+              <button class="toggle-pw" type="button" data-toggle="confirmPassword" aria-pressed="false">Hiện</button>
+            </div>
+          </div>
+          <label class="agree" for="agreeTerms">
+            <input id="agreeTerms" type="checkbox" required>
+            <span>Tôi đồng ý với <a href="#termsDialog" data-policy="termsDialog">Điều khoản</a> và <a href="#privacyDialog" data-policy="privacyDialog">Chính sách bảo mật</a>.</span>
+          </label>
+          <button class="btn btn-primary" id="registerSubmit" type="submit">Tạo tài khoản</button>
+          <div class="divider">hoặc</div>
+          <button class="btn btn-google" type="button" data-google>
+            <svg class="google-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.98 46.98 31.8 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.55 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.45-4.88 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            Đăng ký bằng Google
+          </button>
+        </form>
+      </section>
+
+      <a class="back" href="../index.html"><svg class="i" aria-hidden="true"><use href="#left"/></svg>Quay lại Tool Premium</a>
+      <p class="foot">© 2026 LocketGold · <a href="#termsDialog" data-policy="termsDialog">Điều khoản</a> · <a href="#privacyDialog" data-policy="privacyDialog">Chính sách bảo mật</a></p>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+
+<div class="policy">
+  <dialog id="termsDialog" aria-labelledby="termsTitle">
+    <h2 id="termsTitle">Điều khoản sử dụng</h2>
+    <p>Tài khoản này dành cho việc truy cập các công cụ Locket Gold Premium. Bạn chịu trách nhiệm bảo mật thông tin đăng nhập và mọi hoạt động được thực hiện bằng tài khoản của mình.</p>
+    <button class="btn btn-primary" type="button" data-close>Đã hiểu</button>
+  </dialog>
+  <dialog id="privacyDialog" aria-labelledby="privacyTitle">
+    <h2 id="privacyTitle">Chính sách bảo mật</h2>
+    <p>Firebase Authentication xử lý email, thông tin hồ sơ và thông tin xác thực cần thiết để đăng nhập. Mật khẩu được Firebase quản lý; ứng dụng không đọc hoặc lưu mật khẩu dưới dạng văn bản.</p>
+    <button class="btn btn-primary" type="button" data-close>Đã hiểu</button>
+  </dialog>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail, updateProfile,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCrrHvwoCn_TNkFa8HjC3XdRtpMqHl-k4w",
+  authDomain: "locket-gold-tuquangnam.firebaseapp.com",
+  projectId: "locket-gold-tuquangnam",
+  storageBucket: "locket-gold-tuquangnam.firebasestorage.app",
+  messagingSenderId: "577811797475",
+  appId: "1:577811797475:web:e05032ffdaf0e9ef737cd6",
+  measurementId: "G-PHMRVB5DJ6"
+};
+
+const auth = getAuth(initializeApp(firebaseConfig));
+const googleProvider = new GoogleAuthProvider();
+const $ = id => document.getElementById(id);
+const toast = $("toast");
+let toastTimer;
+let registering = false;
+
+function showMessage(text, type = "err") {
+  toast.textContent = text;
+  toast.classList.toggle("ok", type === "ok");
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 5000);
+}
+
+function errorMessage(error) {
+  const messages = {
+    "auth/email-already-in-use": "Email này đã được đăng ký. Hãy đăng nhập hoặc dùng chức năng đặt lại mật khẩu.",
+    "auth/invalid-email": "Địa chỉ email không hợp lệ.",
+    "auth/invalid-credential": "Email hoặc mật khẩu không chính xác.",
+    "auth/user-disabled": "Tài khoản đã bị vô hiệu hóa. Vui lòng liên hệ hỗ trợ.",
+    "auth/weak-password": "Mật khẩu cần có ít nhất 6 ký tự.",
+    "auth/too-many-requests": "Bạn đã thử quá nhiều lần. Vui lòng chờ rồi thử lại.",
+    "auth/popup-closed-by-user": "Cửa sổ đăng nhập Google đã bị đóng.",
+    "auth/popup-blocked": "Trình duyệt đã chặn cửa sổ Google. Hãy cho phép popup rồi thử lại.",
+    "auth/network-request-failed": "Không thể kết nối. Kiểm tra mạng rồi thử lại.",
+    "auth/operation-not-allowed": "Phương thức đăng nhập này chưa được bật trong Firebase."
+  };
+  return messages[error.code] || "Có lỗi xảy ra. Vui lòng thử lại sau.";
+}
+
+function setBusy(button, busy, label) {
+  button.disabled = busy;
+  button.textContent = busy ? "Đang xử lý..." : label;
+}
+
+onAuthStateChanged(auth, user => {
+  if (user && !registering) window.location.replace("../index.html");
+}, error => {
+  console.error("Unable to read Firebase auth state:", error);
+  showMessage("Không thể kiểm tra phiên đăng nhập. Vui lòng tải lại trang.");
+});
+
+function selectTab(tab) {
+  const register = tab === "register";
+  $("loginTab").setAttribute("aria-selected", String(!register));
+  $("registerTab").setAttribute("aria-selected", String(register));
+  $("loginPanel").hidden = register;
+  $("registerPanel").hidden = !register;
+  $("formTitle").textContent = register ? "Tạo tài khoản" : "Chào mừng bạn";
+  $("formSubtitle").textContent = register ? "Đăng ký để tiếp tục tới các công cụ Premium" : "Đăng nhập tài khoản Premium của bạn";
+  $("formMessage").className = "msg";
+  $("toast").classList.remove("show");
+  (register ? $("displayName") : $("loginEmail")).focus();
+}
+
+$("loginTab").addEventListener("click", () => selectTab("login"));
+$("registerTab").addEventListener("click", () => selectTab("register"));
+
+document.querySelectorAll("[data-toggle]").forEach(button => {
+  button.addEventListener("click", () => {
+    const input = $(button.dataset.toggle);
+    const visible = input.type === "password";
+    input.type = visible ? "text" : "password";
+    button.textContent = visible ? "Ẩn" : "Hiện";
+    button.setAttribute("aria-pressed", String(visible));
+  });
+});
+
+$("loginPanel").addEventListener("submit", async event => {
+  event.preventDefault();
+  const button = $("loginSubmit");
+  setBusy(button, true, "Đăng nhập");
+  try {
+    await signInWithEmailAndPassword(auth, $("loginEmail").value.trim().toLowerCase(), $("loginPassword").value);
+    showMessage("Đăng nhập thành công. Đang chuyển tới Tool Premium...", "ok");
+    window.location.replace("../index.html");
+  } catch (error) {
+    console.error("Premium sign-in failed:", error.code, error.message);
+    showMessage(errorMessage(error));
+    setBusy(button, false, "Đăng nhập");
+  }
+});
+
+$("registerPanel").addEventListener("submit", async event => {
+  event.preventDefault();
+  const password = $("registerPassword").value;
+  if (password !== $("confirmPassword").value) {
+    showMessage("Mật khẩu xác nhận không khớp.");
+    $("confirmPassword").focus();
+    return;
+  }
+
+  const button = $("registerSubmit");
+  setBusy(button, true, "Tạo tài khoản");
+  registering = true;
+  try {
+    const credential = await createUserWithEmailAndPassword(
+      auth,
+      $("registerEmail").value.trim().toLowerCase(),
+      password
+    );
+    await updateProfile(credential.user, { displayName: $("displayName").value.trim() });
+    showMessage("Tài khoản đã được tạo. Đang chuyển tới Tool Premium...", "ok");
+    window.location.replace("../index.html");
+  } catch (error) {
+    registering = false;
+    console.error("Premium account creation failed:", error.code, error.message);
+    showMessage(errorMessage(error));
+    if (auth.currentUser) {
+      setTimeout(() => window.location.replace("../index.html"), 1500);
+      return;
+    }
+    setBusy(button, false, "Tạo tài khoản");
+  }
+});
+
+document.querySelectorAll("[data-google]").forEach(button => {
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    try {
+      await signInWithPopup(auth, googleProvider);
+      window.location.replace("../index.html");
+    } catch (error) {
+      console.error("Google sign-in failed:", error.code, error.message);
+      showMessage(errorMessage(error));
+      button.disabled = false;
+    }
+  });
+});
+
+$("forgotPassword").addEventListener("click", async () => {
+  const email = $("loginEmail").value.trim().toLowerCase();
+  if (!email) {
+    showMessage("Nhập email của bạn trước khi yêu cầu đặt lại mật khẩu.");
+    $("loginEmail").focus();
+    return;
+  }
+  try {
+    await sendPasswordResetEmail(auth, email);
+    showMessage("Nếu email có tài khoản, hướng dẫn đặt lại mật khẩu sẽ được gửi tới hộp thư.", "ok");
+  } catch (error) {
+    console.error("Password reset request failed:", error.code, error.message);
+    showMessage(errorMessage(error));
+  }
+});
+
+document.querySelectorAll("[data-policy]").forEach(link => {
+  link.addEventListener("click", event => {
+    event.preventDefault();
+    $(link.dataset.policy).showModal();
+  });
+});
+document.querySelectorAll("[data-close]").forEach(button => {
+  button.addEventListener("click", () => button.closest("dialog").close());
+});
+document.querySelectorAll("dialog").forEach(dialog => {
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) dialog.close();
+  });
+});
+</script>
+</body>
+</html>

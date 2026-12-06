@@ -177,8 +177,8 @@ function showMsg(text, type = "err") { msgEl.textContent = text; msgEl.className
 function hideMsg() { msgEl.className = "msg"; }
 
 function redirectByRole(role) {
-  if (role === "admin") window.location.replace("/admin/index.html");
-  else if (role === "agency") window.location.replace("/agency/index.html");
+  if (role === "admin") window.location.replace("/dashboard/admin/index.html");
+  else if (role === "agency") window.location.replace("/dashboard/agency/index.html");
   else window.location.replace("/index.html");
 }
 

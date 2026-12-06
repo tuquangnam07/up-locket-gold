@@ -263,7 +263,7 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 const PAGE = 10;
-const LOGIN_URL = "/login/index.html";
+const LOGIN_URL = "/dashboard/login/index.html";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt = t => { const d = t?.toDate?.(); return d ? d.toLocaleString("vi-VN", { hour12: false }) : "—"; };
@@ -545,7 +545,7 @@ onAuthStateChanged(auth, async user => {
     if (!snap.exists()) { await signOut(auth); window.location.replace(LOGIN_URL); return; }
     const d = snap.data();
     if (d.status === "locked") { await signOut(auth); window.location.replace(LOGIN_URL); return; }
-    if (d.role === "admin") { window.location.replace("/admin/index.html"); return; }
+    if (d.role === "admin") { window.location.replace("/dashboard/admin/index.html"); return; }
     if (d.role !== "agency") { await signOut(auth); window.location.replace(LOGIN_URL); return; }
     await loadMe();
     await loadCodes();

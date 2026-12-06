@@ -4,20 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFC21A">
-<meta name="description" content="Tool tiện ích Locket Gold: tra cứu hồ sơ, kiểm tra mã, kiểm tra thiết bị, tạo mobileconfig.">
-<title>Tool &amp; Tiện ích Locket Gold 💛 — Tra cứu, kiểm tra, tạo cấu hình</title>
+<meta name="description" content="Chọn Tool Free (dùng ngay, không cần đăng nhập) hoặc Tool Premium (nhiều chức năng, cần đăng nhập & trả phí) của Locket Gold.">
+<title>Chọn Tool 💛 — Free hay Premium? | Locket Gold</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💛%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0}
 :root{
   --gold:#FFC21A;--gold-text:#8A5A00;--ink:#101426;--ink-2:#3A4058;
   --mist:#EEF1F8;--paper:#fff;--line:#D9DEEC;--focus:#4B3FF0;
   --ok:#137A52;--ok-bg:#E7F8F0;--warn:#B45309;--warn-bg:#FEF3E2;
+  --premium:#7C3AED;--premium-bg:#F3EEFF;--premium-line:#D9C9FF;
   --display:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;
   --body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --curve:clamp(28px,6vw,56px);
@@ -51,9 +50,9 @@ a{color:inherit}
 @media(min-width:760px){.nav-links a:not(.btn){display:inline}}
 .back{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:.95rem;text-decoration:none;white-space:nowrap}
 .back:hover{text-decoration:underline;text-underline-offset:4px}
-.hero-head{max-width:60ch}
+.hero-head{max-width:62ch}
 h1{font:800 clamp(2.2rem,6vw,3.6rem)/1.04 var(--display);letter-spacing:-.035em;text-wrap:balance}
-.lead{margin-top:14px;max-width:52ch;font-size:1.0625rem}
+.lead{margin-top:14px;max-width:54ch;font-size:1.0625rem}
 
 /* Nút */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:2px solid var(--ink);font:700 .975rem var(--body);text-decoration:none;cursor:pointer;transition:background .2s,color .2s,transform .15s,border-color .2s;background:none}
@@ -62,67 +61,80 @@ h1{font:800 clamp(2.2rem,6vw,3.6rem)/1.04 var(--display);letter-spacing:-.035em;
 .btn-solid:hover{background:#242a4a}
 .btn-gold{background:var(--gold);color:var(--ink)}
 .btn-gold:hover{background:#ffd152}
+.btn-line{background:transparent;color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.btn-premium{background:var(--premium);border-color:var(--premium);color:#fff}
+.btn-premium:hover{background:#6a2fd8;border-color:#6a2fd8}
 .btn-sm{min-height:40px;padding:0 18px;font-size:.9rem}
 
 /* Layout */
 main{padding-block:clamp(28px,5vw,48px) 56px}
-.head{max-width:60ch;margin-bottom:24px}
+.head{max-width:60ch;margin-bottom:28px}
 h2{font:800 clamp(1.6rem,3.6vw,2.2rem)/1.1 var(--display);letter-spacing:-.025em;text-wrap:balance}
 .head p{margin-top:12px;color:var(--ink-2);font-size:.975rem}
 
-/* Thanh tìm kiếm + lọc */
-.toolbar{display:flex;flex-direction:column;gap:14px;margin-bottom:24px}
-@media(min-width:760px){.toolbar{flex-direction:row;align-items:center;justify-content:space-between}}
-.search{position:relative;flex:1;max-width:420px}
-.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--ink-2);pointer-events:none}
-.search input{width:100%;min-height:48px;padding:0 18px 0 44px;background:var(--paper);border:1.5px solid var(--line);border-radius:999px;color:var(--ink);font:500 .95rem var(--body);outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none}
-.search input::placeholder{color:#8b93a9}
-.search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,194,26,.45)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink-2);font:600 .875rem var(--body);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.chip:hover{border-color:var(--ink);color:var(--ink)}
-.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.count{font-size:.875rem;color:var(--ink-2);margin-bottom:16px}
-.count b{color:var(--ink)}
+/* ===== 2 lựa chọn lớn ===== */
+.choice-grid{display:grid;gap:22px;grid-template-columns:1fr;margin-bottom:clamp(40px,7vw,64px)}
+@media(min-width:900px){.choice-grid{grid-template-columns:1fr 1fr;align-items:stretch}}
 
-/* Lưới tool */
-.tools{display:grid;gap:20px;grid-template-columns:1fr}
-@media(min-width:620px){.tools{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:980px){.tools{grid-template-columns:repeat(3,1fr)}}
+.choice{position:relative;display:flex;flex-direction:column;background:var(--paper);border:1.5px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,36px);box-shadow:var(--shadow-sm);transition:transform .2s,border-color .2s,box-shadow .25s;overflow:hidden}
+.choice:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.choice.free:hover{border-color:var(--ink)}
+.choice.premium{border-color:var(--premium-line);background:linear-gradient(170deg,var(--premium-bg),var(--paper) 55%)}
+.choice.premium:hover{border-color:var(--premium)}
 
-.tool{position:relative;display:flex;flex-direction:column;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:24px 22px;box-shadow:var(--shadow-sm);text-decoration:none;color:inherit;transition:transform .2s,border-color .2s,box-shadow .25s}
-a.tool:hover{transform:translateY(-3px);border-color:var(--ink);box-shadow:var(--shadow)}
-.tool-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.tool-ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--mist);color:var(--ink);transition:background .2s}
-a.tool:hover .tool-ico{background:var(--gold)}
-.tool-ico svg{width:24px;height:24px}
-.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;font:700 .75rem var(--body)}
-.badge.live{background:var(--ok-bg);color:var(--ok)}
-.badge.soon{background:var(--warn-bg);color:var(--warn)}
+.choice-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px}
+.choice-ico{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:var(--mist);color:var(--ink);flex:none}
+.choice.premium .choice-ico{background:var(--premium);color:#fff}
+.choice-ico svg{width:28px;height:28px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:99px;font:700 .75rem var(--body);white-space:nowrap}
+.badge.free{background:var(--ok-bg);color:var(--ok)}
+.badge.premium{background:var(--premium);color:#fff}
 .badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
-.tool h3{font:800 1.2rem var(--display);letter-spacing:-.01em;line-height:1.25}
-.tool p{font-size:.9rem;color:var(--ink-2);flex:1}
-.tool-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px dashed var(--line);font-size:.85rem}
-.tool-tag{color:var(--ink-2);font-weight:600}
-.tool-go{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink)}
-.tool-go svg{transition:transform .2s}
-a.tool:hover .tool-go svg{transform:translateX(4px)}
-.tool.is-soon{background:#F7F8FC;border-style:dashed;box-shadow:none}
-.tool.is-soon .tool-ico{background:#E6E9F3;color:#6f7690}
-.tool.is-soon .tool-go{color:#6f7690}
 
-/* Trạng thái rỗng */
-.empty{display:none;text-align:center;background:var(--paper);border:1px dashed var(--line);border-radius:24px;padding:44px 24px}
-.empty.show{display:block}
-.empty h3{font:800 1.15rem var(--display)}
-.empty p{margin-top:8px;color:var(--ink-2);font-size:.95rem}
-.empty .btn{margin-top:18px}
+.choice h3{font:800 clamp(1.5rem,3vw,1.9rem)/1.1 var(--display);letter-spacing:-.02em}
+.choice .sub{margin-top:8px;color:var(--ink-2);font-size:.95rem;max-width:44ch}
 
-/* Footer */
+.choice .price-note{display:flex;align-items:baseline;gap:8px;margin-top:18px;padding:14px 16px;border-radius:16px;background:var(--mist);border:1px dashed var(--line)}
+.choice.premium .price-note{background:#fff;border-color:var(--premium-line)}
+.price-note .big{font:800 1.35rem var(--display);letter-spacing:-.02em}
+.price-note .small{font-size:.82rem;color:var(--ink-2);font-weight:600}
+
+.feature-list{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.feature-list li{display:flex;align-items:flex-start;gap:10px;font-size:.925rem;color:var(--ink-2)}
+.feature-list li b{color:var(--ink);font-weight:700}
+.feature-list .ico{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;margin-top:1px;background:var(--ok-bg);color:var(--ok)}
+.choice.premium .feature-list .ico{background:var(--premium-bg);color:var(--premium)}
+.feature-list .ico svg{width:13px;height:13px;stroke-width:3}
+.feature-list .no .ico{background:#F1F2F7;color:#8b93a9}
+.feature-list .no{color:#8b93a9}
+.feature-list .no b{color:#8b93a9}
+
+.choice-foot{margin-top:auto;padding-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+.choice-foot .btn{flex:1 1 auto}
+
+.choice-note{margin-top:14px;font-size:.82rem;color:var(--ink-2);text-align:center}
+
+/* ===== Bảng so sánh nhanh ===== */
+.compare{margin-bottom:clamp(40px,7vw,64px)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:22px;background:var(--paper);box-shadow:var(--shadow-sm)}
+table{width:100%;border-collapse:collapse;min-width:560px;font-size:.925rem}
+th,td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--mist);font:800 .95rem var(--display);letter-spacing:-.01em;position:sticky;top:0}
+thead th:nth-child(2){color:var(--ok)}
+thead th:nth-child(3){color:var(--premium)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#FAFBFE}
+td:first-child{font-weight:600;color:var(--ink)}
+.yes{color:var(--ok);font-weight:700}
+.no{color:#8b93a9;font-weight:600}
+.prem{color:var(--premium);font-weight:700}
+
+/* ===== CTA cuối ===== */
 .footer-cta{background:var(--ink);color:#fff;border-radius:var(--curve) var(--curve) 0 0;margin-top:clamp(40px,7vw,72px)}
 .footer-cta .inner{display:grid;gap:28px;align-items:center;padding-block:56px 40px}
 @media(min-width:760px){.footer-cta .inner{grid-template-columns:1fr auto}}
-.footer-cta h2{font:800 clamp(1.6rem,4vw,2.2rem)/1.1 var(--display);letter-spacing:-.025em}
+.footer-cta h2{font:800 clamp(1.6rem,4vw,2.2rem)/1.1 var(--display);letter-spacing:-.025em;color:#fff}
 .footer-cta p{margin-top:10px;color:#C5CBE0;max-width:46ch;font-size:.95rem}
 .footer-cta .actions{display:flex;flex-wrap:wrap;gap:12px}
 .footer-cta .btn-wline{background:transparent;border-color:#fff;color:#fff}
@@ -133,11 +145,13 @@ a.tool:hover .tool-go svg{transform:translateX(4px)}
 .legal a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
 
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-.tools.enter .tool{animation:fadeUp .4s var(--ease) both}
+.enter .choice{animation:fadeUp .45s var(--ease) both}
+.enter .choice:nth-child(2){animation-delay:.08s}
 
 @media(max-width:440px){
   .btn{padding:0 18px}
-  .tool{padding:20px 16px}
+  .choice{padding:22px 18px}
+  .choice-foot{flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -151,21 +165,26 @@ a.tool:hover .tool-go svg{transform:translateX(4px)}
   <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
-  <symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m10.85 12.15 7.15-7.15M15 5l3 3M18 8l2-2"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.2 5.2L3 18l3 3 6.5-6.5a4 4 0 0 0 5.2-5.2l-2.5 2.5-2.5-.5-.5-2.5z"/></symbol>
+  <symbol id="crown" viewBox="0 0 24 24"><path d="M2 18h20M3 7l4 6 5-8 5 8 4-6-2 11H5z"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
   <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></symbol>
   <symbol id="chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
-  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></symbol>
-  <symbol id="download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m10.85 12.15 7.15-7.15M15 5l3 3M18 8l2-2"/></symbol>
   <symbol id="spark" viewBox="0 0 24 24"><path d="M12 2v6M12 16v6M2 12h6M16 12h6M5 5l4 4M15 15l4 4M19 5l-4 4M9 15l-4 4"/></symbol>
-  <symbol id="device" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
-  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
-  <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></symbol>
+  <symbol id="cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11L21 7H6"/></symbol>
+  <symbol id="robot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M8 14h.01M16 14h.01M9 18h6"/><circle cx="12" cy="3" r="1"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M17 4.5a3.5 3.5 0 0 1 0 7M22 21c0-3.4-2.4-6.2-5.6-6.9"/></symbol>
   <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></symbol>
 </svg>
 
 <!-- Topbar -->
 <div class="bar">
-  <strong>Locket Gold</strong> — Tool &amp; Tiện ích miễn phí. Cần mua mã? <a href="../cua-hang/index.html">Ghé cửa hàng</a>
+  <strong>Locket Gold</strong> — Chọn đúng tool cho bạn: dùng miễn phí ngay, hoặc mở khóa toàn bộ sức mạnh với Premium. <a href="../cua-hang/index.html">Ghé cửa hàng →</a>
 </div>
 
 <!-- Hero -->
@@ -185,37 +204,116 @@ a.tool:hover .tool-go svg{transform:translateX(4px)}
       <a class="back" href="../"><svg class="i" aria-hidden="true"><use href="#left"/></svg>Quay lại</a>
     </nav>
     <div class="hero-head">
-      <h1>Tool &amp; Tiện ích 💛</h1>
-      <p class="lead">Tra cứu hồ sơ Locket, kiểm tra mã kích hoạt, xem thông tin thiết bị và tạo mobileconfig — tất cả miễn phí, không cần đăng nhập.</p>
+      <h1>Bạn muốn dùng Tool nào? 💛</h1>
+      <p class="lead">Bên mình có 2 nhóm công cụ: <b>Free</b> — dùng ngay không cần đăng nhập, và <b>Premium</b> — mở khóa toàn bộ tool nâng cao, cần đăng nhập và gói trả phí. Chọn bên phù hợp với bạn.</p>
     </div>
   </div>
 </header>
 
 <!-- Main -->
 <main class="wrap">
-  <div class="head">
-    <h2>Chọn tool bạn cần</h2>
-    <p>Mỗi tool là một trang riêng, hoạt động độc lập và không lưu dữ liệu cá nhân của bạn.</p>
+
+  <!-- 2 lựa chọn -->
+  <div class="choice-grid enter" id="choices">
+
+    <!-- FREE -->
+    <section class="choice free" aria-labelledby="free-title">
+      <div class="choice-head">
+        <div class="choice-ico"><svg class="h" viewBox="0 0 24 24" aria-hidden="true"><use href="#tool"/></svg></div>
+        <span class="badge free">Miễn phí</span>
+      </div>
+      <h3 id="free-title">Tool Free</h3>
+      <p class="sub">Dùng ngay, không cần đăng nhập, không cần trả phí. Phù hợp để tra cứu nhanh và tạo nội dung cơ bản.</p>
+
+      <div class="price-note">
+        <span class="big">0đ</span>
+        <span class="small">Không giới hạn · Không cần tài khoản</span>
+      </div>
+
+      <ul class="feature-list">
+        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg></span><span><b>Tra cứu hồ sơ Locket</b> — xem tên, UID, avatar công khai từ username.</span></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg></span><span><b>Text Styler 49 kiểu chữ</b> — bold, italic, script, gothic, zalgo, glitch…</span></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg></span><span><b>Locket Web</b> — xem moment công khai nhanh trên trình duyệt.</span></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg></span><span>Không lưu dữ liệu cá nhân, không cần đăng nhập.</span></li>
+        <li class="no"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#x"/></svg></span><span>Không có tool đăng ký / quản lý account hàng loạt.</span></li>
+        <li class="no"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#x"/></svg></span><span>Không có gửi lời mời kết bạn, set name/username hàng loạt.</span></li>
+      </ul>
+
+      <div class="choice-foot">
+        <a class="btn btn-solid" href="./free/index.html">
+          <svg class="i" aria-hidden="true"><use href="#arrow"/></svg>Vào Tool Free
+        </a>
+      </div>
+      <p class="choice-note">Không cần đăng nhập · Dùng được ngay</p>
+    </section>
+
+    <!-- PREMIUM -->
+    <section class="choice premium" aria-labelledby="premium-title">
+      <div class="choice-head">
+        <div class="choice-ico"><svg class="h" viewBox="0 0 24 24" aria-hidden="true"><use href="#crown"/></svg></div>
+        <span class="badge premium">Premium</span>
+      </div>
+      <h3 id="premium-title">Tool Premium</h3>
+      <p class="sub">Mở khóa toàn bộ tool nâng cao: đăng ký account, quản lý hàng loạt, gửi FR, set name/username, proxy… Cần đăng nhập và gói trả phí.</p>
+
+      <div class="price-note">
+        <span class="big">Từ 99.000đ</span>
+        <span class="small">/ tháng · Hoặc mua theo lượt</span>
+      </div>
+
+      <ul class="feature-list">
+        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg></span><span><b>Đăng ký account Locket hàng loạt</b> — tự động, có log &amp; báo cáo.</span></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg></span><span><b>Quản lý accounts</b> — nhập, kiểm tra, phân loại, export.</span></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg></span><span><b>Gửi lời mời kết bạn (FR)</b> hàng loạt, có kiểm soát.</span></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg></span><span><b>Set name + username</b> hàng loạt, có backup &amp; log.</span></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg></span><span><b>Check Token AppCheck</b> &amp; các tool kỹ thuật nâng cao.</span></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg></span><span>Ưu tiên hỗ trợ, cập nhật tool mới sớm hơn.</span></li>
+      </ul>
+
+      <div class="choice-foot">
+        <a class="btn btn-premium" href="./premium/index.html">
+          <svg class="i" aria-hidden="true"><use href="#lock"/></svg>Vào Tool Premium
+        </a>
+        <a class="btn btn-line" href="../cua-hang/index.html">Mua gói</a>
+      </div>
+      <p class="choice-note">Cần đăng nhập · Có gói Free-tier dùng thử</p>
+    </section>
+
   </div>
 
-  <div class="toolbar">
-    <div class="search">
-      <label for="q" class="sr">Tìm tool</label>
-      <svg class="i" aria-hidden="true"><use href="#search"/></svg>
-      <input type="search" id="q" placeholder="Tìm tool, ví dụ: mã, thiết bị…" autocomplete="off" spellcheck="false">
+  <!-- So sánh nhanh -->
+  <section class="compare" aria-labelledby="compare-title">
+    <div class="head">
+      <h2 id="compare-title">So sánh nhanh</h2>
+      <p>Bảng dưới giúp bạn thấy rõ bên nào có gì. Bên nào cũng có điểm mạnh riêng.</p>
     </div>
-    <div class="chips" id="chips" role="group" aria-label="Lọc theo nhóm"></div>
-  </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Tính năng</th>
+            <th scope="col">Tool Free</th>
+            <th scope="col">Tool Premium</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Đăng nhập</td><td class="no">Không cần</td><td class="prem">Bắt buộc</td></tr>
+          <tr><td>Chi phí</td><td class="yes">0đ</td><td class="prem">Từ 99.000đ/tháng</td></tr>
+          <tr><td>Tra cứu hồ sơ Locket</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Text Styler 49 kiểu</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Locket Web</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Đăng ký account hàng loạt</td><td class="no">—</td><td class="prem">✓</td></tr>
+          <tr><td>Quản lý accounts</td><td class="no">—</td><td class="prem">✓</td></tr>
+          <tr><td>Gửi FR hàng loạt</td><td class="no">—</td><td class="prem">✓</td></tr>
+          <tr><td>Set name + username hàng loạt</td><td class="no">—</td><td class="prem">✓</td></tr>
+          <tr><td>Check Token AppCheck</td><td class="no">—</td><td class="prem">✓</td></tr>
+          <tr><td>Lưu lịch sử &amp; log</td><td class="no">—</td><td class="prem">✓</td></tr>
+          <tr><td>Hỗ trợ ưu tiên</td><td class="no">—</td><td class="prem">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-  <p class="count" id="count" aria-live="polite"></p>
-
-  <div class="tools" id="tools"></div>
-
-  <div class="empty" id="empty">
-    <h3>Không tìm thấy tool phù hợp</h3>
-    <p>Thử từ khóa khác hoặc xem lại toàn bộ danh sách.</p>
-    <button type="button" class="btn btn-solid btn-sm" id="reset">Xem tất cả tool</button>
-  </div>
 </main>
 
 <!-- Footer -->
@@ -223,11 +321,11 @@ a.tool:hover .tool-go svg{transform:translateX(4px)}
   <div class="wrap">
     <div class="inner">
       <div>
-        <h2>Cần mã kích hoạt chính thức?</h2>
-        <p>Tool miễn phí, nhưng để dùng Locket Gold vĩnh viễn bạn cần mã từ đại lý. Ghé cửa hàng hoặc nhắn Zalo.</p>
+        <h2>Chưa chắc nên chọn bên nào?</h2>
+        <p>Bắt đầu với Tool Free — không mất gì. Khi cần chạy hàng loạt, nâng cấp Premium bất cứ lúc nào.</p>
       </div>
       <div class="actions">
-        <a class="btn btn-gold" href="../cua-hang/index.html">Mua mã ngay</a>
+        <a class="btn btn-gold" href="./free/index.html">Dùng Tool Free</a>
         <a class="btn btn-wline" href="https://zalo.me/0888385536" target="_blank" rel="noopener">
           <svg class="i" aria-hidden="true"><use href="#chat"/></svg>Nhắn Zalo
         </a>
@@ -247,115 +345,15 @@ a.tool:hover .tool-go svg{transform:translateX(4px)}
 </footer>
 
 <script>
-/* ==========================================================
-   DANH SÁCH TOOL
-   Muốn thêm tool mới: tạo thư mục tool/<folder>/index.html,
-   rồi thêm 1 dòng vào mảng TOOLS bên dưới.
-
-   folder : tên thư mục  -> link là ./<folder>/index.html
-   name   : tên hiển thị
-   desc   : mô tả ngắn (1–2 câu)
-   icon   : id icon trong SVG sprite (search, key, device,
-            file, globe, spark, download, shield, user)
-   tag    : nhóm để lọc (Tra cứu / Kiểm tra / Tạo file …)
-   status : 'live' (đã có, bấm được) | 'soon' (sắp ra mắt)
-   ========================================================== */
-const TOOLS = [
-  {
-    folder: 'check_info_locket',
-    name: 'Tra cứu hồ sơ Locket',
-    desc: 'Nhập username để xem tên, UID và avatar công khai của tài khoản Locket.',
-    icon: 'search', tag: 'Tra cứu', status: 'live'
-  },
-  {
-    folder: 'text_styler',
-    name: 'Text Styler — 49 kiểu chữ đẹp',
-    desc: 'Biến caption Locket thành 49 kiểu chữ: bold, italic, script, gothic, outline, circled, block, fullwidth, small caps, upside down, mirrored, zalgo, glitch… Copy nhanh từng kiểu.',
-    icon: 'file', tag: 'Tạo nội dung', status: 'live'
-  },
-  {
-    folder: 'check-token-appcheck',
-    name: 'Kiểm tra token AppCheck',
-    desc: 'Dán token AppCheck để kiểm tra xem còn hợp lệ hay đã hết hạn. Hỗ trợ kiểm tra nhiều token cùng lúc.',
-    icon: 'shield', tag: 'Kiểm tra', status: 'live'
-  },
-  {
-    folder: '#',
-    name: 'Get AppCheck Token · v1.0',
-    desc: 'Lấy token AppCheck tự động qua Cloudflare Worker.',
-    icon: 'key', tag: 'Tạo Token AppCheck', status: 'soon'
-  },
-  {
-    folder: 'zLocketForge-Web/reg_account_locket',
-    name: 'Reg Account Locket · v1.0',
-    desc: 'Tạo hàng loạt tài khoản Locket tự động qua Cloudflare Worker: dán nhiều AppCheck token, tự xoay vòng & cooldown khi gặp 429, tự backoff khi lỗi, lưu account local không mất khi tải lại trang và xuất .txt / .jsonl.',
-    icon: 'spark', tag: 'Tạo accounts locket', status: 'soon'
-  }
-];
-
-const $ = id => document.getElementById(id);
-const listEl = $('tools'), emptyEl = $('empty'), countEl = $('count');
-const chipsEl = $('chips'), qEl = $('q');
-let activeTag = 'Tất cả';
-
-const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-function cardHTML(t){
-  const soon = t.status !== 'live';
-  const tag = soon ? 'div' : 'a';
-  const href = soon ? '' : ` href="./${encodeURIComponent(t.folder)}/index.html"`;
-  const badge = soon
-    ? '<span class="badge soon">Sắp ra mắt</span>'
-    : '<span class="badge live">Sẵn sàng</span>';
-  const go = soon
-    ? '<span class="tool-go">Đang phát triển</span>'
-    : '<span class="tool-go">Mở tool <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></span>';
-  return `<${tag} class="tool${soon ? ' is-soon' : ''}"${href}${soon ? ' aria-disabled="true"' : ''}>
-    <div class="tool-top">
-      <div class="tool-ico"><svg class="h" viewBox="0 0 24 24" aria-hidden="true"><use href="#${esc(t.icon)}"/></svg></div>
-      ${badge}
-    </div>
-    <h3>${esc(t.name)}</h3>
-    <p>${esc(t.desc)}</p>
-    <div class="tool-foot"><span class="tool-tag">${esc(t.tag)}</span>${go}</div>
-  </${tag}>`;
-}
-
-function renderChips(){
-  const tags = ['Tất cả', ...new Set(TOOLS.map(t => t.tag))];
-  chipsEl.innerHTML = tags.map(tag =>
-    `<button type="button" class="chip" data-tag="${esc(tag)}" aria-pressed="${tag === activeTag}">${esc(tag)}</button>`
-  ).join('');
-}
-
-function render(){
-  const q = norm(qEl.value.trim());
-  const rows = TOOLS.filter(t =>
-    (activeTag === 'Tất cả' || t.tag === activeTag) &&
-    (!q || norm(t.name + ' ' + t.desc + ' ' + t.tag + ' ' + t.folder).includes(q))
-  );
-  listEl.innerHTML = rows.map(cardHTML).join('');
-  listEl.classList.remove('enter'); void listEl.offsetWidth; listEl.classList.add('enter');
-  emptyEl.classList.toggle('show', rows.length === 0);
-  listEl.style.display = rows.length ? '' : 'none';
-  const live = rows.filter(t => t.status === 'live').length;
-  countEl.innerHTML = rows.length
-    ? `Hiển thị <b>${rows.length}</b> tool · <b>${live}</b> sẵn sàng dùng`
-    : '';
-}
-
-chipsEl.addEventListener('click', e => {
-  const b = e.target.closest('.chip'); if (!b) return;
-  activeTag = b.dataset.tag; renderChips(); render();
-});
-qEl.addEventListener('input', render);
-$('reset').addEventListener('click', () => {
-  qEl.value = ''; activeTag = 'Tất cả'; renderChips(); render(); qEl.focus();
-});
-
-renderChips();
-render();
+/* Hiệu ứng fade-up nhẹ khi vào trang (tôn trọng prefers-reduced-motion) */
+(function(){
+  const el = document.getElementById('choices');
+  if (!el) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  el.classList.remove('enter');
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('enter')));
+})();
 </script>
 </body>
 </html>
