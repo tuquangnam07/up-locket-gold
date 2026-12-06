@@ -1,10 +1,10 @@
-# LOCKET SEND FR REPORT — 2026-12-05 22:08:09
+# LOCKET SEND FR REPORT — 2026-12-06 09:25:20
 # Flow: send
-# Target UID: p34v6Iyf67MGJ6XSDuiqm4MMVbl2
-# Times per account: 4
+# Target UID: OQfjPDYxrBSDmAJDkqkjTzvZ5Nt2
+# Times per account: 10
 # Delay between sends: 1.0s
 # create_for_temp_users: True
-# Token remaining: 2652s
+# Token remaining: 3296s
 
 =================================================================
 EMAIL         : 6kzq7wzmpjb8gmrncu@example.com
@@ -12,7 +12,7 @@ LOGIN         : OK
 UID           : I0O86ffLsANvdvC4BKcLXYkRvHb2
 FINALIZE      : None
 USERNAME      : None
-SEND FR       : 4/4
+SEND FR       : 10/10
 SEND FAILED   : 0
 
 =================================================================
@@ -21,7 +21,7 @@ LOGIN         : OK
 UID           : asSOteelImU2YLhZQvPtjCqutr63
 FINALIZE      : None
 USERNAME      : None
-SEND FR       : 4/4
+SEND FR       : 10/10
 SEND FAILED   : 0
 
 =================================================================
@@ -30,7 +30,7 @@ LOGIN         : OK
 UID           : HiTWH4CevaMriglRBAtOg4Y5ozN2
 FINALIZE      : None
 USERNAME      : None
-SEND FR       : 4/4
+SEND FR       : 10/10
 SEND FAILED   : 0
 
 =================================================================
@@ -39,7 +39,7 @@ LOGIN         : OK
 UID           : MVeA2vOmxydeGMndCk9XPgwu7tD3
 FINALIZE      : None
 USERNAME      : None
-SEND FR       : 4/4
+SEND FR       : 10/10
 SEND FAILED   : 0
 
 =================================================================
@@ -48,7 +48,7 @@ LOGIN         : OK
 UID           : pS6VKY75m4cUYkSIjXiSkPzHqBt2
 FINALIZE      : None
 USERNAME      : None
-SEND FR       : 4/4
+SEND FR       : 10/10
 SEND FAILED   : 0
 
 =================================================================
@@ -57,7 +57,7 @@ LOGIN         : OK
 UID           : ql0R86uVqdaQcZ2kC9BJg9qOLAd2
 FINALIZE      : None
 USERNAME      : None
-SEND FR       : 4/4
+SEND FR       : 10/10
 SEND FAILED   : 0
 
 =================================================================
@@ -66,7 +66,7 @@ LOGIN         : OK
 UID           : RGwMzGWKJvhyk1H3XaXaXdWjghk2
 FINALIZE      : None
 USERNAME      : None
-SEND FR       : 4/4
+SEND FR       : 10/10
 SEND FAILED   : 0
 
 =================================================================
@@ -75,6 +75,6 @@ LOGIN         : OK
 UID           : h96mKkI7L1Rd3jTgniwMiYk4R7Q2
 FINALIZE      : None
 USERNAME      : None
-SEND FR       : 4/4
+SEND FR       : 10/10
 SEND FAILED   : 0
 
