@@ -39,8 +39,23 @@ a{color:inherit}
 .nav-links a:not(.btn){text-decoration:none;display:none}
 .nav-links a:not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
 @media(min-width:760px){.nav-links a:not(.btn){display:inline}}
+.profile{display:flex;align-items:center;gap:8px;max-width:380px;padding:6px;border:1px solid rgba(16,20,38,.16);border-radius:18px;background:rgba(255,255,255,.55)}
+.profile-avatar{width:44px;height:44px;flex:none;display:grid;place-items:center;overflow:hidden;border:2px solid rgba(124,58,237,.45);border-radius:50%;background:linear-gradient(135deg,var(--gold),#9B6BFA);color:var(--ink);font:800 1rem var(--display)}
+.profile-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-avatar img[hidden]{display:none}
+.profile-info{min-width:0;display:grid;gap:1px}
+.profile-name-row{display:flex;align-items:center;gap:7px;min-width:0}
+.profile-name{max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 .88rem var(--display)}
+.profile-badge{flex:none;padding:2px 7px;border-radius:999px;background:#F1EAFE;color:#5B21B6;font-size:.63rem;font-weight:800;letter-spacing:.04em}
+.profile-email{max-width:185px;overflow:hidden;color:var(--ink-2);font-size:.73rem;text-overflow:ellipsis;white-space:nowrap}
+.logout{min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 10px;border:1px solid rgba(16,20,38,.22);border-radius:999px;background:var(--paper);color:var(--ink);font:700 .78rem var(--body);cursor:pointer;transition:background .2s,border-color .2s}
+.logout:hover{border-color:var(--premium,#7C3AED);background:#F1EAFE}
+.logout:disabled{opacity:.6;cursor:wait}
+.profile-error{margin:0 0 12px;color:#8F1D13;font-size:.85rem;font-weight:600}
 .back{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:.95rem;text-decoration:none;white-space:nowrap}
 .back:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1023px){.nav{flex-wrap:wrap}.nav-links{display:none}.profile{margin-left:auto}.back{order:3;flex-basis:100%}}
+@media(max-width:479px){.profile-info{display:none}.profile{padding:4px}.profile-avatar{width:38px;height:38px}.logout{padding:0 9px}}
 .hero-head{max-width:60ch}
 h1{font:800 clamp(2.2rem,6vw,3.6rem)/1.04 var(--display);letter-spacing:-.035em;text-wrap:balance}
 .lead{margin-top:14px;max-width:52ch;font-size:1.0625rem}
@@ -129,6 +144,7 @@ a.tool:hover .tool-go svg{transform:translateX(4px)}
     <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="logout" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3M12 3h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-6"/></symbol>
     <symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m10.85 12.15 7.15-7.15M15 5l3 3M18 8l2-2"/></symbol>
     <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></symbol>
     <symbol id="shield" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></symbol>
@@ -148,10 +164,26 @@ a.tool:hover .tool-go svg{transform:translateX(4px)}
           <a href="../index.html">Tool</a>
           <a href="../free/index.html">Free</a>
           <a href="../../cua-hang/index.html">Cửa hàng</a>
-          <a href="./login/index.html">Đăng nhập</a>
+        </div>
+        <div class="profile" id="userProfile">
+          <div class="profile-avatar" id="profileAvatar">
+            <img id="profilePhoto" alt="" hidden>
+            <span id="profileInitial">P</span>
+          </div>
+          <div class="profile-info">
+            <div class="profile-name-row">
+              <span class="profile-name" id="profileName">Thành viên Premium</span>
+              <span class="profile-badge">Premium</span>
+            </div>
+            <span class="profile-email" id="profileEmail"></span>
+          </div>
+          <button class="logout" id="logoutBtn" type="button">
+            <svg class="i" aria-hidden="true"><use href="#logout"/></svg><span>Đăng xuất</span>
+          </button>
         </div>
         <a class="back" href="../index.html"><svg class="i" aria-hidden="true"><use href="#left"/></svg>Về tool hub</a>
       </nav>
+      <p class="profile-error" id="profileError" role="alert" hidden></p>
       <div class="hero-head">
         <h1>Tool Premium 💛 — Nâng cao</h1>
         <p class="lead">Các công cụ nâng cao dành cho thành viên Locket Gold. Đăng nhập để mở danh sách và chọn tool bạn cần.</p>
@@ -211,7 +243,7 @@ a.tool:hover .tool-go svg{transform:translateX(4px)}
 <script>
 const TOOLS = [
   {
-    folder: 'check-token-appcheck',
+    folder: 'zLocketForge-Web/check-token-appcheck',
     name: 'Kiểm tra App Check Token',
     desc: 'Kiểm tra và phân tích App Check Token.',
     icon: 'shield', tag: 'Kiểm tra'
@@ -284,7 +316,7 @@ render();
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCrrHvwoCn_TNkFa8HjC3XdRtpMqHl-k4w",
@@ -299,12 +331,51 @@ const firebaseConfig = {
 const auth = getAuth(initializeApp(firebaseConfig));
 const app = document.getElementById('premiumApp');
 const loginOverlay = document.getElementById('loginOverlay');
+const profilePhoto = document.getElementById('profilePhoto');
+const profileInitial = document.getElementById('profileInitial');
+const profileError = document.getElementById('profileError');
+
+function renderProfile(user) {
+  const displayName = user.displayName?.trim() || 'Thành viên Premium';
+  const initialsSource = user.displayName?.trim() || user.email || 'P';
+  document.getElementById('profileName').textContent = displayName;
+  document.getElementById('profileEmail').textContent = user.email || '';
+  profileInitial.textContent = Array.from(initialsSource)[0].toLocaleUpperCase('vi-VN');
+  profilePhoto.hidden = !user.photoURL;
+  profileInitial.hidden = Boolean(user.photoURL);
+  if (user.photoURL) {
+    profilePhoto.src = user.photoURL;
+    profilePhoto.onerror = () => {
+      profilePhoto.hidden = true;
+      profileInitial.hidden = false;
+    };
+  } else {
+    profilePhoto.removeAttribute('src');
+    profilePhoto.onerror = null;
+  }
+}
+
+document.getElementById('logoutBtn').addEventListener('click', async event => {
+  const button = event.currentTarget;
+  button.disabled = true;
+  profileError.hidden = true;
+  try {
+    await signOut(auth);
+    window.location.replace('./login/index.html');
+  } catch (error) {
+    console.error('Unable to sign out Firebase user:', error);
+    profileError.textContent = 'Không thể đăng xuất lúc này. Vui lòng thử lại.';
+    profileError.hidden = false;
+    button.disabled = false;
+  }
+});
 
 onAuthStateChanged(auth, user => {
   if (!user) {
     window.location.replace('./login/index.html');
     return;
   }
+  renderProfile(user);
   app.hidden = false;
   loginOverlay.hidden = true;
 }, error => {
